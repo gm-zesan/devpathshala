@@ -99,7 +99,7 @@ export default function TipsIndex({
         <>
             <SeoHead seo={seo} />
 
-            <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+            <main className="mx-auto max-w-[1280px] px-6 py-10 lg:py-14">
                 <header className="max-w-3xl border-b border-border pb-6">
                     <p className="font-mono text-xs text-primary">
                         {toBanglaDigits(totalVerifiedCount)}টি ভেরিফায়েড Quick
@@ -251,7 +251,7 @@ export default function TipsIndex({
                                 <Link
                                     key={tip.slug}
                                     href={tip.url}
-                                    className="group flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 shadow-none transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                                    className="group flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
                                 >
                                     <div>
                                         <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">

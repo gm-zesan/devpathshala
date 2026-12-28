@@ -25,7 +25,7 @@ export default function TipShow({
         <>
             <SeoHead seo={seo} />
 
-            <main className="mx-auto max-w-[740px] px-6 py-8 sm:px-10 lg:py-10">
+            <main className="mx-auto max-w-[700px] px-6 py-8 sm:px-10 lg:py-10">
                 {breadcrumbs.length > 0 && (
                     <nav
                         aria-label="ব্রেডক্রাম্ব"

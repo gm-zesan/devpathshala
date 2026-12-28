@@ -25,9 +25,9 @@ import { cn } from "@/lib/utils"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
-const SIDEBAR_WIDTH = "16rem"
+const SIDEBAR_WIDTH = "244px"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
-const SIDEBAR_WIDTH_ICON = "3.5rem"
+const SIDEBAR_WIDTH_ICON = "56px"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
 type SidebarContext = {
@@ -136,7 +136,7 @@ function SidebarProvider({
           } as React.CSSProperties
         }
         className={cn(
-          "group/sidebar-wrapper bg-zinc-50 dark:bg-zinc-950 has-data-[variant=inset]:bg-zinc-50 dark:has-data-[variant=inset]:bg-zinc-950 flex min-h-svh w-full",
+          "group/sidebar-wrapper bg-zinc-50 dark:bg-[#09090B] flex min-h-screen w-full",
           className
         )}
         {...props}
@@ -187,7 +187,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="bg-zinc-50 text-sidebar-foreground w-(--sidebar-width) p-0 dark:bg-zinc-950 [&>button]:hidden"
+          className="bg-zinc-50 text-sidebar-foreground w-(--sidebar-width) p-0 dark:bg-[#09090B] [&>button]:hidden"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
@@ -237,7 +237,7 @@ function Sidebar({
       >
         <div
           data-sidebar="sidebar"
-          className="bg-zinc-50 dark:bg-zinc-950 group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
+          className="bg-zinc-50 dark:bg-[#09090B] group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
         >
           {children}
         </div>
@@ -302,8 +302,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "relative flex max-w-full flex-1 flex-col bg-white dark:bg-zinc-900",
-        "m-2 min-h-[calc(100vh-1rem)] rounded-xl border border-zinc-200/80 shadow-none dark:border-zinc-800 md:peer-data-[variant=inset]:ml-0",
+        "relative flex min-w-0 flex-1 flex-col p-2 md:pl-0",
         className
       )}
       {...props}
@@ -467,7 +466,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[width,height,padding] hover:bg-zinc-200/50 hover:text-zinc-950 focus-visible:ring-2 active:bg-zinc-200/70 active:text-zinc-950 disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-zinc-200/70 data-[active=true]:font-medium data-[active=true]:text-zinc-950 data-[state=open]:hover:bg-zinc-200/50 data-[state=open]:hover:text-zinc-950 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-50 dark:active:bg-zinc-800 dark:active:text-zinc-50 dark:data-[active=true]:bg-zinc-800 dark:data-[active=true]:text-zinc-50 dark:data-[state=open]:hover:bg-zinc-800/60 dark:data-[state=open]:hover:text-zinc-50 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-lg px-2.5 py-2 text-left text-[13px] outline-hidden ring-sidebar-ring transition-all duration-150 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 hover:text-zinc-950 dark:hover:bg-zinc-800/50 dark:hover:text-white focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-white dark:data-[active=true]:bg-zinc-800/80 data-[active=true]:font-medium data-[active=true]:text-zinc-950 dark:data-[active=true]:text-white data-[active=true]:shadow-[0_1px_2px_rgba(0,0,0,0.05)] data-[active=true]:ring-1 data-[active=true]:ring-zinc-200/80 dark:data-[active=true]:ring-zinc-700/60 group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
   {
     variants: {
       variant: {

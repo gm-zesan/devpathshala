@@ -88,8 +88,8 @@ export default function ArticleShow({
                     currentSlug={article.slug}
                 />
 
-                <main className="min-w-0 flex-1">
-                    <div className="mx-auto max-w-[740px] px-6 py-8 sm:px-10 lg:px-14 lg:py-10">
+                <main className="min-w-0 flex-1 px-6 sm:px-10 lg:px-16 xl:px-20">
+                    <div className="mx-auto max-w-[700px] py-8 lg:py-10">
                         {/* Minimal Breadcrumbs */}
                         {breadcrumbs.length > 0 && (
                             <nav
@@ -288,13 +288,13 @@ export default function ArticleShow({
                                     {adjacent.prev && (
                                         <Link
                                             href={adjacent.prev.url}
-                                            className="group flex h-full flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 shadow-none transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                                            className="group flex h-full flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
                                         >
-                                            <span className="inline-flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
-                                                <ArrowLeft className="size-3.5" />
+                                            <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+                                                <ArrowLeft className="size-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-0.5" />
                                                 পূর্ববর্তী লেসন
                                             </span>
-                                            <span className="mt-1.5 text-sm font-semibold text-zinc-900 group-hover:text-primary dark:text-zinc-100">
+                                            <span className="mt-2 text-sm font-semibold text-zinc-900 transition-colors group-hover:text-teal-700 dark:text-zinc-100 dark:group-hover:text-teal-400">
                                                 {adjacent.prev.title_bn}
                                             </span>
                                         </Link>
@@ -304,13 +304,13 @@ export default function ArticleShow({
                                     {adjacent.next && (
                                         <Link
                                             href={adjacent.next.url}
-                                            className="group flex h-full flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 text-right shadow-none transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                                            className="group flex h-full flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 text-right shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
                                         >
-                                            <span className="inline-flex items-center justify-end gap-1 text-xs text-zinc-500 dark:text-zinc-400">
+                                            <span className="inline-flex items-center justify-end gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
                                                 পরবর্তী লেসন
-                                                <ArrowRight className="size-3.5" />
+                                                <ArrowRight className="size-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5" />
                                             </span>
-                                            <span className="mt-1.5 text-sm font-semibold text-zinc-900 group-hover:text-primary dark:text-zinc-100">
+                                            <span className="mt-2 text-sm font-semibold text-zinc-900 transition-colors group-hover:text-teal-700 dark:text-zinc-100 dark:group-hover:text-teal-400">
                                                 {adjacent.next.title_bn}
                                             </span>
                                         </Link>

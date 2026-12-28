@@ -40,9 +40,20 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             }
         };
 
-        window.addEventListener('keydown', onKeyDown);
+        const onOpenSearchEvent = () => {
+            setSearchOpen(true);
+        };
 
-        return () => window.removeEventListener('keydown', onKeyDown);
+        window.addEventListener('keydown', onKeyDown);
+        window.addEventListener('devpathshala:open-search', onOpenSearchEvent);
+
+        return () => {
+            window.removeEventListener('keydown', onKeyDown);
+            window.removeEventListener(
+                'devpathshala:open-search',
+                onOpenSearchEvent,
+            );
+        };
     }, []);
 
     return (

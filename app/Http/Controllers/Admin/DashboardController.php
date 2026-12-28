@@ -10,13 +10,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Lesson;
 use App\Models\SyncRun;
+use App\Services\Kb\NavigationService;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): Response
+    public function __invoke(NavigationService $navigation): Response
     {
         $allArticles = Article::query()->get([
             'id',
@@ -52,6 +53,37 @@ class DashboardController extends Controller
 
         $lastSync = SyncRun::query()->latest('id')->first();
 
+        $recentArticles = Article::query()
+            ->articles()
+            ->orderByDesc('verified_at')
+            ->orderByDesc('id')
+            ->limit(6)
+            ->get([
+                'id',
+                'slug',
+                'track',
+                'content_type',
+                'status',
+                'admin_status_override',
+                'title_bn',
+                'framework_version',
+                'verified_at',
+            ])
+            ->map(fn (Article $article): array => [
+                'id' => $article->id,
+                'slug' => $article->slug,
+                'title_bn' => $article->title_bn,
+                'track_bn' => $article->track->labelBn(),
+                'content_type_bn' => $article->content_type->labelBn(),
+                'effective_status' => $article->effectiveStatus()->value,
+                'effective_status_bn' => $article->effectiveStatus()->labelBn(),
+                'framework_version' => $article->framework_version,
+                'verified_at' => $article->verified_at?->toDateString(),
+                'public_url' => $article->publicUrl(),
+            ])
+            ->values()
+            ->all();
+
         return Inertia::render('admin/dashboard', [
             'stats' => [
                 'articlesCount' => $nonTips->count(),
@@ -63,6 +95,8 @@ class DashboardController extends Controller
             ],
             'statusCounts' => $statusCounts,
             'trackCounts' => $trackCounts,
+            'trackProgress' => $navigation->trackSummaries(),
+            'recentArticles' => $recentArticles,
             'lastSync' => $lastSync ? [
                 'id' => $lastSync->id,
                 'trigger' => $lastSync->trigger,

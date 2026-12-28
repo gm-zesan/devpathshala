@@ -18,9 +18,9 @@
 
 @theme {
     --font-sans:
-        'Hind Siliguri', 'Noto Sans Bengali', ui-sans-serif, system-ui,
-        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+        'Geist', 'Inter', 'Hind Siliguri', 'Noto Sans Bengali', ui-sans-serif,
+        system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
     --font-mono:
         'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
         monospace;
@@ -214,7 +214,7 @@
 /* Editorial Bangla handbook prose */
 .prose-devpathshala {
     max-width: 100%;
-    font-size: 16px;
+    font-size: 16.5px;
     line-height: 1.85;
     color: #3f3f46;
 }
@@ -322,12 +322,12 @@
 
 .prose-devpathshala :not(pre) > code {
     font-family: var(--font-mono);
-    font-size: 0.86em;
+    font-size: 0.84em;
     background-color: #f4f4f5;
     color: #18181b;
     border: 0;
-    border-radius: 0.25rem;
-    padding: 0.125rem 0.375rem;
+    border-radius: 5px;
+    padding: 0.12em 0.375rem;
     overflow-wrap: break-word;
 }
 
@@ -389,14 +389,14 @@
     margin: 1.5rem 0;
     border: 1px solid #e4e4e7;
     border-radius: 0.75rem;
-    padding: 1rem 1.25rem;
-    background: rgba(250, 250, 250, 0.7);
+    padding: 1.25rem;
+    background: rgba(250, 250, 250, 0.8);
 }
 
 .dark .prose-devpathshala blockquote,
 .dark .prose-devpathshala .callout {
     border-color: #27272a;
-    background: rgba(24, 24, 27, 0.5);
+    background: rgba(24, 24, 27, 0.7);
 }
 
 .prose-devpathshala blockquote > :last-child {
@@ -404,10 +404,17 @@
 }
 
 .prose-devpathshala .callout-title {
-    margin-bottom: 0.35rem;
-    font-size: 0.8125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.005em;
+}
+
+.prose-devpathshala .callout-svg {
+    flex-shrink: 0;
 }
 
 .prose-devpathshala .callout-tip .callout-title {
@@ -453,10 +460,17 @@
 .prose-devpathshala .code-block,
 .prose-devpathshala .code-compare {
     margin: 1.5rem 0;
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.75rem;
     overflow: hidden;
     background: var(--code-bg);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.dark .prose-devpathshala .code-block,
+.dark .prose-devpathshala .code-compare {
+    border-color: #27272a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 .prose-devpathshala .code-compare-panel + .code-compare-panel {
@@ -513,7 +527,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.45rem 0.85rem;
+    padding: 0.5rem 0.9rem;
     background: var(--code-header-bg);
     border-bottom: 1px solid var(--border);
 }
@@ -534,10 +548,13 @@
 }
 
 .prose-devpathshala .code-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 500;
-    padding: 0.25rem 0.6rem;
+    padding: 0.25rem 0.65rem;
     min-height: 28px;
     border-radius: 0.375rem;
     border: 1px solid var(--border);
@@ -545,13 +562,31 @@
     color: var(--foreground);
     cursor: pointer;
     transition:
-        border-color 150ms ease-out,
-        color 150ms ease-out;
+        border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+        color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .prose-devpathshala .code-copy-btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    border-color: #d4d4d8;
+    color: #0f766e;
+}
+
+.dark .prose-devpathshala .code-copy-btn:hover {
+    border-color: #3f3f46;
+    color: #2dd4bf;
+}
+
+.prose-devpathshala .code-copy-btn[data-copied='true'] {
+    border-color: rgba(15, 118, 110, 0.35);
+    background: rgba(15, 118, 110, 0.08);
+    color: #0f766e;
+}
+
+.dark .prose-devpathshala .code-copy-btn[data-copied='true'] {
+    border-color: rgba(45, 212, 191, 0.35);
+    background: rgba(45, 212, 191, 0.1);
+    color: #2dd4bf;
 }
 
 .prose-devpathshala pre {

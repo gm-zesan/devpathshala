@@ -24,6 +24,11 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
             return;
         }
 
+        const firstId = elements[0]?.id;
+        if (firstId) {
+            setActiveId((prev) => prev || firstId);
+        }
+
         const observer = new IntersectionObserver(
             (entries) => {
                 const visible = entries
@@ -64,9 +69,9 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
                         <a
                             href={`#${item.id}`}
                             onClick={onPick}
-                            className={`block transition-colors ${
+                            className={`block transition-colors duration-150 ${
                                 isActive
-                                    ? 'font-semibold text-primary'
+                                    ? 'font-medium text-teal-700 dark:text-teal-400'
                                     : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                             }`}
                         >
@@ -82,9 +87,9 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
                                             <a
                                                 href={`#${child.id}`}
                                                 onClick={onPick}
-                                                className={`block text-[12.5px] leading-snug transition-colors ${
+                                                className={`block text-[12.5px] leading-snug transition-colors duration-150 ${
                                                     childActive
-                                                        ? 'font-semibold text-primary'
+                                                        ? 'font-medium text-teal-700 dark:text-teal-400'
                                                         : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                                                 }`}
                                             >
