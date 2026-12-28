@@ -1,0 +1,66 @@
+{
+  "project": "devpathshala",
+  "generated_at": "2026-12-28T16:32:32+06:00",
+  "generated_from": [
+    "inventory/navigation-tree.json",
+    "inventory.json",
+    "content/**/*.md"
+  ],
+  "tracks": [
+    {
+      "order": 1,
+      "slug": "laravel-rust",
+      "track": "laravel-rust",
+      "title_en": "Laravel Rust",
+      "title_bn": "Laravel Rust",
+      "description_bn": "Laravel PHP জানা ডেভেলপারদের জন্য Laravel Rust শেখার পূর্ণাঙ্গ বাংলা ট্র্যাক: ইনস্টলেশন, রাউটিং, টাইপড মডেল, মাইগ্রেশন থেকে ডিপ্লয় পর্যন্ত।",
+      "url": "/tracks/laravel-rust",
+      "module_count": 12,
+      "lesson_count": 40,
+      "verified_lesson_count": 18,
+      "planned_lesson_count": 22,
+      "verified_content_files": 57,
+      "verified_article_files": 18,
+      "verified_quick_tip_files": 39,
+      "framework_versions_verified": [
+        "0.7.0"
+      ]
+    },
+    {
+      "order": 2,
+      "slug": "laravel-go",
+      "track": "laravel-go",
+      "title_en": "Laravel Go",
+      "title_bn": "Laravel Go",
+      "description_bn": "Laravel PHP জানা ডেভেলপারদের জন্য Laravel Go শেখার বাংলা ট্র্যাক। কনটেন্ট ধাপে ধাপে যুক্ত হবে।",
+      "url": "/tracks/laravel-go",
+      "module_count": 10,
+      "lesson_count": 18,
+      "verified_lesson_count": 14,
+      "planned_lesson_count": 4,
+      "verified_content_files": 14,
+      "verified_article_files": 14,
+      "verified_quick_tip_files": 0,
+      "framework_versions_verified": [
+        "0.7.0"
+      ]
+    },
+    {
+      "order": 3,
+      "slug": "shared",
+      "track": "shared",
+      "title_en": "Shared: Rust, Go and PHP",
+      "title_bn": "শেয়ার্ড: Rust, Go আর PHP",
+      "description_bn": "Laravel PHP, Laravel Rust আর Laravel Go-এর তুলনা, বেঞ্চমার্ক, ইকোসিস্টেম আর Quick Tips।",
+      "url": "/tracks/shared",
+      "module_count": 5,
+      "lesson_count": 50,
+      "verified_lesson_count": 39,
+      "planned_lesson_count": 11,
+      "verified_content_files": 0,
+      "verified_article_files": 0,
+      "verified_quick_tip_files": 0,
+      "framework_versions_verified": []
+    }
+  ]
+}

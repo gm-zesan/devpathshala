@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Admin;
+
+use App\Enums\ArticleStatus;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\ArticleFilterRequest;
+use App\Models\Article;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class QuickTipController extends Controller
+{
+    public function __invoke(ArticleFilterRequest $request): Response
+    {
+        $validated = $request->validated();
+        $status = (string) ($validated['status'] ?? '');
+        $q = trim((string) ($validated['q'] ?? ''));
+
+        $query = Article::query()
+            ->quickTips()
+            ->orderBy('sort_order')
+            ->orderBy('id');
+
+        if ($status !== '') {
+            $query->whereRaw('COALESCE(admin_status_override, status) = ?', [$status]);
+        }
+        if ($q !== '') {
+            $like = "%{$q}%";
+            $query->where(function ($sub) use ($like): void {
+                $sub->where('title_bn', 'like', $like)
+                    ->orWhere('slug', 'like', $like)
+                    ->orWhere('category', 'like', $like);
+            });
+        }
+
+        $tips = $query->get([
+            'id',
+            'slug',
+            'category',
+            'difficulty',
+            'status',
+            'admin_status_override',
+            'title_bn',
+            'framework_version',
+            'verified_at',
+            'sort_order',
+            'is_listed',
+        ])->map(fn (Article $tip): array => [
+            'id' => $tip->id,
+            'slug' => $tip->slug,
+            'category' => $tip->category,
+            'difficulty_bn' => $tip->difficulty->labelBn(),
+            'effective_status' => $tip->effectiveStatus()->value,
+            'effective_status_bn' => $tip->effectiveStatus()->labelBn(),
+            'title_bn' => $tip->title_bn,
+            'framework_version' => $tip->framework_version,
+            'verified_at' => $tip->verified_at?->toDateString(),
+            'sort_order' => $tip->sort_order,
+            'is_listed' => $tip->is_listed,
+        ])->values();
+
+        return Inertia::render('admin/quick-tips/index', [
+            'tips' => $tips,
+            'filters' => [
+                'status' => $status,
+                'q' => $q,
+            ],
+            'statuses' => collect(ArticleStatus::cases())->map(fn (ArticleStatus $s): array => [
+                'value' => $s->value,
+                'label' => $s->labelBn(),
+            ])->all(),
+        ]);
+    }
+}

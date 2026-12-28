@@ -1,0 +1,94 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ModuleController as AdminModuleController;
+use App\Http\Controllers\Admin\PreviewController as AdminPreviewController;
+use App\Http\Controllers\Admin\QuickTipController as AdminQuickTipController;
+use App\Http\Controllers\Admin\SearchHealthController as AdminSearchHealthController;
+use App\Http\Controllers\Admin\SyncController as AdminSyncController;
+use App\Http\Controllers\Admin\TrackController as AdminTrackController;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\QuickTipController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\TrackController;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use Inertia\Response as InertiaResponse;
+
+Route::get('/', HomeController::class)->name('home');
+
+Route::get('/tracks/{track}', TrackController::class)
+    ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
+    ->name('tracks.show');
+
+Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
+Route::get('/tips/{article:slug}', [QuickTipController::class, 'show'])->name('tips.show');
+
+Route::get('/search', [SearchController::class, 'index'])->name('search');
+Route::get('/search/suggest', [SearchController::class, 'suggest'])
+    ->middleware('throttle:60,1')
+    ->name('search.suggest');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/robots.txt', function (): Response {
+    $sitemapUrl = url('/sitemap.xml');
+    $content = implode("\n", [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /admin',
+        '',
+        "Sitemap: {$sitemapUrl}",
+    ])."\n";
+
+    return response($content, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+})->name('robots');
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/', AdminDashboardController::class)->name('dashboard');
+    Route::get('/articles', [AdminArticleController::class, 'index'])->name('articles.index');
+    Route::get('/articles/{article}', [AdminArticleController::class, 'show'])->name('articles.show');
+    Route::get('/articles/{article}/edit', [AdminArticleController::class, 'edit'])->name('articles.edit');
+    Route::put('/articles/{article}', [AdminArticleController::class, 'update'])->name('articles.update');
+    Route::patch('/articles/{article}/status', [AdminArticleController::class, 'updateStatus'])->name('articles.status');
+
+    Route::get('/quick-tips', AdminQuickTipController::class)->name('quick-tips.index');
+    Route::get('/tracks', AdminTrackController::class)->name('tracks.index');
+    Route::patch('/modules/reorder', [AdminModuleController::class, 'reorder'])->name('modules.reorder');
+    Route::patch('/lessons/reorder', [AdminModuleController::class, 'reorderLessons'])->name('lessons.reorder');
+
+    Route::get('/sync', [AdminSyncController::class, 'index'])->name('sync.index');
+    Route::post('/sync', [AdminSyncController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('sync.store');
+    Route::get('/sync/{syncRun}', [AdminSyncController::class, 'show'])->name('sync.show');
+
+    Route::get('/preview', [AdminPreviewController::class, 'index'])->name('preview.index');
+    Route::post('/preview', [AdminPreviewController::class, 'store'])->name('preview');
+
+    Route::get('/search-health', [AdminSearchHealthController::class, 'index'])->name('search-health');
+    Route::post('/search-health/rebuild', [AdminSearchHealthController::class, 'rebuild'])->name('search-health.rebuild');
+});
+
+Route::middleware(['auth', 'verified'])->group(function (): void {
+    Route::get('dashboard', function (Request $request): RedirectResponse|InertiaResponse {
+        if ($request->user()?->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return Inertia::render('dashboard');
+    })->name('dashboard');
+});
+
+require __DIR__.'/settings.php';
+
+Route::get('/{track}/{article:slug}', ArticleController::class)
+    ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
+    ->name('articles.show');

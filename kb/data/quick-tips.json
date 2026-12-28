@@ -1,0 +1,1666 @@
+{
+  "project": "devpathshala",
+  "generated_at": "2026-12-28T16:32:32+06:00",
+  "generated_from": [
+    "content/quick-tip/*.md",
+    "inventory/navigation-tree.json"
+  ],
+  "verified_count": 39,
+  "planned_count": 0,
+  "groups": [
+    {
+      "order": 1,
+      "group_id": "tips-cli",
+      "category": "cli",
+      "title_en": "CLI",
+      "title_bn": "CLI tips",
+      "tip_ids": [
+        "tip-which-laravel",
+        "tip-crate-is-app",
+        "tip-cargo-run-commands"
+      ],
+      "verified_tip_ids": [
+        "tip-which-laravel",
+        "tip-crate-is-app",
+        "tip-cargo-run-commands"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 2,
+      "group_id": "tips-database",
+      "category": "database",
+      "title_en": "Database",
+      "title_bn": "Database tips",
+      "tip_ids": [
+        "tip-sqlite-rwc",
+        "tip-no-rollback",
+        "tip-flat-migrations"
+      ],
+      "verified_tip_ids": [
+        "tip-sqlite-rwc",
+        "tip-no-rollback",
+        "tip-flat-migrations"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 3,
+      "group_id": "tips-routing",
+      "category": "routing",
+      "title_en": "Routing",
+      "title_bn": "Routing tips",
+      "tip_ids": [
+        "tip-type-is-constraint",
+        "tip-enum-params",
+        "tip-route-list-filters",
+        "tip-middleware-enum-params",
+        "tip-webhooks-skip-csrf"
+      ],
+      "verified_tip_ids": [
+        "tip-type-is-constraint",
+        "tip-enum-params",
+        "tip-route-list-filters",
+        "tip-middleware-enum-params",
+        "tip-webhooks-skip-csrf"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 4,
+      "group_id": "tips-models",
+      "category": "models",
+      "title_en": "Models",
+      "title_bn": "Model tips",
+      "tip_ids": [
+        "tip-bind-by-slug",
+        "tip-reserved-fields",
+        "tip-increment-in-sql",
+        "tip-no-lazy-loading",
+        "tip-pivot-is-join-row"
+      ],
+      "verified_tip_ids": [
+        "tip-bind-by-slug",
+        "tip-reserved-fields",
+        "tip-increment-in-sql",
+        "tip-no-lazy-loading",
+        "tip-pivot-is-join-row"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 5,
+      "group_id": "tips-workflows",
+      "category": "workflows",
+      "title_en": "Workflows",
+      "title_bn": "Workflow tips",
+      "tip_ids": [
+        "tip-name-workflows",
+        "tip-delay-queues"
+      ],
+      "verified_tip_ids": [
+        "tip-name-workflows",
+        "tip-delay-queues"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 6,
+      "group_id": "tips-deployment",
+      "category": "deployment",
+      "title_en": "Deploy",
+      "title_bn": "Deploy tips",
+      "tip_ids": [
+        "tip-health-route",
+        "tip-binary-on-servers"
+      ],
+      "verified_tip_ids": [
+        "tip-health-route",
+        "tip-binary-on-servers"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 7,
+      "group_id": "tips-validation",
+      "category": "validation",
+      "title_en": "Validation",
+      "title_bn": "Validation tips",
+      "tip_ids": [
+        "tip-input-says-who",
+        "tip-one-of-takes-brackets"
+      ],
+      "verified_tip_ids": [
+        "tip-input-says-who",
+        "tip-one-of-takes-brackets"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 8,
+      "group_id": "tips-queues",
+      "category": "queues",
+      "title_en": "Queues",
+      "title_bn": "Queue tips",
+      "tip_ids": [
+        "tip-jobs-try-once",
+        "tip-missing-model-deletes",
+        "tip-name-scheduled-callbacks"
+      ],
+      "verified_tip_ids": [
+        "tip-jobs-try-once",
+        "tip-missing-model-deletes",
+        "tip-name-scheduled-callbacks"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 9,
+      "group_id": "tips-testing",
+      "category": "testing",
+      "title_en": "Testing",
+      "title_bn": "Testing tips",
+      "tip_ids": [
+        "tip-ids-keep-climbing",
+        "tip-travel-needs-now",
+        "tip-fake-the-network",
+        "tip-one-test-program"
+      ],
+      "verified_tip_ids": [
+        "tip-ids-keep-climbing",
+        "tip-travel-needs-now",
+        "tip-fake-the-network",
+        "tip-one-test-program"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 10,
+      "group_id": "tips-authentication",
+      "category": "authentication",
+      "title_en": "Auth",
+      "title_bn": "Auth tips",
+      "tip_ids": [
+        "tip-lowercase-emails",
+        "tip-logout-everywhere",
+        "tip-hide-in-every-ability",
+        "tip-before-skips-async-checks"
+      ],
+      "verified_tip_ids": [
+        "tip-lowercase-emails",
+        "tip-logout-everywhere",
+        "tip-hide-in-every-ability",
+        "tip-before-skips-async-checks"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 11,
+      "group_id": "tips-frontend",
+      "category": "frontend",
+      "title_en": "Frontend",
+      "title_bn": "Frontend tips",
+      "tip_ids": [
+        "tip-copy-before-defer",
+        "tip-camelcase-props"
+      ],
+      "verified_tip_ids": [
+        "tip-copy-before-defer",
+        "tip-camelcase-props"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 12,
+      "group_id": "tips-mail",
+      "category": "mail",
+      "title_en": "Mail",
+      "title_bn": "Mail tips",
+      "tip_ids": [
+        "tip-mail-renders-on-queue",
+        "tip-no-smtp"
+      ],
+      "verified_tip_ids": [
+        "tip-mail-renders-on-queue",
+        "tip-no-smtp"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 13,
+      "group_id": "tips-cache",
+      "category": "cache",
+      "title_en": "Cache",
+      "title_bn": "Cache tips",
+      "tip_ids": [
+        "tip-get-errors-on-old-shape",
+        "tip-memory-cache-per-process"
+      ],
+      "verified_tip_ids": [
+        "tip-get-errors-on-old-shape",
+        "tip-memory-cache-per-process"
+      ],
+      "planned_tip_ids": []
+    }
+  ],
+  "tips": [
+    {
+      "id": "tip-which-laravel",
+      "slug": "tip-which-laravel",
+      "url": "/tips/tip-which-laravel",
+      "title_bn": "কোন laravel বাইনারি চলছে তা আগে যাচাই করো",
+      "title_en": "Check which laravel binary you are running",
+      "summary_bn": "Laravel Herd বা Composer ইনস্টলারের সাথে নতুন Laravel CLI-এর PATH কনফ্লিক্ট ১ কমান্ডে ধরার ও ঠিক করার উপায়।",
+      "track": "laravel-rust",
+      "category": "cli",
+      "group_id": "tips-cli",
+      "group_order": 1,
+      "order_in_group": 1,
+      "tags": [
+        "cli",
+        "installation",
+        "path",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "laravel-rust-cli-cheat-sheet",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Installation (Resolving PATH conflicts)",
+          "url": "https://laravel.com/rust/docs/installation",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-which-laravel.md",
+      "sha256": "f9e1b0a7d6dcbafb7d70ff06a4126a9c3e3cfaf635b561f2d2ae5f6a782b75c0",
+      "order": 1
+    },
+    {
+      "id": "tip-crate-is-app",
+      "slug": "tip-crate-is-app",
+      "url": "/tips/tip-crate-is-app",
+      "title_bn": "প্রজেক্ট ফোল্ডারের নামে নয়, সবসময় app:: থেকে ইমপোর্ট করো",
+      "title_en": "Import from app::, not your folder name",
+      "summary_bn": "প্রজেক্টের নাম desh-courier হলেও লাইব্রেরি crate সবসময় app নামে থাকে, তাই এক্সটার্নাল ও টেস্ট ইমপোর্টে app:: ব্যবহার করো।",
+      "track": "laravel-rust",
+      "category": "cli",
+      "group_id": "tips-cli",
+      "group_order": 1,
+      "order_in_group": 2,
+      "tags": [
+        "cli",
+        "project-structure",
+        "imports",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "getting-started-with-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Installation",
+          "url": "https://laravel.com/rust/docs/installation",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-crate-is-app.md",
+      "sha256": "8ffb8469e484fd90c94d5fd46259b518e695799b1a398bb154d3f047619690bb",
+      "order": 2
+    },
+    {
+      "id": "tip-cargo-run-commands",
+      "slug": "tip-cargo-run-commands",
+      "url": "/tips/tip-cargo-run-commands",
+      "title_bn": "CI বা সার্ভারে laravel CLI না থাকলে cargo run -- ব্যবহার করো",
+      "title_en": "No laravel CLI? Use cargo run --",
+      "summary_bn": "GitHub Actions বা Docker কনটেইনারে laravel CLI ইনস্টল না থাকলেও cargo run -- দিয়ে একই অ্যাপ কমান্ড চালানোর উপায়।",
+      "track": "laravel-rust",
+      "category": "cli",
+      "group_id": "tips-cli",
+      "group_order": 1,
+      "order_in_group": 3,
+      "tags": [
+        "cli",
+        "cargo",
+        "ci",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "laravel-rust-cli-cheat-sheet",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Development",
+          "url": "https://laravel.com/rust/docs/development",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-cargo-run-commands.md",
+      "sha256": "b68b175e886a8d8e8b35663c8de569b31a370d101710ae55e5a855f04094d069",
+      "order": 3
+    },
+    {
+      "id": "tip-sqlite-rwc",
+      "slug": "tip-sqlite-rwc",
+      "url": "/tips/tip-sqlite-rwc",
+      "title_bn": "SQLite যেন নিজেই ফাইল তৈরি করে, শেষে ?mode=rwc দাও",
+      "title_en": "Let SQLite create its own file with ?mode=rwc",
+      "summary_bn": "নতুন মেশিনে SQLite ডেটাবেস ফাইল না থাকার এরর এড়াতে DATABASE_URL-এর শেষে ?mode=rwc যোগ করার নিয়ম।",
+      "track": "laravel-rust",
+      "category": "database",
+      "group_id": "tips-database",
+      "group_order": 2,
+      "order_in_group": 1,
+      "tags": [
+        "database",
+        "sqlite",
+        "env",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "migrations-and-the-database-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Installation",
+          "url": "https://laravel.com/rust/docs/installation",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-sqlite-rwc.md",
+      "sha256": "4a060197086aa9e511a2edd70817ba729609946123d40257f973e9dda005983e",
+      "order": 4
+    },
+    {
+      "id": "tip-no-rollback",
+      "slug": "tip-no-rollback",
+      "url": "/tips/tip-no-rollback",
+      "title_bn": "Laravel Rust-এ কোনো migrate:rollback নেই - সবসময় ফরওয়ার্ড যাও",
+      "title_en": "There is no migrate:rollback",
+      "summary_bn": "down() মেথডের বদলে প্রোডাকশনে নতুন ফরওয়ার্ড মাইগ্রেশন এবং লোকালে migrate:fresh ব্যবহার করার নিয়ম।",
+      "track": "laravel-rust",
+      "category": "database",
+      "group_id": "tips-database",
+      "group_order": 2,
+      "order_in_group": 2,
+      "tags": [
+        "database",
+        "migrations",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "migrations-and-the-database-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Migrations",
+          "url": "https://laravel.com/rust/docs/migrations",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-no-rollback.md",
+      "sha256": "93e2e4d68d309d49ac2d407f153d43bfd38130c12e20fe7b5e2e22ad70654b03",
+      "order": 5
+    },
+    {
+      "id": "tip-flat-migrations",
+      "slug": "tip-flat-migrations",
+      "url": "/tips/tip-flat-migrations",
+      "title_bn": "সব মাইগ্রেশন ফাইল একটি ফ্ল্যাট ফোল্ডারে রাখো",
+      "title_en": "Keep migrations in one flat folder",
+      "summary_bn": "laravel::db::migrations! ম্যাক্রো সাবফোল্ডারের ফাইল কম্পাইল করে না, তাই সব মাইগ্রেশন সরাসরি database/migrations ফোল্ডারে রাখো।",
+      "track": "laravel-rust",
+      "category": "database",
+      "group_id": "tips-database",
+      "group_order": 2,
+      "order_in_group": 3,
+      "tags": [
+        "database",
+        "migrations",
+        "gotcha",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "migrations-and-the-database-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Migrations",
+          "url": "https://laravel.com/rust/docs/migrations",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-flat-migrations.md",
+      "sha256": "d74d0cd44de690062fc37138217ebe4da09242911780a1faa93fd7ded463c805",
+      "order": 6
+    },
+    {
+      "id": "tip-type-is-constraint",
+      "slug": "tip-type-is-constraint",
+      "url": "/tips/tip-type-is-constraint",
+      "title_bn": "whereNumber() লাগবে না, প্যারামিটারের টাইপই ভ্যালিডেশন",
+      "title_en": "Let the parameter type do the validation",
+      "summary_bn": "Laravel Rust-এ Params<u64> ব্যবহার করলে নন-নিউমেরিক URL সেগমেন্টে হ্যান্ডলার রান হওয়ার আগেই অটোমেটিক 404 রিটার্ন হয়।",
+      "track": "laravel-rust",
+      "category": "routing",
+      "group_id": "tips-routing",
+      "group_order": 3,
+      "order_in_group": 1,
+      "tags": [
+        "routing",
+        "params",
+        "types",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "routing-for-laravel-developers",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Routing",
+          "url": "https://laravel.com/rust/docs/routing",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-type-is-constraint.md",
+      "sha256": "f815a37f336ce0c597c83cbb5b5d366ebf964b89dcd411276188e75c34a4de7b",
+      "order": 7
+    },
+    {
+      "id": "tip-enum-params",
+      "slug": "tip-enum-params",
+      "url": "/tips/tip-enum-params",
+      "title_bn": "URL সেগমেন্ট নির্দিষ্ট কয়েকটি শব্দে সীমাবদ্ধ করো enum দিয়ে",
+      "title_en": "Limit a URL segment to a few words with an enum",
+      "summary_bn": "রেজেক্স বা whereIn()-এর বদলে Deserialize enum প্যারামিটার দিয়ে অবৈধ URL সেগমেন্টে অটো 404 রিটার্ন করার কৌশল।",
+      "track": "laravel-rust",
+      "category": "routing",
+      "group_id": "tips-routing",
+      "group_order": 3,
+      "order_in_group": 2,
+      "tags": [
+        "routing",
+        "enum",
+        "params",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "routing-for-laravel-developers",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Routing",
+          "url": "https://laravel.com/rust/docs/routing",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-enum-params.md",
+      "sha256": "a3d9eaa20cf694c9a40b75ff314b10481e60425310a7b992ffc56715bea289ee",
+      "order": 8
+    },
+    {
+      "id": "tip-route-list-filters",
+      "slug": "tip-route-list-filters",
+      "url": "/tips/tip-route-list-filters",
+      "title_bn": "হ্যান্ডলার, পাথ ও মিডলওয়্যার অনুযায়ী route:list ফিল্টার করো",
+      "title_en": "Filter route:list by handler and inspect middleware",
+      "summary_bn": "বড় অ্যাপে নির্দিষ্ট মডিউলের রাউট, মিডলওয়্যার এবং স্ক্রিপ্টের জন্য JSON আউটপুট দেখতে laravel route:list-এর ফ্ল্যাগ ব্যবহার করো।",
+      "track": "laravel-rust",
+      "category": "routing",
+      "group_id": "tips-routing",
+      "group_order": 3,
+      "order_in_group": 3,
+      "tags": [
+        "routing",
+        "cli",
+        "debugging",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "routing-for-laravel-developers",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Routing",
+          "url": "https://laravel.com/rust/docs/routing",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-route-list-filters.md",
+      "sha256": "14e4ebb71197148c6dc74d9613d734c24ea3f81b85d42ccc60586a442ba0c46d",
+      "order": 9
+    },
+    {
+      "id": "tip-middleware-enum-params",
+      "slug": "tip-middleware-enum-params",
+      "url": "/tips/tip-middleware-enum-params",
+      "title_bn": "মিডলওয়্যার প্যারামিটারে স্ট্রিং নয়, টাইপড enum পাস করো",
+      "title_en": "Middleware parameters can be typed enums",
+      "summary_bn": "স্ট্রিং টাইপো থেকে নীরব 403 বাগ এড়াতে #[middleware] ফাংশনে next-এর পর টাইপড enum প্যারামিটার নেওয়ার নিয়ম।",
+      "track": "laravel-rust",
+      "category": "routing",
+      "group_id": "tips-routing",
+      "group_order": 3,
+      "order_in_group": 4,
+      "tags": [
+        "routing",
+        "middleware",
+        "enum",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "middleware-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Middleware",
+          "url": "https://laravel.com/rust/docs/middleware",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-middleware-enum-params.md",
+      "sha256": "ed07f0a6c23bd2816e2664980edc807cb9b49743ed1621966f81dcceeb976b6d",
+      "order": 10
+    },
+    {
+      "id": "tip-webhooks-skip-csrf",
+      "slug": "tip-webhooks-skip-csrf",
+      "url": "/tips/tip-webhooks-skip-csrf",
+      "title_bn": "পুরো ওয়েবহুক গ্রুপ থেকে এক লাইনে CSRF বাদ দাও",
+      "title_en": "Skip CSRF for a whole webhooks group",
+      "summary_bn": "without_middleware::<PreventRequestForgery>() ব্যবহার করে পেমেন্ট ও কুরিয়ার ওয়েবহুক গ্রুপ (নেস্টেড গ্রুপসহ) থেকে CSRF বাদ দেওয়ার নিরাপদ উপায়।",
+      "track": "laravel-rust",
+      "category": "routing",
+      "group_id": "tips-routing",
+      "group_order": 3,
+      "order_in_group": 5,
+      "tags": [
+        "routing",
+        "middleware",
+        "csrf",
+        "webhooks",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "middleware-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Middleware",
+          "url": "https://laravel.com/rust/docs/middleware",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-webhooks-skip-csrf.md",
+      "sha256": "f8373876fa2d8ce84cca18b4b7b21a1008192af7a62d73234cbc70fa5dce3922",
+      "order": 11
+    },
+    {
+      "id": "tip-bind-by-slug",
+      "slug": "tip-bind-by-slug",
+      "url": "/tips/tip-bind-by-slug",
+      "title_bn": "এক জায়গাতেই ট্র্যাকিং কোড বা স্লাগ দিয়ে মডেল বাইন্ড করো",
+      "title_en": "Bind models by slug or tracking code in one place",
+      "summary_bn": "একটি রাউটের জন্য {parcel:tracking_code} অথবা পুরো অ্যাপের জন্য #[model(route_key = 'tracking_code')] ব্যবহারের কৌশল।",
+      "track": "laravel-rust",
+      "category": "models",
+      "group_id": "tips-models",
+      "group_order": 4,
+      "order_in_group": 1,
+      "tags": [
+        "models",
+        "routing",
+        "model-binding",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "typed-models-for-eloquent-developers",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Models",
+          "url": "https://laravel.com/rust/docs/models",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-bind-by-slug.md",
+      "sha256": "7f39a3783363357d93b2280987fa03e92f55faa8d403f1f0fadbb8a91860d926",
+      "order": 12
+    },
+    {
+      "id": "tip-reserved-fields",
+      "slug": "tip-reserved-fields",
+      "url": "/tips/tip-reserved-fields",
+      "title_bn": "query বা update নামের কলাম থাকলে #[column] দিয়ে রিনেম করো",
+      "title_en": "A column named query needs a rename with #[column]",
+      "summary_bn": "#[model] ম্যাক্রোর রিজার্ভড মেথড নামগুলোর (query, find, create, update, delete, load_where) সাথে কলামের নাম মিললে #[column] দিয়ে সমাধান করো।",
+      "track": "laravel-rust",
+      "category": "models",
+      "group_id": "tips-models",
+      "group_order": 4,
+      "order_in_group": 2,
+      "tags": [
+        "models",
+        "columns",
+        "gotcha",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "typed-models-for-eloquent-developers",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Models",
+          "url": "https://laravel.com/rust/docs/models",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-reserved-fields.md",
+      "sha256": "3e25bfa8f7605c065a6d219d83faf4d8a732fc37834f0f23322c8434bff0e62e",
+      "order": 13
+    },
+    {
+      "id": "tip-increment-in-sql",
+      "slug": "tip-increment-in-sql",
+      "url": "/tips/tip-increment-in-sql",
+      "title_bn": "এক কোয়েরিতেই অনেক রো-এর কলাম অ্যাটমিকভাবে বাড়াও",
+      "title_en": "Bump a column on many rows in one SQL query",
+      "summary_bn": "রো মেমোরিতে লোড না করেই update! ম্যাক্রো ও += অপারেটর দিয়ে এক SQL কোয়েরিতে শত শত পার্সেলের কাউন্টার বাড়ানোর উপায়।",
+      "track": "laravel-rust",
+      "category": "models",
+      "group_id": "tips-models",
+      "group_order": 4,
+      "order_in_group": 3,
+      "tags": [
+        "models",
+        "queries",
+        "atomic",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "typed-models-for-eloquent-developers",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Models",
+          "url": "https://laravel.com/rust/docs/models",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-increment-in-sql.md",
+      "sha256": "13a4919e426852cc29402fcc45ee80835d9e354cf441b26d0054e8e3fb9f2bcd",
+      "order": 14
+    },
+    {
+      "id": "tip-no-lazy-loading",
+      "slug": "tip-no-lazy-loading",
+      "url": "/tips/tip-no-lazy-loading",
+      "title_bn": "রিলেশনশিপ কখনো lazy-load হয় না - আগে .with() দাও",
+      "title_en": "Relationships never lazy-load",
+      "summary_bn": "Laravel Rust-এ N+1 কোয়েরি পুরোপুরি বন্ধ করতে রিলেশনশিপ পড়া মাত্র প্যানিক করে; আগে .with() দিয়ে eager load করার নিয়ম।",
+      "track": "laravel-rust",
+      "category": "models",
+      "group_id": "tips-models",
+      "group_order": 4,
+      "order_in_group": 4,
+      "tags": [
+        "models",
+        "relationships",
+        "n+1",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "relationships-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Model Relationships",
+          "url": "https://laravel.com/rust/docs/model-relationships",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-no-lazy-loading.md",
+      "sha256": "69f22d0226621af3685dd41aecd19865b80043f4b3f8f2797d746f9175574f36",
+      "order": 15
+    },
+    {
+      "id": "tip-pivot-is-join-row",
+      "slug": "tip-pivot-is-join-row",
+      "url": "/tips/tip-pivot-is-join-row",
+      "title_bn": "পিভট টেবিলের অতিরিক্ত কলাম পায় টাইপড #[join_row] স্ট্রাক্ট",
+      "title_en": "Pivot columns get a typed #[join_row] struct",
+      "summary_bn": "Eloquent-এর স্ট্রিং-ভিত্তিক withPivot()-এর বদলে #[join_row] স্ট্রাক্ট ও BelongsToMany<Model, JoinRow> দিয়ে কম্পাইল-টাইম সেফ পিভট ডেটা পড়া।",
+      "track": "laravel-rust",
+      "category": "models",
+      "group_id": "tips-models",
+      "group_order": 4,
+      "order_in_group": 5,
+      "tags": [
+        "models",
+        "relationships",
+        "pivot",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "relationships-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Docs - Model Relationships",
+          "url": "https://laravel.com/rust/docs/model-relationships",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-pivot-is-join-row.md",
+      "sha256": "d73fe2a607953c91dd20ff1446340f0447a8c017298c72cf6cac878e34f96853",
+      "order": 16
+    },
+    {
+      "id": "tip-name-workflows",
+      "slug": "tip-name-workflows",
+      "url": "/tips/tip-name-workflows",
+      "title_bn": "প্রোডাকশনে ডিপ্লয়ের আগেই প্রতিটি Workflow-কে স্থায়ী নাম দাও",
+      "title_en": "Name every workflow before you deploy",
+      "summary_bn": "স্লিপিং ওয়ার্কফ্লো নাম দিয়ে নিজের কোড খুঁজে পায়; ডিফল্ট মডিউল পাথ বদলে যাওয়ার ঝুঁকি এড়াতে #[workflow(name = '...')] ব্যবহার করো।",
+      "track": "laravel-rust",
+      "category": "workflows",
+      "group_id": "tips-workflows",
+      "group_order": 5,
+      "order_in_group": 1,
+      "tags": [
+        "workflows",
+        "refactoring",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "durable-workflows-explained",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Workflows (Defining workflows)",
+          "url": "https://laravel.com/rust/docs/workflows#defining-workflows",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-name-workflows.md",
+      "sha256": "1b654a7a53e94725235e7ce53d95812f0d859bb0f19f823aee9140a2a87bb7bc",
+      "order": 17
+    },
+    {
+      "id": "tip-delay-queues",
+      "slug": "tip-delay-queues",
+      "url": "/tips/tip-delay-queues",
+      "title_bn": "Workflow-এর run.sleep কাজ করতে ডিলে-সাপোর্টেড Queue দরকার",
+      "title_en": "Workflow sleeps need a queue that supports delays",
+      "summary_bn": "database, redis ও স্ট্যান্ডার্ড sqs কিউ ডিলে সাপোর্ট করে; SQS FIFO ডিলে সাপোর্ট করে না, আর sync ড্রাইভারে প্রথম sleep-এই রান আটকে থাকে।",
+      "track": "laravel-rust",
+      "category": "workflows",
+      "group_id": "tips-workflows",
+      "group_order": 5,
+      "order_in_group": 2,
+      "tags": [
+        "workflows",
+        "queues",
+        "sqs",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "durable-workflows-explained",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Workflows (Sleeping)",
+          "url": "https://laravel.com/rust/docs/workflows#sleeping",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-delay-queues.md",
+      "sha256": "9f963e96d7c68954e81e27715eed71b41fac38e6510cc757575b1a8bc10ad37f",
+      "order": 18
+    },
+    {
+      "id": "tip-health-route",
+      "slug": "tip-health-route",
+      "url": "/tips/tip-health-route",
+      "title_bn": "লোড ব্যালেন্সার ও আপটাইম মনিটরের Health Check /up-এ পয়েন্ট করো",
+      "title_en": "Point health checks at /up",
+      "summary_bn": "Laravel Rust-এ /up রুট বিল্ট-ইন থাকে এবং অ্যাপ বুট হলেই HTTP 200 দেয়; প্রয়োজনে src/app.rs থেকে পাথ বদলানো বা রিমুভ করা যায়।",
+      "track": "laravel-rust",
+      "category": "deployment",
+      "group_id": "tips-deployment",
+      "group_order": 6,
+      "order_in_group": 1,
+      "tags": [
+        "deployment",
+        "health-check",
+        "docker",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "deploying-laravel-rust-to-laravel-cloud",
+      "related_guide_status": "planned",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Deployment (Health checks)",
+          "url": "https://laravel.com/rust/docs/deployment#health-checks",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-health-route.md",
+      "sha256": "d025a21ed58b7ee6081d2219478cb931249a47cd7356a4ab62ff001387e1d86e",
+      "order": 19
+    },
+    {
+      "id": "tip-binary-on-servers",
+      "slug": "tip-binary-on-servers",
+      "url": "/tips/tip-binary-on-servers",
+      "title_bn": "প্রোডাকশন সার্ভারে laravel CLI নয়, সরাসরি কম্পাইলড বাইনারি চালাও",
+      "title_en": "On a server, run the compiled binary directly",
+      "summary_bn": "সার্ভারে Cargo বা laravel CLI ইনস্টল করার দরকার নেই; ./deshcourier বাইনারিই HTTP সার্ভার ও migrate/queue:work/schedule:run সব কমান্ড চালায়।",
+      "track": "laravel-rust",
+      "category": "deployment",
+      "group_id": "tips-deployment",
+      "group_order": 6,
+      "order_in_group": 2,
+      "tags": [
+        "deployment",
+        "cli",
+        "binary",
+        "vps",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "laravel-rust-cli-cheat-sheet",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Deployment (Running the server)",
+          "url": "https://laravel.com/rust/docs/deployment#running-the-server",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-binary-on-servers.md",
+      "sha256": "a1b37bbd75147e43d6615b963fcef5d2e3bc88663ffc380f6f72756e0aec5772",
+      "order": 20
+    },
+    {
+      "id": "tip-input-says-who",
+      "slug": "tip-input-says-who",
+      "url": "/tips/tip-input-says-who",
+      "title_bn": "প্রতিটি #[laravel::input] স্ট্রাক্টে অথরাইজেশন ঘোষণা বাধ্যতামূলক",
+      "title_en": "Every input struct must declare who may submit it",
+      "summary_bn": "#[laravel::input] স্ট্রাক্টে #[validate(anyone)], #[validate(authenticated)] অথবা ValidatesRequest না দিলে কম্পাইল হবে না।",
+      "track": "laravel-rust",
+      "category": "validation",
+      "group_id": "tips-validation",
+      "group_order": 7,
+      "order_in_group": 1,
+      "tags": [
+        "validation",
+        "authorization",
+        "input",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "validation-and-form-requests-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Validation",
+          "url": "https://laravel.com/rust/docs/validation#typed-input",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-input-says-who.md",
+      "sha256": "795e992065392486a7cc668bf4f6cc1d6811b8c5f228b6f9156cb462495d2837",
+      "order": 21
+    },
+    {
+      "id": "tip-one-of-takes-brackets",
+      "slug": "tip-one-of-takes-brackets",
+      "url": "/tips/tip-one-of-takes-brackets",
+      "title_bn": "one_of ও লিস্ট রুলে অপশনগুলো ব্র্যাকেটে দাও (v0.4.0+)",
+      "title_en": "Wrap one_of and list validation choices in brackets",
+      "summary_bn": "v0.4.0 থেকে one_of, not_one_of, contains এবং doesnt_contain রুলে অ্যারে ব্র্যাকেট [...] ব্যবহার করা বাধ্যতামূলক।",
+      "track": "laravel-rust",
+      "category": "validation",
+      "group_id": "tips-validation",
+      "group_order": 7,
+      "order_in_group": 2,
+      "tags": [
+        "validation",
+        "breaking-change",
+        "one-of",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "upgrading-laravel-rust-to-0-4",
+      "related_guide_status": "planned",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Upgrade Guide - v0.4.0",
+          "url": "https://github.com/laravel/rust-framework/blob/0.x/docs/upgrade.md#v0-4-0",
+          "kind": "release-notes"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-one-of-takes-brackets.md",
+      "sha256": "bae77a691a715ed014c1021535ee7f824582c927129ec00e7340a7379df97c42",
+      "order": 22
+    },
+    {
+      "id": "tip-jobs-try-once",
+      "slug": "tip-jobs-try-once",
+      "url": "/tips/tip-jobs-try-once",
+      "title_bn": "না বললে Queue Job মাত্র একবারই চেষ্টা করে (ডিফল্ট tries = 1)",
+      "title_en": "Jobs try once unless you say otherwise",
+      "summary_bn": "Laravel Rust-এ কোনো জব এরর দিলে ডিফল্টভাবে রিট্রাই হয় না; এক্সটার্নাল API বা ওয়েবহুক জবে অবশ্যই tries বা retry_for এবং backoff সেট করো।",
+      "track": "laravel-rust",
+      "category": "queues",
+      "group_id": "tips-queues",
+      "group_order": 8,
+      "order_in_group": 1,
+      "tags": [
+        "queues",
+        "retries",
+        "backoff",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "queues-and-jobs-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Queues (Retries and timeouts)",
+          "url": "https://laravel.com/rust/docs/queues#retries-and-timeouts",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-jobs-try-once.md",
+      "sha256": "316a3aa4cc93d89cbbb0a0c6d7cad5264c9ef0542b60d741d2b8858e128679aa",
+      "order": 23
+    },
+    {
+      "id": "tip-missing-model-deletes",
+      "slug": "tip-missing-model-deletes",
+      "url": "/tips/tip-missing-model-deletes",
+      "title_bn": "মডেল রো ডিলিট হয়ে গেলে Queue Job নিজে থেকেই ডিলিট হয়ে যায়",
+      "title_en": "A deleted model row deletes the queued job by default",
+      "summary_bn": "ওয়ার্কার রান হওয়ার আগে ডেটাবেস থেকে মডেল রো মুছে গেলে Laravel Rust জবটি না চালিয়েই ডিলিট করে; ফেল দেখাতে fail_when_missing_models যোগ করো।",
+      "track": "laravel-rust",
+      "category": "queues",
+      "group_id": "tips-queues",
+      "group_order": 8,
+      "order_in_group": 2,
+      "tags": [
+        "queues",
+        "models",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "queues-and-jobs-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Queues (Models in jobs)",
+          "url": "https://laravel.com/rust/docs/queues#models-in-jobs",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-missing-model-deletes.md",
+      "sha256": "ca732aec9514655a0d82a858cd8bbdab073da26f93f35b39b19820ac3acc1ab4",
+      "order": 24
+    },
+    {
+      "id": "tip-name-scheduled-callbacks",
+      "slug": "tip-name-scheduled-callbacks",
+      "url": "/tips/tip-name-scheduled-callbacks",
+      "title_bn": "on_one_runner বা without_overlapping দেওয়ার আগে Scheduled Callback-এর নাম দাও",
+      "title_en": "Name a scheduled callback before locking it",
+      "summary_bn": "মাল্টি-সার্ভার শিডিউলারে on_one_runner() ও without_overlapping() স্থায়ী লক কী চায়, তাই schedule.call(...)-এ অবশ্যই .name('...') দাও।",
+      "track": "laravel-rust",
+      "category": "queues",
+      "group_id": "tips-queues",
+      "group_order": 8,
+      "order_in_group": 3,
+      "tags": [
+        "scheduling",
+        "queues",
+        "locks",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "build-an-uptime-monitor-with-laravel-rust",
+      "related_guide_status": "planned",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Task Scheduling (Naming tasks)",
+          "url": "https://laravel.com/rust/docs/scheduling#naming-tasks",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-name-scheduled-callbacks.md",
+      "sha256": "005915e43c230e05c1251ea0f2596ec717e1ac37407531cd935f41c72f61279d",
+      "order": 25
+    },
+    {
+      "id": "tip-ids-keep-climbing",
+      "slug": "tip-ids-keep-climbing",
+      "url": "/tips/tip-ids-keep-climbing",
+      "title_bn": "টেস্টে হার্ডকোডেড ID 1 নয়, ফ্যাক্টরি থেকে পাওয়া parcel.id তুলনা করো",
+      "title_en": "Assert against factory model IDs instead of hard-coded 1",
+      "summary_bn": "প্রতিটি টেস্টের ডেটা রোলব্যাক হলেও ডেটাবেসের auto-increment সিকোয়েন্স বাড়তেই থাকে, তাই সবসময় ফ্যাক্টরি মডেলের id ব্যবহার করো।",
+      "track": "laravel-rust",
+      "category": "testing",
+      "group_id": "tips-testing",
+      "group_order": 9,
+      "order_in_group": 1,
+      "tags": [
+        "testing",
+        "factories",
+        "database",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "testing-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Testing",
+          "url": "https://laravel.com/rust/docs/testing",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-ids-keep-climbing.md",
+      "sha256": "b5369c220dd4cc80e88a9a3cc11fe0304db542d6e307ce822c25df340635718f",
+      "order": 26
+    },
+    {
+      "id": "tip-travel-needs-now",
+      "slug": "tip-travel-needs-now",
+      "url": "/tips/tip-travel-needs-now",
+      "title_bn": "app.travel() কাজ করাতে কোডে সবসময় laravel::now() ব্যবহার করো",
+      "title_en": "Read the clock with laravel::now() so app.travel() works",
+      "summary_bn": "টেস্টে app.travel(2.hours()) শুধু laravel::now()-এর ঘড়ি এগিয়ে নেয়; সিস্টেম ক্লক পড়লে টাইম ট্রাভেল কাজ করবে না।",
+      "track": "laravel-rust",
+      "category": "testing",
+      "group_id": "tips-testing",
+      "group_order": 9,
+      "order_in_group": 2,
+      "tags": [
+        "testing",
+        "time-travel",
+        "clock",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "testing-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Time travel",
+          "url": "https://laravel.com/rust/docs/testing#time-travel",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-travel-needs-now.md",
+      "sha256": "05bd6571a9c6ef5443bc1f2593dc0990395790801e54973dc3a93ad9b7b75620",
+      "order": 27
+    },
+    {
+      "id": "tip-fake-the-network",
+      "slug": "tip-fake-the-network",
+      "url": "/tips/tip-fake-the-network",
+      "title_bn": "client::fake() হ্যান্ডল ভেরিয়েবলে ধরে রাখো, নইলে আসল নেটওয়ার্ক চালু হবে",
+      "title_en": "Bind client::fake() to a variable to keep HTTP calls faked",
+      "summary_bn": "client::fake() থেকে পাওয়া হ্যান্ডল ড্রপ হলেই আসল HTTP রিকোয়েস্ট আবার বাইরে যেতে শুরু করে, তাই let _http = client::fake()... লেখো।",
+      "track": "laravel-rust",
+      "category": "testing",
+      "group_id": "tips-testing",
+      "group_order": 9,
+      "order_in_group": 3,
+      "tags": [
+        "testing",
+        "http-client",
+        "fakes",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "build-an-uptime-monitor-with-laravel-rust",
+      "related_guide_status": "planned",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - HTTP Client Testing",
+          "url": "https://laravel.com/rust/docs/http-client#testing",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-fake-the-network.md",
+      "sha256": "b64fe39953d7ffb6d4ea093324dc67fc31a418b569f64e622f125f24ceb9d35c",
+      "order": 28
+    },
+    {
+      "id": "tip-one-test-program",
+      "slug": "tip-one-test-program",
+      "url": "/tips/tip-one-test-program",
+      "title_bn": "সব ফিচার টেস্ট একটি বাইনারিতে (tests/feature/main.rs) রাখো",
+      "title_en": "Put all feature tests in one Cargo test binary",
+      "summary_bn": "tests/ ফোল্ডারের প্রতিটি .rs ফাইল Cargo আলাদা বাইনারি হিসেবে কম্পাইল করে; tests/feature/main.rs প্যাটার্ন ব্যবহার করলে ডিস্ক ও কম্পাইল টাইম অনেক বাঁচে।",
+      "track": "laravel-rust",
+      "category": "testing",
+      "group_id": "tips-testing",
+      "group_order": 9,
+      "order_in_group": 4,
+      "tags": [
+        "testing",
+        "cargo",
+        "performance",
+        "disk-space",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "laravel-rust-target-folder-disk-space",
+      "related_guide_status": "planned",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Testing",
+          "url": "https://laravel.com/rust/docs/testing",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-one-test-program.md",
+      "sha256": "1a7cd628b4791f3b2f4f1d08ed5c95e633fc9b7dc003ec12f31705f44d75a3d9",
+      "order": 29
+    },
+    {
+      "id": "tip-lowercase-emails",
+      "slug": "tip-lowercase-emails",
+      "url": "/tips/tip-lowercase-emails",
+      "title_bn": "সাইন-আপ ও লগইন দুজায়গাতেই ইমেইল লোয়ারকেস করে নাও",
+      "title_en": "Lowercase emails on both signup and login inputs",
+      "summary_bn": "PostgreSQL ও SQLite কেস-সেন্সিটিভ হওয়ায় সাইন-আপ এবং লগইন দুটো ইনপুট স্ট্রাক্টেই #[transform(lowercase)] ব্যবহার করো।",
+      "track": "laravel-rust",
+      "category": "authentication",
+      "group_id": "tips-authentication",
+      "group_order": 10,
+      "order_in_group": 1,
+      "tags": [
+        "authentication",
+        "validation",
+        "email",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "authentication-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Authentication",
+          "url": "https://laravel.com/rust/docs/authentication",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-lowercase-emails.md",
+      "sha256": "77797763d40baccec6fa95ac2b04b568d424c478e9ed8ab4d6519277ea381401",
+      "order": 30
+    },
+    {
+      "id": "tip-logout-everywhere",
+      "slug": "tip-logout-everywhere",
+      "url": "/tips/tip-logout-everywhere",
+      "title_bn": "auth.logout() এক কলেই সব ডিভাইসের remember-me বাতিল করে",
+      "title_en": "auth.logout() invalidates remember-me cookies on all devices",
+      "summary_bn": "Laravel Rust-এ auth.logout().await? সেশন ক্লিয়ার, CSRF রিজেনারেট এবং সব ডিভাইসের remember-me টোকেন একসাথে বাতিল করে।",
+      "track": "laravel-rust",
+      "category": "authentication",
+      "group_id": "tips-authentication",
+      "group_order": 10,
+      "order_in_group": 2,
+      "tags": [
+        "authentication",
+        "logout",
+        "security",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "authentication-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Logging out",
+          "url": "https://laravel.com/rust/docs/authentication#logging-out",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-logout-everywhere.md",
+      "sha256": "b8b8586f51336ad4f023710ced843bfd20325a475881f2c9772b37b9a94a0064",
+      "order": 31
+    },
+    {
+      "id": "tip-hide-in-every-ability",
+      "slug": "tip-hide-in-every-ability",
+      "url": "/tips/tip-hide-in-every-ability",
+      "title_bn": "রেকর্ড লুকাতে হলে পলিসির প্রতিটি অ্যাবিলিটি থেকেই 404 দাও",
+      "title_en": "Return deny_as_not_found() from every policy ability to hide records",
+      "summary_bn": "শুধু view-এ Access::deny_as_not_found() দিয়ে update বা delete-এ 403 দিলে অন্য মার্চেন্টের রেকর্ডের অস্তিত্ব ফাঁস হয়ে যায়।",
+      "track": "laravel-rust",
+      "category": "authentication",
+      "group_id": "tips-authentication",
+      "group_order": 10,
+      "order_in_group": 3,
+      "tags": [
+        "authorization",
+        "policies",
+        "security",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "authorization-and-policies-in-laravel-rust",
+      "related_guide_status": "planned",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Authorization",
+          "url": "https://laravel.com/rust/docs/authorization",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-hide-in-every-ability.md",
+      "sha256": "e55a5a82d3c85d1711b4e1a7d9422412144d2ecd22ed34ad3660f3b9382b411c",
+      "order": 32
+    },
+    {
+      "id": "tip-before-skips-async-checks",
+      "slug": "tip-before-skips-async-checks",
+      "url": "/tips/tip-before-skips-async-checks",
+      "title_bn": "পলিসির before() সব অ্যাবিলিটি (এমনকি অ্যাসিঙ্ক চেকও) স্কিপ করে",
+      "title_en": "Policy before() short-circuits before ability methods and async queries",
+      "summary_bn": "পলিসির before() যদি Some(true) দেয় তবে মূল অ্যাবিলিটি মেথড চলেই না; কোনো নির্দিষ্ট অ্যাবিলিটি অ্যাডমিনের জন্যও খোলা না রাখতে চাইলে ability নাম চেক করে None রিটার্ন করো।",
+      "track": "laravel-rust",
+      "category": "authentication",
+      "group_id": "tips-authentication",
+      "group_order": 10,
+      "order_in_group": 4,
+      "tags": [
+        "authorization",
+        "policies",
+        "before",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "authorization-and-policies-in-laravel-rust",
+      "related_guide_status": "planned",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Authorization",
+          "url": "https://laravel.com/rust/docs/authorization",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-before-skips-async-checks.md",
+      "sha256": "3c30b0a3df5d7c45aef399449d347cc84644544fe036e836959eddd9875be269",
+      "order": 33
+    },
+    {
+      "id": "tip-copy-before-defer",
+      "slug": "tip-copy-before-defer",
+      "url": "/tips/tip-copy-before-defer",
+      "title_bn": "inertia::defer ব্যবহারের আগে মডেল ID লোকাল ভেরিয়েবলে কপি করে নাও",
+      "title_en": "Copy IDs before deferring an Inertia prop",
+      "summary_bn": "inertia::defer(async move || ...) হ্যান্ডলার রিটার্ন হওয়ার পর চলে, তাই parcel বোরো করতে পারে না; আগে let parcel_id = parcel.id; কপি করে মুভ করো।",
+      "track": "laravel-rust",
+      "category": "frontend",
+      "group_id": "tips-frontend",
+      "group_order": 11,
+      "order_in_group": 1,
+      "tags": [
+        "inertia",
+        "defer",
+        "borrow-checker",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "inertia-and-vue-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Inertia (Deferred props)",
+          "url": "https://laravel.com/rust/docs/inertia#deferred-props",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-copy-before-defer.md",
+      "sha256": "669dab7dcf6fbe69620a76ccd116dc018871d83e6875ab80edb79f90b3d2d46e",
+      "order": 34
+    },
+    {
+      "id": "tip-camelcase-props",
+      "slug": "tip-camelcase-props",
+      "url": "/tips/tip-camelcase-props",
+      "title_bn": "props! ম্যাক্রো তোমার লেখা কেসিং হুবহু রাখে: camelCase চাইলে alias লেখো",
+      "title_en": "props! keeps the exact casing you write",
+      "summary_bn": "props! { pending_cod } ফ্রন্টএন্ডে pending_cod হিসেবেই যায়; Vue বা React-এ camelCase চাইলে pendingCod => pending_cod লেখো।",
+      "track": "laravel-rust",
+      "category": "frontend",
+      "group_id": "tips-frontend",
+      "group_order": 11,
+      "order_in_group": 2,
+      "tags": [
+        "inertia",
+        "props",
+        "vue",
+        "react",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "inertia-and-vue-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Inertia (Props)",
+          "url": "https://laravel.com/rust/docs/inertia#props",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-camelcase-props.md",
+      "sha256": "2f9cc888c04e009203a2a60d51907f2026d58f9ba87dfadd8ee608d5721a7d08",
+      "order": 35
+    },
+    {
+      "id": "tip-mail-renders-on-queue",
+      "slug": "tip-mail-renders-on-queue",
+      "url": "/tips/tip-mail-renders-on-queue",
+      "title_bn": "Queued Email কিউয়ে যাওয়ার আগেই রেন্ডার ও ভ্যালিডেট হয়ে যায়",
+      "title_en": "Queued email renders before it is queued",
+      "summary_bn": "mail::to().queue() হ্যান্ডলারেই ইমেইল রেন্ডার করে এনক্রিপ্টেড অবস্থায় কিউ করে; ডিলেড ইমেইলে পাঠানোর মুহূর্তের ফ্রেশ ডেটা চাইলে Job থেকে send() চালাও।",
+      "track": "laravel-rust",
+      "category": "mail",
+      "group_id": "tips-mail",
+      "group_order": 12,
+      "order_in_group": 1,
+      "tags": [
+        "mail",
+        "queues",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "sending-email-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Mail (Queueing mail)",
+          "url": "https://laravel.com/rust/docs/mail#queueing-mail",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-mail-renders-on-queue.md",
+      "sha256": "6374d9dd51956ea394d42355036affe60b496ad91b78f0bc01bd4f0ef088decf",
+      "order": 36
+    },
+    {
+      "id": "tip-no-smtp",
+      "slug": "tip-no-smtp",
+      "url": "/tips/tip-no-smtp",
+      "title_bn": "Laravel Rust-এ বিল্ট-ইন SMTP মেইলার নেই: Resend বা SES ব্যবহার করো",
+      "title_en": "There is no built-in SMTP mailer in Laravel Rust",
+      "summary_bn": "বিল্ট-ইন মেইল ট্রান্সপোর্ট হলো resend, ses, log (ডিফল্ট) ও failover; দ্রুত আসল ইমেইল পাঠাতে MAIL_MAILER=resend সেট করো বা Transport ট্রেইট লেখো।",
+      "track": "laravel-rust",
+      "category": "mail",
+      "group_id": "tips-mail",
+      "group_order": 12,
+      "order_in_group": 2,
+      "tags": [
+        "mail",
+        "resend",
+        "ses",
+        "smtp",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "sending-email-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Mail (Configuration)",
+          "url": "https://laravel.com/rust/docs/mail#configuration",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-no-smtp.md",
+      "sha256": "7ba1970f1603b084277b87c142c5bae7727c81f013cfcba16851896ee776f8c1",
+      "order": 37
+    },
+    {
+      "id": "tip-get-errors-on-old-shape",
+      "slug": "tip-get-errors-on-old-shape",
+      "url": "/tips/tip-get-errors-on-old-shape",
+      "title_bn": "স্ট্রাক্টের ফিল্ড বদলালে cache::get এরর দেয়, কিন্তু cache::remember নিরাপদে রিকম্পিউট করে",
+      "title_en": "cache::get errors when a cached struct shape changes",
+      "summary_bn": "ডিপ্লয়ে ক্যাশড স্ট্রাক্টে নতুন ফিল্ড যোগ করলে cache::get ডিকোড এরর দেয়, অথচ cache::remember ও cache::flexible সেটিকে মিস ধরে নতুন করে ডেটা সেভ করে।",
+      "track": "laravel-rust",
+      "category": "cache",
+      "group_id": "tips-cache",
+      "group_order": 13,
+      "order_in_group": 1,
+      "tags": [
+        "cache",
+        "serialization",
+        "deployment",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "caching-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Cache (Retrieve and store)",
+          "url": "https://laravel.com/rust/docs/cache#retrieve-and-store",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-get-errors-on-old-shape.md",
+      "sha256": "e3d7cdafcf150c90bc49029fba0470357a054b16c26966a6e7f21e7e2efeabd2",
+      "order": 38
+    },
+    {
+      "id": "tip-memory-cache-per-process",
+      "slug": "tip-memory-cache-per-process",
+      "url": "/tips/tip-memory-cache-per-process",
+      "title_bn": "Memory ক্যাশ প্রসেস-লোকাল: মাল্টি-সার্ভারে লক ও cache:clear কাজ করে না",
+      "title_en": "The memory cache is isolated per process",
+      "summary_bn": "CACHE_STORE সেট না থাকলে প্রতিটি প্রসেস আলাদা মেমোরি ক্যাশ রাখে, ফলে লক শেয়ার হয় না এবং laravel cache:clear রানিং সার্ভারের RAM পরিষ্কার করতে পারে না।",
+      "track": "laravel-rust",
+      "category": "cache",
+      "group_id": "tips-cache",
+      "group_order": 13,
+      "order_in_group": 2,
+      "tags": [
+        "cache",
+        "locks",
+        "deployment",
+        "laravel-rust",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-28",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": "caching-in-laravel-rust",
+      "related_guide_status": "verified",
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Cache (Configuration)",
+          "url": "https://laravel.com/rust/docs/cache#configuration",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "content/quick-tip/tip-memory-cache-per-process.md",
+      "sha256": "60967d6d161b9226e520da9df701c2245b12eec2edf93873177d51e2564fdc8b",
+      "order": 39
+    }
+  ]
+}

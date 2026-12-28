@@ -1,0 +1,2295 @@
+{
+  "project": "devpathshala",
+  "generated_at": "2026-12-28T16:32:32+06:00",
+  "generated_from": [
+    "inventory/navigation-tree.json",
+    "inventory.json",
+    "content/**/*.md"
+  ],
+  "status_legend": {
+    "verified": "Bangla Markdown exists in handoff/content and passed primary-source verification (Batch 1).",
+    "planned": "Topic mapped from the curriculum, Bangla content not written yet. Render as disabled / 'শীঘ্রই আসছে' in the sidebar, never link publicly."
+  },
+  "url_rules": {
+    "article": "/{track}/{slug}",
+    "quick_tip": "/tips/{slug}"
+  },
+  "tracks": [
+    {
+      "order": 1,
+      "track": "laravel-rust",
+      "slug": "laravel-rust",
+      "title_en": "Laravel Rust",
+      "title_bn": "Laravel Rust",
+      "modules": [
+        {
+          "order": 1,
+          "module_id": "rust-start",
+          "slug": "rust-start",
+          "title_en": "Start here",
+          "title_bn": "শুরু এখান থেকে",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "getting-started-with-laravel-rust",
+              "slug": "getting-started-with-laravel-rust",
+              "title_en": "Getting Started with Laravel Rust: Install and Build Your First App",
+              "title_bn": "Laravel Rust দিয়ে শুরু: ইনস্টলেশন থেকে প্রথম DeshCourier অ্যাপ",
+              "content_type": "start-here",
+              "kind": "guide",
+              "category": "getting-started",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 7,
+              "framework_version": "0.7.0",
+              "content_path": "content/start-here/getting-started-with-laravel-rust.md",
+              "url": "/laravel-rust/getting-started-with-laravel-rust"
+            },
+            {
+              "order": 2,
+              "id": "rust-basics-for-laravel-developers",
+              "slug": "rust-basics-for-laravel-developers",
+              "title_en": "Rust Basics for Laravel Developers: Only What Laravel Rust Needs",
+              "title_bn": "Laravel ডেভেলপারদের জন্য Rust বেসিকস: শুধু যেটুকু দরকার",
+              "content_type": "start-here",
+              "kind": "guide",
+              "category": "language-basics",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "content/start-here/rust-basics-for-laravel-developers.md",
+              "url": "/laravel-rust/rust-basics-for-laravel-developers"
+            },
+            {
+              "order": 3,
+              "id": "laravel-rust-on-github",
+              "slug": "laravel-rust-on-github",
+              "title_en": "Laravel Rust on GitHub: which repo is which (and Laravel Go's)",
+              "title_bn": "GitHub-এ Laravel Rust: কোন repo কীসের (আর Laravel Go-এর repo)",
+              "content_type": "reference",
+              "kind": "guide",
+              "category": "ecosystem",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 4,
+              "id": "laravel-rust-docs-explained",
+              "slug": "laravel-rust-docs-explained",
+              "title_en": "Laravel Rust docs, explained: a map for Laravel developers",
+              "title_bn": "Laravel Rust docs সহজ ভাষায়: Laravel developer-দের জন্য একটা map",
+              "content_type": "docs-map",
+              "kind": "guide",
+              "category": "reference",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 5,
+              "id": "php-to-laravel-rust-cheat-sheet",
+              "slug": "php-to-laravel-rust-cheat-sheet",
+              "title_en": "PHP to Laravel Rust Cheat Sheet: The Laravel You Know, in Rust",
+              "title_bn": "PHP থেকে Laravel Rust চিট শিট: চেনা Laravel, এখন Rust-এ",
+              "content_type": "cheat-sheet",
+              "kind": "guide",
+              "category": "reference",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 7,
+              "framework_version": "0.7.0",
+              "content_path": "content/cheat-sheet/php-to-laravel-rust-cheat-sheet.md",
+              "url": "/laravel-rust/php-to-laravel-rust-cheat-sheet"
+            },
+            {
+              "order": 6,
+              "id": "laravel-rust-cli-cheat-sheet",
+              "slug": "laravel-rust-cli-cheat-sheet",
+              "title_en": "Laravel Rust CLI Cheat Sheet: From php artisan to the laravel CLI",
+              "title_bn": "Laravel Rust CLI চিট শিট: php artisan থেকে laravel CLI ও Cargo",
+              "content_type": "cli-reference",
+              "kind": "guide",
+              "category": "cli",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "content/cli-reference/laravel-rust-cli-cheat-sheet.md",
+              "url": "/laravel-rust/laravel-rust-cli-cheat-sheet"
+            },
+            {
+              "order": 7,
+              "id": "laravel-rust-faq",
+              "slug": "laravel-rust-faq",
+              "title_en": "Laravel Rust FAQ",
+              "title_bn": "Laravel Rust FAQ",
+              "content_type": "faq",
+              "kind": "guide",
+              "category": "getting-started",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 4,
+          "total_count": 7
+        },
+        {
+          "order": 2,
+          "module_id": "rust-core",
+          "slug": "rust-core",
+          "title_en": "Routing, requests and responses",
+          "title_bn": "Routing, request আর response",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "routing-for-laravel-developers",
+              "slug": "routing-for-laravel-developers",
+              "title_en": "Routing in Laravel Rust for Laravel Developers",
+              "title_bn": "Laravel Rust-এ রাউটিং: টাইপড প্যারামিটার, মডেল বাইন্ডিং ও হ্যান্ডলার লিংকিং",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "routing",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "rust-basics-for-laravel-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/routing-for-laravel-developers.md",
+              "url": "/laravel-rust/routing-for-laravel-developers"
+            },
+            {
+              "order": 2,
+              "id": "middleware-in-laravel-rust",
+              "slug": "middleware-in-laravel-rust",
+              "title_en": "Middleware in Laravel Rust for Laravel Developers",
+              "title_bn": "Laravel Rust-এ মিডলওয়্যার: অ্যাসিঙ্ক ফাংশন, টাইপড enum প্যারামিটার, লিমিট ও Tower লেয়ার",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "middleware",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "routing-for-laravel-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/middleware-in-laravel-rust.md",
+              "url": "/laravel-rust/middleware-in-laravel-rust"
+            },
+            {
+              "order": 3,
+              "id": "sessions-and-stateless-routes-in-laravel-rust",
+              "slug": "sessions-and-stateless-routes-in-laravel-rust",
+              "title_en": "Sessions and stateless routes in Laravel Rust",
+              "title_bn": "Laravel Rust-এ session আর stateless route",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "sessions",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-for-laravel-developers",
+                "middleware-in-laravel-rust"
+              ],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 4,
+              "id": "validation-and-form-requests-in-laravel-rust",
+              "slug": "validation-and-form-requests-in-laravel-rust",
+              "title_en": "Validation and Form Requests in Laravel Rust",
+              "title_bn": "Laravel Rust-এ ভ্যালিডেশন ও ফর্ম রিকোয়েস্ট: টাইপড ইনপুট, বাধ্যতামূলক অথরাইজেশন ও Sometimes<T>",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "validation",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "routing-for-laravel-developers",
+                "typed-models-for-eloquent-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/validation-and-form-requests-in-laravel-rust.md",
+              "url": "/laravel-rust/validation-and-form-requests-in-laravel-rust"
+            },
+            {
+              "order": 5,
+              "id": "error-handling-and-logging-in-laravel-rust",
+              "slug": "error-handling-and-logging-in-laravel-rust",
+              "title_en": "Error handling and logging in Laravel Rust, coming from Laravel PHP",
+              "title_bn": "Laravel Rust-এ error handling আর logging",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "errors-logging",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 3,
+          "total_count": 5
+        },
+        {
+          "order": 3,
+          "module_id": "rust-data",
+          "slug": "rust-data",
+          "title_en": "Models, relationships and database",
+          "title_bn": "Model, relationship আর database",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "typed-models-for-eloquent-developers",
+              "slug": "typed-models-for-eloquent-developers",
+              "title_en": "Typed Models in Laravel Rust for Eloquent Developers",
+              "title_bn": "Laravel Rust-এ টাইপড মডেল: Eloquent-এর অভ্যাস কম্পাইল-টাইম সেফটিতে",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "models",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "rust-basics-for-laravel-developers",
+                "routing-for-laravel-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/typed-models-for-eloquent-developers.md",
+              "url": "/laravel-rust/typed-models-for-eloquent-developers"
+            },
+            {
+              "order": 2,
+              "id": "relationships-in-laravel-rust",
+              "slug": "relationships-in-laravel-rust",
+              "title_en": "Model Relationships in Laravel Rust for Eloquent Developers",
+              "title_bn": "Laravel Rust-এ মডেল রিলেশনশিপ: টাইপড ফিল্ড, জিরো লেজি-লোডিং, with_where ও Join-Row মডেল",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "models",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "typed-models-for-eloquent-developers",
+                "migrations-and-the-database-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/relationships-in-laravel-rust.md",
+              "url": "/laravel-rust/relationships-in-laravel-rust"
+            },
+            {
+              "order": 3,
+              "id": "migrations-and-the-database-in-laravel-rust",
+              "slug": "migrations-and-the-database-in-laravel-rust",
+              "title_en": "Migrations and the Database in Laravel Rust for Laravel Developers",
+              "title_bn": "Laravel Rust-এ মাইগ্রেশন ও ডেটাবেস: ফরওয়ার্ড-অনলি স্কিমা ও অনলাইন ইনডেক্স",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "database",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/migrations-and-the-database-in-laravel-rust.md",
+              "url": "/laravel-rust/migrations-and-the-database-in-laravel-rust"
+            }
+          ],
+          "verified_count": 3,
+          "total_count": 3
+        },
+        {
+          "order": 4,
+          "module_id": "rust-security",
+          "slug": "rust-security",
+          "title_en": "Authentication and authorization",
+          "title_bn": "Authentication আর authorization",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "authentication-in-laravel-rust",
+              "slug": "authentication-in-laravel-rust",
+              "title_en": "Authentication in Laravel Rust for Laravel Developers",
+              "title_bn": "Laravel Rust-এ অথেনটিকেশন: সেশন লগইন, অটো থ্রটলিং, Authenticated<T> ও Personal Access Tokens",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "authentication",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-for-laravel-developers",
+                "validation-and-form-requests-in-laravel-rust",
+                "middleware-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/authentication-in-laravel-rust.md",
+              "url": "/laravel-rust/authentication-in-laravel-rust"
+            },
+            {
+              "order": 2,
+              "id": "authorization-and-policies-in-laravel-rust",
+              "slug": "authorization-and-policies-in-laravel-rust",
+              "title_en": "Authorization in Laravel Rust: policies, before() and hidden records",
+              "title_bn": "Laravel Rust-এ authorization আর policy",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "authorization",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "authentication-in-laravel-rust"
+              ],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 1,
+          "total_count": 2
+        },
+        {
+          "order": 5,
+          "module_id": "rust-frontend",
+          "slug": "rust-frontend",
+          "title_en": "Frontend with Inertia",
+          "title_bn": "Inertia দিয়ে frontend",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "inertia-and-vue-in-laravel-rust",
+              "slug": "inertia-and-vue-in-laravel-rust",
+              "title_en": "Inertia and Vue in Laravel Rust",
+              "title_bn": "Laravel Rust-এ Inertia ও Vue: props!, Deferred Props, Shared Data, TokenMismatch ও Testing",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "frontend",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "routing-for-laravel-developers",
+                "validation-and-form-requests-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 12,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/inertia-and-vue-in-laravel-rust.md",
+              "url": "/laravel-rust/inertia-and-vue-in-laravel-rust"
+            }
+          ],
+          "verified_count": 1,
+          "total_count": 1
+        },
+        {
+          "order": 6,
+          "module_id": "rust-background",
+          "slug": "rust-background",
+          "title_en": "Queues, scheduling, workflows and events",
+          "title_bn": "Queue, scheduling, workflow আর event",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "queues-and-jobs-in-laravel-rust",
+              "slug": "queues-and-jobs-in-laravel-rust",
+              "title_en": "Queues and Background Jobs in Laravel Rust",
+              "title_bn": "Laravel Rust-এ Queues ও Background Jobs: টাইপড পে-লোড, রিট্রাই, চেইন ও ব্যাচ প্রসেসিং",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "queues",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "typed-models-for-eloquent-developers",
+                "migrations-and-the-database-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 12,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/queues-and-jobs-in-laravel-rust.md",
+              "url": "/laravel-rust/queues-and-jobs-in-laravel-rust"
+            },
+            {
+              "order": 2,
+              "id": "task-scheduling-in-laravel-rust",
+              "slug": "task-scheduling-in-laravel-rust",
+              "title_en": "Task scheduling in Laravel Rust: cron in code, one server, no overlap",
+              "title_bn": "Laravel Rust-এ task scheduling",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "scheduling",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 3,
+              "id": "durable-workflows-explained",
+              "slug": "durable-workflows-explained",
+              "title_en": "Durable Workflows Explained in Laravel Rust",
+              "title_bn": "Laravel Rust-এ Durable Workflows: স্লিপ, হিউম্যান অ্যাপ্রুভাল, ইনবক্স ও রিপ্লে আর্কিটেকচার",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "workflows",
+              "difficulty": "advanced",
+              "prerequisites": [
+                "queues-and-jobs-in-laravel-rust",
+                "migrations-and-the-database-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 13,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/durable-workflows-explained.md",
+              "url": "/laravel-rust/durable-workflows-explained"
+            },
+            {
+              "order": 4,
+              "id": "events-and-broadcasting-in-laravel-rust",
+              "slug": "events-and-broadcasting-in-laravel-rust",
+              "title_en": "Events, listeners and broadcasting in Laravel Rust",
+              "title_bn": "Laravel Rust-এ event, listener আর broadcasting",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "events",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 2,
+          "total_count": 4
+        },
+        {
+          "order": 7,
+          "module_id": "rust-services",
+          "slug": "rust-services",
+          "title_en": "Cache, mail, notifications and storage",
+          "title_bn": "Cache, mail, notification আর storage",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "caching-in-laravel-rust",
+              "slug": "caching-in-laravel-rust",
+              "title_en": "Caching in Laravel Rust",
+              "title_bn": "Laravel Rust-এ Caching: remember, flexible (SWR), Memoization, Counters ও Atomic Locks",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "cache",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "migrations-and-the-database-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/caching-in-laravel-rust.md",
+              "url": "/laravel-rust/caching-in-laravel-rust"
+            },
+            {
+              "order": 2,
+              "id": "sending-email-in-laravel-rust",
+              "slug": "sending-email-in-laravel-rust",
+              "title_en": "Sending Email in Laravel Rust",
+              "title_bn": "Laravel Rust-এ Email পাঠানো: Mailable, Resend, SES, Failover, Queueing ও mail::fake()",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "mail",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "queues-and-jobs-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/sending-email-in-laravel-rust.md",
+              "url": "/laravel-rust/sending-email-in-laravel-rust"
+            },
+            {
+              "order": 3,
+              "id": "notifications-in-laravel-rust",
+              "slug": "notifications-in-laravel-rust",
+              "title_en": "Notifications in Laravel Rust: mail, SMS and Slack from one struct",
+              "title_bn": "Laravel Rust-এ notification: mail, SMS আর Slack",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "notifications",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 4,
+              "id": "file-storage-and-uploads-in-laravel-rust",
+              "slug": "file-storage-and-uploads-in-laravel-rust",
+              "title_en": "File storage and uploads in Laravel Rust: disks, downloads and signed URLs",
+              "title_bn": "Laravel Rust-এ file storage আর upload",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "storage",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 2,
+          "total_count": 4
+        },
+        {
+          "order": 8,
+          "module_id": "rust-quality",
+          "slug": "rust-quality",
+          "title_en": "Testing",
+          "title_bn": "Testing",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "testing-in-laravel-rust",
+              "slug": "testing-in-laravel-rust",
+              "title_en": "Testing in Laravel Rust for Laravel Developers",
+              "title_bn": "Laravel Rust-এ টেস্টিং: #[laravel::test], ফ্যাক্টরি, client::fake(), টাইম ট্রাভেল ও ফাস্ট বিল্ড",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "testing",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "routing-for-laravel-developers",
+                "validation-and-form-requests-in-laravel-rust",
+                "authentication-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/testing-in-laravel-rust.md",
+              "url": "/laravel-rust/testing-in-laravel-rust"
+            }
+          ],
+          "verified_count": 1,
+          "total_count": 1
+        },
+        {
+          "order": 9,
+          "module_id": "rust-projects",
+          "slug": "rust-projects",
+          "title_en": "Projects",
+          "title_bn": "প্রজেক্ট",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "build-an-uptime-monitor-with-laravel-rust",
+              "slug": "build-an-uptime-monitor-with-laravel-rust",
+              "title_en": "Build an uptime monitor with Laravel Rust: a step-by-step tutorial",
+              "title_bn": "Laravel Rust দিয়ে uptime monitor বানানো (step-by-step)",
+              "content_type": "project-tutorial",
+              "kind": "guide",
+              "category": "projects",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "migrations-and-the-database-in-laravel-rust",
+                "queues-and-jobs-in-laravel-rust",
+                "task-scheduling-in-laravel-rust",
+                "testing-in-laravel-rust"
+              ],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 0,
+          "total_count": 1
+        },
+        {
+          "order": 10,
+          "module_id": "rust-deploy",
+          "slug": "rust-deploy",
+          "title_en": "Deployment, tooling and migration",
+          "title_bn": "Deployment, tooling আর migration",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "deploying-laravel-rust-to-laravel-cloud",
+              "slug": "deploying-laravel-rust-to-laravel-cloud",
+              "title_en": "Deploying Laravel Rust to Laravel Cloud",
+              "title_bn": "Laravel Cloud-এ Laravel Rust deploy করা",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "deployment",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 2,
+              "id": "deploying-laravel-rust-to-a-vps-or-docker",
+              "slug": "deploying-laravel-rust-to-a-vps-or-docker",
+              "title_en": "Deploying Laravel Rust to a VPS or Docker",
+              "title_bn": "Laravel Rust VPS ও Docker ডিপ্লয়মেন্ট: সিঙ্গেল বাইনারি, systemd, Health Check ও ASSET_URL",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "deployment",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "queues-and-jobs-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 12,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/deploying-laravel-rust-to-a-vps-or-docker.md",
+              "url": "/laravel-rust/deploying-laravel-rust-to-a-vps-or-docker"
+            },
+            {
+              "order": 3,
+              "id": "laravel-rust-target-folder-disk-space",
+              "slug": "laravel-rust-target-folder-disk-space",
+              "title_en": "Laravel Rust using 10 GB of disk? Shrink your target folder",
+              "title_bn": "Laravel Rust ১০ GB disk নিচ্ছে? target folder ছোট করার উপায়",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "tooling",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 4,
+              "id": "migrating-a-laravel-php-app-to-laravel-rust",
+              "slug": "migrating-a-laravel-php-app-to-laravel-rust",
+              "title_en": "Migrating a Laravel PHP app to Laravel Rust, one route at a time",
+              "title_bn": "Laravel PHP app ধাপে ধাপে Laravel Rust-এ migrate করা",
+              "content_type": "migration-guide",
+              "kind": "guide",
+              "category": "migration",
+              "difficulty": "advanced",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 1,
+          "total_count": 4
+        },
+        {
+          "order": 11,
+          "module_id": "rust-versions",
+          "slug": "rust-versions",
+          "title_en": "Versions, upgrades and production readiness",
+          "title_bn": "Version, upgrade আর production readiness",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "upgrading-laravel-rust-to-0-3",
+              "slug": "upgrading-laravel-rust-to-0-3",
+              "title_en": "Upgrading Laravel Rust to 0.3: every breaking change and its fix",
+              "title_bn": "Laravel Rust 0.3-এ upgrade: সব breaking change আর সমাধান",
+              "content_type": "upgrade-guide",
+              "kind": "guide",
+              "category": "upgrading",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 2,
+              "id": "upgrading-laravel-rust-to-0-4",
+              "slug": "upgrading-laravel-rust-to-0-4",
+              "title_en": "Upgrading Laravel Rust to 0.4: every breaking change and its fix",
+              "title_bn": "Laravel Rust 0.4-এ upgrade: সব breaking change আর সমাধান",
+              "content_type": "upgrade-guide",
+              "kind": "guide",
+              "category": "upgrading",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "upgrading-laravel-rust-to-0-3"
+              ],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 3,
+              "id": "laravel-rust-1-0-release-date",
+              "slug": "laravel-rust-1-0-release-date",
+              "title_en": "Laravel Rust 1.0 release date: 4 January 2027 is the target",
+              "title_bn": "Laravel Rust 1.0 release date আর প্রস্তুতি",
+              "content_type": "news-release",
+              "kind": "guide",
+              "category": "upgrading",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 4,
+              "id": "before-laravel-rust-1-0",
+              "slug": "before-laravel-rust-1-0",
+              "title_en": "Before Laravel Rust 1.0: 12 things to know",
+              "title_bn": "Laravel Rust 1.0-এর আগে জেনে রাখার ১২টা বিষয়",
+              "content_type": "explainer",
+              "kind": "guide",
+              "category": "upgrading",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 5,
+              "id": "is-laravel-rust-production-ready",
+              "slug": "is-laravel-rust-production-ready",
+              "title_en": "Is Laravel Rust production-ready?",
+              "title_bn": "Laravel Rust কি production-ready?",
+              "content_type": "explainer",
+              "kind": "guide",
+              "category": "production",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 0,
+          "total_count": 5
+        },
+        {
+          "order": 12,
+          "module_id": "rust-compare",
+          "slug": "rust-compare",
+          "title_en": "Comparisons",
+          "title_bn": "তুলনা",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "laravel-rust-vs-laravel-php",
+              "slug": "laravel-rust-vs-laravel-php",
+              "title_en": "Laravel Rust vs Laravel PHP: what changes, and when to switch",
+              "title_bn": "Laravel Rust বনাম Laravel PHP",
+              "content_type": "comparison",
+              "kind": "guide",
+              "category": "comparison",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 2,
+              "id": "laravel-rust-vs-axum",
+              "slug": "laravel-rust-vs-axum",
+              "title_en": "Laravel Rust vs Axum: what the framework adds on top",
+              "title_bn": "Laravel Rust বনাম Axum",
+              "content_type": "comparison",
+              "kind": "guide",
+              "category": "comparison",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 3,
+              "id": "laravel-rust-vs-loco-vs-larust",
+              "slug": "laravel-rust-vs-loco-vs-larust",
+              "title_en": "Laravel Rust vs Loco vs Larust: which Laravel-style Rust framework?",
+              "title_bn": "Laravel Rust বনাম Loco বনাম Larust",
+              "content_type": "comparison",
+              "kind": "guide",
+              "category": "comparison",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 0,
+          "total_count": 3
+        }
+      ],
+      "lesson_count": 40,
+      "verified_count": 18
+    },
+    {
+      "order": 2,
+      "track": "laravel-go",
+      "slug": "laravel-go",
+      "title_en": "Laravel Go",
+      "title_bn": "Laravel Go",
+      "modules": [
+        {
+          "order": 1,
+          "module_id": "go-start",
+          "slug": "go-start",
+          "title_en": "Start here",
+          "title_bn": "শুরু এখান থেকে",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "getting-started-with-laravel-go",
+              "slug": "getting-started-with-laravel-go",
+              "title_en": "Getting Started with Laravel Go: Install and Build Your First App",
+              "title_bn": "Laravel Go শুরু করা: ইনস্টলেশন, প্রজেক্ট স্ট্রাকচার এবং প্রথম DeshCourier অ্যাপ",
+              "content_type": "start-here",
+              "kind": "guide",
+              "category": "getting-started",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/start-here/getting-started-with-laravel-go.md",
+              "url": "/laravel-go/getting-started-with-laravel-go"
+            },
+            {
+              "order": 2,
+              "id": "laravel-go-docs-explained",
+              "slug": "laravel-go-docs-explained",
+              "title_en": "Laravel Go docs, explained: a map for Laravel developers",
+              "title_bn": "Laravel Go docs সহজ ভাষায়: Laravel developer-দের জন্য একটা map",
+              "content_type": "docs-map",
+              "kind": "guide",
+              "category": "reference",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 3,
+              "id": "laravel-go-cli-cheat-sheet",
+              "slug": "laravel-go-cli-cheat-sheet",
+              "title_en": "Laravel Go CLI Cheat Sheet: Every laravel and ./app Command",
+              "title_bn": "Laravel Go CLI চিট শিট: প্রতিদিনের laravel, ./app ও কাস্টম কনসোল কমান্ড",
+              "content_type": "cli-reference",
+              "kind": "guide",
+              "category": "cli",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "content/cli-reference/laravel-go-cli-cheat-sheet.md",
+              "url": "/laravel-go/laravel-go-cli-cheat-sheet"
+            },
+            {
+              "order": 4,
+              "id": "laravel-go-faq",
+              "slug": "laravel-go-faq",
+              "title_en": "Laravel Go FAQ",
+              "title_bn": "Laravel Go FAQ",
+              "content_type": "faq",
+              "kind": "guide",
+              "category": "getting-started",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 2,
+          "total_count": 4
+        },
+        {
+          "order": 2,
+          "module_id": "go-core",
+          "slug": "go-core",
+          "title_en": "Routing, handlers and validation",
+          "title_bn": "Routing, handler আর validation",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "routing-and-handlers-in-laravel-go",
+              "slug": "routing-and-handlers-in-laravel-go",
+              "title_en": "Routing and Handlers in Laravel Go for Laravel Developers",
+              "title_bn": "Laravel Go-তে রাউটিং ও হ্যান্ডলার: ফাংশন, Route Model Binding ও net/http",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "routing",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-go",
+                "laravel-go-vs-laravel-php"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/routing-and-handlers-in-laravel-go.md",
+              "url": "/laravel-go/routing-and-handlers-in-laravel-go"
+            },
+            {
+              "order": 2,
+              "id": "validation-in-laravel-go",
+              "slug": "validation-in-laravel-go",
+              "title_en": "Validation in Laravel Go: Form Requests Become Typed Structs",
+              "title_bn": "Laravel Go-তে ভ্যালিডেশন: টাইপড স্ট্রাক্ট, Sometimes, Authorize ও ডাটাবেস রুল",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "validation",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/validation-in-laravel-go.md",
+              "url": "/laravel-go/validation-in-laravel-go"
+            }
+          ],
+          "verified_count": 2,
+          "total_count": 2
+        },
+        {
+          "order": 3,
+          "module_id": "go-data",
+          "slug": "go-data",
+          "title_en": "Models and relationships",
+          "title_bn": "Model আর relationship",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "models-and-relationships-in-laravel-go",
+              "slug": "models-and-relationships-in-laravel-go",
+              "title_en": "Models and Relationships in Laravel Go for Eloquent Developers",
+              "title_bn": "Laravel Go মডেল ও রিলেশনশিপ: Struct ট্যাগ, Eager Loading ও আধুনিক Query API",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "models",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-go",
+                "routing-and-handlers-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 12,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/models-and-relationships-in-laravel-go.md",
+              "url": "/laravel-go/models-and-relationships-in-laravel-go"
+            }
+          ],
+          "verified_count": 1,
+          "total_count": 1
+        },
+        {
+          "order": 4,
+          "module_id": "go-security",
+          "slug": "go-security",
+          "title_en": "Authentication",
+          "title_bn": "Authentication",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "authentication-in-laravel-go",
+              "slug": "authentication-in-laravel-go",
+              "title_en": "Authentication in Laravel Go: Sessions, Guards and Personal Access Tokens",
+              "title_bn": "Laravel Go-তে অথেনটিকেশন: সেশন লগইন, অটো থ্রটলিং ও Personal Access Tokens",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "authentication",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go",
+                "validation-in-laravel-go",
+                "models-and-relationships-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/authentication-in-laravel-go.md",
+              "url": "/laravel-go/authentication-in-laravel-go"
+            }
+          ],
+          "verified_count": 1,
+          "total_count": 1
+        },
+        {
+          "order": 5,
+          "module_id": "go-background",
+          "slug": "go-background",
+          "title_en": "Queues, scheduling and events",
+          "title_bn": "Queue, scheduling আর event",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "queues-and-jobs-in-laravel-go",
+              "slug": "queues-and-jobs-in-laravel-go",
+              "title_en": "Queues and Jobs in Laravel Go: Retries, Chains, Unique Locks and Workers",
+              "title_bn": "Laravel Go-তে Queues ও Jobs: রিট্রাই, চেইন, ইউনিক লক ও ওয়ার্কার",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "queues",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-go",
+                "models-and-relationships-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 12,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/queues-and-jobs-in-laravel-go.md",
+              "url": "/laravel-go/queues-and-jobs-in-laravel-go"
+            },
+            {
+              "order": 2,
+              "id": "task-scheduling-in-laravel-go",
+              "slug": "task-scheduling-in-laravel-go",
+              "title_en": "Task Scheduling in Laravel Go: UTC, Concurrency, OnOneRunner and No-Overlap",
+              "title_bn": "Laravel Go-তে Task Scheduling: UTC, কনকারেন্সি, OnOneRunner ও No-Overlap",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "scheduling",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "queues-and-jobs-in-laravel-go",
+                "laravel-go-cli-cheat-sheet"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/task-scheduling-in-laravel-go.md",
+              "url": "/laravel-go/task-scheduling-in-laravel-go"
+            },
+            {
+              "order": 3,
+              "id": "events-and-listeners-in-laravel-go",
+              "slug": "events-and-listeners-in-laravel-go",
+              "title_en": "Events and Listeners in Laravel Go: Structs, Functions, Queued Listeners and Transactions",
+              "title_bn": "Laravel Go-তে Events ও Listeners: স্ট্রাক্ট, ফাংশন, কিউ ও ট্রানজ্যাকশন",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "events",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "queues-and-jobs-in-laravel-go",
+                "models-and-relationships-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/events-and-listeners-in-laravel-go.md",
+              "url": "/laravel-go/events-and-listeners-in-laravel-go"
+            }
+          ],
+          "verified_count": 3,
+          "total_count": 3
+        },
+        {
+          "order": 6,
+          "module_id": "go-services",
+          "slug": "go-services",
+          "title_en": "File storage",
+          "title_bn": "File storage",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "file-storage-and-uploads-in-laravel-go",
+              "slug": "file-storage-and-uploads-in-laravel-go",
+              "title_en": "File Storage and Uploads in Laravel Go: Disks, S3/R2, Temporary URLs and Streaming",
+              "title_bn": "Laravel Go-তে File Storage ও Uploads: ডিস্ক, S3/R2, Temporary URL ও স্ট্রিমিং",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "storage",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "validation-in-laravel-go",
+                "routing-and-handlers-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/file-storage-and-uploads-in-laravel-go.md",
+              "url": "/laravel-go/file-storage-and-uploads-in-laravel-go"
+            }
+          ],
+          "verified_count": 1,
+          "total_count": 1
+        },
+        {
+          "order": 7,
+          "module_id": "go-projects",
+          "slug": "go-projects",
+          "title_en": "Projects and APIs",
+          "title_bn": "প্রজেক্ট আর API",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "build-a-url-shortener-with-laravel-go",
+              "slug": "build-a-url-shortener-with-laravel-go",
+              "title_en": "Build a High-Speed URL Shortener and Tracking Link Service with Laravel Go",
+              "title_bn": "প্রজেক্ট টিউটোরিয়াল: Laravel Go দিয়ে SMS Tracking Shortlink সার্ভিস তৈরি",
+              "content_type": "project-tutorial",
+              "kind": "guide",
+              "category": "project-tutorial",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-go",
+                "routing-and-handlers-in-laravel-go",
+                "models-and-relationships-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "content/project-tutorial/build-a-url-shortener-with-laravel-go.md",
+              "url": "/laravel-go/build-a-url-shortener-with-laravel-go"
+            },
+            {
+              "order": 2,
+              "id": "building-a-json-api-with-laravel-go",
+              "slug": "building-a-json-api-with-laravel-go",
+              "title_en": "Building a Production JSON API with Laravel Go: Tokens, Validation, Rate Limiting and Tests",
+              "title_bn": "প্রজেক্ট টিউটোরিয়াল: Laravel Go দিয়ে DeshCourier Merchant JSON API তৈরি",
+              "content_type": "project-tutorial",
+              "kind": "guide",
+              "category": "project-tutorial",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go",
+                "validation-in-laravel-go",
+                "models-and-relationships-in-laravel-go",
+                "authentication-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 14,
+              "framework_version": "0.7.0",
+              "content_path": "content/project-tutorial/building-a-json-api-with-laravel-go.md",
+              "url": "/laravel-go/building-a-json-api-with-laravel-go"
+            }
+          ],
+          "verified_count": 2,
+          "total_count": 2
+        },
+        {
+          "order": 8,
+          "module_id": "go-deploy",
+          "slug": "go-deploy",
+          "title_en": "Deployment",
+          "title_bn": "Deployment",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "deploying-laravel-go-to-laravel-cloud",
+              "slug": "deploying-laravel-go-to-laravel-cloud",
+              "title_en": "Deploying Laravel Go to Laravel Cloud and Production Servers",
+              "title_bn": "Laravel Go প্রোডাকশনে ডিপ্লয়: Laravel Cloud বনাম VPS গাইড",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "deployment",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "queues-and-jobs-in-laravel-go",
+                "task-scheduling-in-laravel-go",
+                "file-storage-and-uploads-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "content/guide/deploying-laravel-go-to-laravel-cloud.md",
+              "url": "/laravel-go/deploying-laravel-go-to-laravel-cloud"
+            }
+          ],
+          "verified_count": 1,
+          "total_count": 1
+        },
+        {
+          "order": 9,
+          "module_id": "go-versions",
+          "slug": "go-versions",
+          "title_en": "Upgrades",
+          "title_bn": "Upgrade",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "upgrading-laravel-go-to-0-3",
+              "slug": "upgrading-laravel-go-to-0-3",
+              "title_en": "Upgrading Laravel Go to 0.3: every breaking change and its fix",
+              "title_bn": "Laravel Go 0.3-এ upgrade: সব breaking change আর সমাধান",
+              "content_type": "upgrade-guide",
+              "kind": "guide",
+              "category": "upgrading",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 2,
+              "id": "upgrading-laravel-go-to-0-4",
+              "slug": "upgrading-laravel-go-to-0-4",
+              "title_en": "Upgrading Laravel Go to 0.4: every breaking change and its fix",
+              "title_bn": "Laravel Go 0.4-এ upgrade: সব breaking change আর সমাধান",
+              "content_type": "upgrade-guide",
+              "kind": "guide",
+              "category": "upgrading",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "upgrading-laravel-go-to-0-3"
+              ],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 0,
+          "total_count": 2
+        },
+        {
+          "order": 10,
+          "module_id": "go-compare",
+          "slug": "go-compare",
+          "title_en": "Comparisons",
+          "title_bn": "তুলনা",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "laravel-go-vs-laravel-php",
+              "slug": "laravel-go-vs-laravel-php",
+              "title_en": "Laravel Go vs Laravel PHP: What Changes and When to Switch",
+              "title_bn": "Laravel Go বনাম Laravel PHP: প্রতিদিনের কোডে কী বদলায় এবং কখন সুইচ করবে",
+              "content_type": "comparison",
+              "kind": "guide",
+              "category": "comparison",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "content/comparison/laravel-go-vs-laravel-php.md",
+              "url": "/laravel-go/laravel-go-vs-laravel-php"
+            }
+          ],
+          "verified_count": 1,
+          "total_count": 1
+        }
+      ],
+      "lesson_count": 18,
+      "verified_count": 14
+    },
+    {
+      "order": 3,
+      "track": "shared",
+      "slug": "shared",
+      "title_en": "Shared: Rust, Go and PHP",
+      "title_bn": "শেয়ার্ড: Rust, Go আর PHP",
+      "modules": [
+        {
+          "order": 1,
+          "module_id": "shared-compare",
+          "slug": "shared-compare",
+          "title_en": "Cross-framework comparisons",
+          "title_bn": "Framework-গুলোর মধ্যে তুলনা",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "laravel-rust-vs-laravel-go",
+              "slug": "laravel-rust-vs-laravel-go",
+              "title_en": "Laravel Rust vs Laravel Go: which should you pick?",
+              "title_bn": "Laravel Rust বনাম Laravel Go: কোনটা বেছে নেবে",
+              "content_type": "comparison",
+              "kind": "guide",
+              "category": "comparison",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 2,
+              "id": "strict-mode-laravel-php-vs-rust-and-go",
+              "slug": "strict-mode-laravel-php-vs-rust-and-go",
+              "title_en": "Model::shouldBeStrict() in Laravel PHP, and what Laravel Rust and Go do instead",
+              "title_bn": "Laravel PHP-এর strict mode, আর Rust ও Go যা করে",
+              "content_type": "comparison",
+              "kind": "guide",
+              "category": "models",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 0,
+          "total_count": 2
+        },
+        {
+          "order": 2,
+          "module_id": "shared-performance",
+          "slug": "shared-performance",
+          "title_en": "Benchmarks and performance",
+          "title_bn": "Benchmark আর performance",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "laravel-php-vs-go-vs-rust-crud-benchmark",
+              "slug": "laravel-php-vs-go-vs-rust-crud-benchmark",
+              "title_en": "Laravel Go benchmark vs PHP and Rust: reading Punyapal Shah's CRUD test",
+              "title_bn": "Laravel PHP বনাম Go বনাম Rust CRUD benchmark",
+              "content_type": "benchmark",
+              "kind": "guide",
+              "category": "performance",
+              "difficulty": "intermediate",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 2,
+              "id": "benchmark-your-laravel-app-with-k6",
+              "slug": "benchmark-your-laravel-app-with-k6",
+              "title_en": "Benchmark your own Laravel app with k6: PHP, Go and Rust",
+              "title_bn": "k6 দিয়ে নিজের Laravel app benchmark করা",
+              "content_type": "benchmark",
+              "kind": "guide",
+              "category": "performance",
+              "difficulty": "advanced",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 3,
+              "id": "benchmarks",
+              "slug": "benchmarks",
+              "title_en": "Laravel Rust benchmarks",
+              "title_bn": "Laravel Rust benchmark: সব public test পাশাপাশি",
+              "content_type": "benchmark",
+              "kind": "hub-page",
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 0,
+          "total_count": 3
+        },
+        {
+          "order": 3,
+          "module_id": "shared-projects",
+          "slug": "shared-projects",
+          "title_en": "Project ideas",
+          "title_bn": "প্রজেক্ট আইডিয়া",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "laravel-rust-and-go-project-ideas",
+              "slug": "laravel-rust-and-go-project-ideas",
+              "title_en": "12 Laravel Rust and Laravel Go project ideas, with build notes",
+              "title_bn": "Laravel Rust আর Laravel Go-এর ১২টা project idea",
+              "content_type": "project-ideas",
+              "kind": "guide",
+              "category": "projects",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 0,
+          "total_count": 1
+        },
+        {
+          "order": 4,
+          "module_id": "shared-ecosystem",
+          "slug": "shared-ecosystem",
+          "title_en": "Ecosystem, releases and news",
+          "title_bn": "Ecosystem, release আর খবর",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "laravel-rust-on-github",
+              "slug": "laravel-rust-on-github",
+              "title_en": "Laravel Rust on GitHub: which repo is which (and Laravel Go's)",
+              "title_bn": "GitHub-এ Laravel Rust: কোন repo কীসের (আর Laravel Go-এর repo)",
+              "content_type": "reference",
+              "kind": "guide",
+              "category": "ecosystem",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 2,
+              "id": "releases",
+              "slug": "releases",
+              "title_en": "Laravel Rust releases",
+              "title_bn": "Laravel Rust release তালিকা",
+              "content_type": "release-notes",
+              "kind": "hub-page",
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 3,
+              "id": "stats",
+              "slug": "stats",
+              "title_en": "Laravel Rust stats",
+              "title_bn": "Laravel Rust stats",
+              "content_type": "stats",
+              "kind": "hub-page",
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 4,
+              "id": "news",
+              "slug": "news",
+              "title_en": "Laravel Rust news",
+              "title_bn": "খবর: নতুন কী",
+              "content_type": "news-hub",
+              "kind": "hub-page",
+              "status": "planned",
+              "url": null
+            },
+            {
+              "order": 5,
+              "id": "resources",
+              "slug": "resources",
+              "title_en": "Laravel Rust resources",
+              "title_bn": "রিসোর্স",
+              "content_type": "resource-index",
+              "kind": "hub-page",
+              "status": "planned",
+              "url": null
+            }
+          ],
+          "verified_count": 0,
+          "total_count": 5
+        },
+        {
+          "order": 5,
+          "module_id": "quick-tips",
+          "slug": "tips",
+          "title_en": "Quick tips (Laravel Rust)",
+          "title_bn": "Quick tips (Laravel Rust)",
+          "groups": [
+            {
+              "order": 1,
+              "group_id": "tips-cli",
+              "title_en": "CLI",
+              "title_bn": "CLI tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-which-laravel",
+                  "slug": "tip-which-laravel",
+                  "title_en": "Check which laravel binary you are running",
+                  "title_bn": "কোন laravel বাইনারি চলছে তা আগে যাচাই করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "cli",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-which-laravel.md",
+                  "url": "/tips/tip-which-laravel"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-crate-is-app",
+                  "slug": "tip-crate-is-app",
+                  "title_en": "Import from app::, not your folder name",
+                  "title_bn": "প্রজেক্ট ফোল্ডারের নামে নয়, সবসময় app:: থেকে ইমপোর্ট করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "cli",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-crate-is-app.md",
+                  "url": "/tips/tip-crate-is-app"
+                },
+                {
+                  "order": 3,
+                  "id": "tip-cargo-run-commands",
+                  "slug": "tip-cargo-run-commands",
+                  "title_en": "No laravel CLI? Use cargo run --",
+                  "title_bn": "CI বা সার্ভারে laravel CLI না থাকলে cargo run -- ব্যবহার করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "cli",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-cargo-run-commands.md",
+                  "url": "/tips/tip-cargo-run-commands"
+                }
+              ],
+              "verified_count": 3,
+              "total_count": 3
+            },
+            {
+              "order": 2,
+              "group_id": "tips-database",
+              "title_en": "Database",
+              "title_bn": "Database tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-sqlite-rwc",
+                  "slug": "tip-sqlite-rwc",
+                  "title_en": "Let SQLite create its own file with ?mode=rwc",
+                  "title_bn": "SQLite যেন নিজেই ফাইল তৈরি করে, শেষে ?mode=rwc দাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "database",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-sqlite-rwc.md",
+                  "url": "/tips/tip-sqlite-rwc"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-no-rollback",
+                  "slug": "tip-no-rollback",
+                  "title_en": "There is no migrate:rollback",
+                  "title_bn": "Laravel Rust-এ কোনো migrate:rollback নেই - সবসময় ফরওয়ার্ড যাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "database",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-no-rollback.md",
+                  "url": "/tips/tip-no-rollback"
+                },
+                {
+                  "order": 3,
+                  "id": "tip-flat-migrations",
+                  "slug": "tip-flat-migrations",
+                  "title_en": "Keep migrations in one flat folder",
+                  "title_bn": "সব মাইগ্রেশন ফাইল একটি ফ্ল্যাট ফোল্ডারে রাখো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "database",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-flat-migrations.md",
+                  "url": "/tips/tip-flat-migrations"
+                }
+              ],
+              "verified_count": 3,
+              "total_count": 3
+            },
+            {
+              "order": 3,
+              "group_id": "tips-routing",
+              "title_en": "Routing",
+              "title_bn": "Routing tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-type-is-constraint",
+                  "slug": "tip-type-is-constraint",
+                  "title_en": "Let the parameter type do the validation",
+                  "title_bn": "whereNumber() লাগবে না, প্যারামিটারের টাইপই ভ্যালিডেশন",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "routing",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-type-is-constraint.md",
+                  "url": "/tips/tip-type-is-constraint"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-enum-params",
+                  "slug": "tip-enum-params",
+                  "title_en": "Limit a URL segment to a few words with an enum",
+                  "title_bn": "URL সেগমেন্ট নির্দিষ্ট কয়েকটি শব্দে সীমাবদ্ধ করো enum দিয়ে",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "routing",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-enum-params.md",
+                  "url": "/tips/tip-enum-params"
+                },
+                {
+                  "order": 3,
+                  "id": "tip-route-list-filters",
+                  "slug": "tip-route-list-filters",
+                  "title_en": "Filter route:list by handler and inspect middleware",
+                  "title_bn": "হ্যান্ডলার, পাথ ও মিডলওয়্যার অনুযায়ী route:list ফিল্টার করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "routing",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-route-list-filters.md",
+                  "url": "/tips/tip-route-list-filters"
+                },
+                {
+                  "order": 4,
+                  "id": "tip-middleware-enum-params",
+                  "slug": "tip-middleware-enum-params",
+                  "title_en": "Middleware parameters can be typed enums",
+                  "title_bn": "মিডলওয়্যার প্যারামিটারে স্ট্রিং নয়, টাইপড enum পাস করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "routing",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-middleware-enum-params.md",
+                  "url": "/tips/tip-middleware-enum-params"
+                },
+                {
+                  "order": 5,
+                  "id": "tip-webhooks-skip-csrf",
+                  "slug": "tip-webhooks-skip-csrf",
+                  "title_en": "Skip CSRF for a whole webhooks group",
+                  "title_bn": "পুরো ওয়েবহুক গ্রুপ থেকে এক লাইনে CSRF বাদ দাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "routing",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-webhooks-skip-csrf.md",
+                  "url": "/tips/tip-webhooks-skip-csrf"
+                }
+              ],
+              "verified_count": 5,
+              "total_count": 5
+            },
+            {
+              "order": 4,
+              "group_id": "tips-models",
+              "title_en": "Models",
+              "title_bn": "Model tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-bind-by-slug",
+                  "slug": "tip-bind-by-slug",
+                  "title_en": "Bind models by slug or tracking code in one place",
+                  "title_bn": "এক জায়গাতেই ট্র্যাকিং কোড বা স্লাগ দিয়ে মডেল বাইন্ড করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "models",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-bind-by-slug.md",
+                  "url": "/tips/tip-bind-by-slug"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-reserved-fields",
+                  "slug": "tip-reserved-fields",
+                  "title_en": "A column named query needs a rename with #[column]",
+                  "title_bn": "query বা update নামের কলাম থাকলে #[column] দিয়ে রিনেম করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "models",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-reserved-fields.md",
+                  "url": "/tips/tip-reserved-fields"
+                },
+                {
+                  "order": 3,
+                  "id": "tip-increment-in-sql",
+                  "slug": "tip-increment-in-sql",
+                  "title_en": "Bump a column on many rows in one SQL query",
+                  "title_bn": "এক কোয়েরিতেই অনেক রো-এর কলাম অ্যাটমিকভাবে বাড়াও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "models",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-increment-in-sql.md",
+                  "url": "/tips/tip-increment-in-sql"
+                },
+                {
+                  "order": 4,
+                  "id": "tip-no-lazy-loading",
+                  "slug": "tip-no-lazy-loading",
+                  "title_en": "Relationships never lazy-load",
+                  "title_bn": "রিলেশনশিপ কখনো lazy-load হয় না - আগে .with() দাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "models",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-no-lazy-loading.md",
+                  "url": "/tips/tip-no-lazy-loading"
+                },
+                {
+                  "order": 5,
+                  "id": "tip-pivot-is-join-row",
+                  "slug": "tip-pivot-is-join-row",
+                  "title_en": "Pivot columns get a typed #[join_row] struct",
+                  "title_bn": "পিভট টেবিলের অতিরিক্ত কলাম পায় টাইপড #[join_row] স্ট্রাক্ট",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "models",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-pivot-is-join-row.md",
+                  "url": "/tips/tip-pivot-is-join-row"
+                }
+              ],
+              "verified_count": 5,
+              "total_count": 5
+            },
+            {
+              "order": 5,
+              "group_id": "tips-workflows",
+              "title_en": "Workflows",
+              "title_bn": "Workflow tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-name-workflows",
+                  "slug": "tip-name-workflows",
+                  "title_en": "Name every workflow before you deploy",
+                  "title_bn": "প্রোডাকশনে ডিপ্লয়ের আগেই প্রতিটি Workflow-কে স্থায়ী নাম দাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "workflows",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-name-workflows.md",
+                  "url": "/tips/tip-name-workflows"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-delay-queues",
+                  "slug": "tip-delay-queues",
+                  "title_en": "Workflow sleeps need a queue that supports delays",
+                  "title_bn": "Workflow-এর run.sleep কাজ করতে ডিলে-সাপোর্টেড Queue দরকার",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "workflows",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-delay-queues.md",
+                  "url": "/tips/tip-delay-queues"
+                }
+              ],
+              "verified_count": 2,
+              "total_count": 2
+            },
+            {
+              "order": 6,
+              "group_id": "tips-deployment",
+              "title_en": "Deploy",
+              "title_bn": "Deploy tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-health-route",
+                  "slug": "tip-health-route",
+                  "title_en": "Point health checks at /up",
+                  "title_bn": "লোড ব্যালেন্সার ও আপটাইম মনিটরের Health Check /up-এ পয়েন্ট করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "deployment",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-health-route.md",
+                  "url": "/tips/tip-health-route"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-binary-on-servers",
+                  "slug": "tip-binary-on-servers",
+                  "title_en": "On a server, run the compiled binary directly",
+                  "title_bn": "প্রোডাকশন সার্ভারে laravel CLI নয়, সরাসরি কম্পাইলড বাইনারি চালাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "deployment",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-binary-on-servers.md",
+                  "url": "/tips/tip-binary-on-servers"
+                }
+              ],
+              "verified_count": 2,
+              "total_count": 2
+            },
+            {
+              "order": 7,
+              "group_id": "tips-validation",
+              "title_en": "Validation",
+              "title_bn": "Validation tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-input-says-who",
+                  "slug": "tip-input-says-who",
+                  "title_en": "Every input struct must declare who may submit it",
+                  "title_bn": "প্রতিটি #[laravel::input] স্ট্রাক্টে অথরাইজেশন ঘোষণা বাধ্যতামূলক",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "validation",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-input-says-who.md",
+                  "url": "/tips/tip-input-says-who"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-one-of-takes-brackets",
+                  "slug": "tip-one-of-takes-brackets",
+                  "title_en": "Wrap one_of and list validation choices in brackets",
+                  "title_bn": "one_of ও লিস্ট রুলে অপশনগুলো ব্র্যাকেটে দাও (v0.4.0+)",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "validation",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-one-of-takes-brackets.md",
+                  "url": "/tips/tip-one-of-takes-brackets"
+                }
+              ],
+              "verified_count": 2,
+              "total_count": 2
+            },
+            {
+              "order": 8,
+              "group_id": "tips-queues",
+              "title_en": "Queues",
+              "title_bn": "Queue tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-jobs-try-once",
+                  "slug": "tip-jobs-try-once",
+                  "title_en": "Jobs try once unless you say otherwise",
+                  "title_bn": "না বললে Queue Job মাত্র একবারই চেষ্টা করে (ডিফল্ট tries = 1)",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "queues",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-jobs-try-once.md",
+                  "url": "/tips/tip-jobs-try-once"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-missing-model-deletes",
+                  "slug": "tip-missing-model-deletes",
+                  "title_en": "A deleted model row deletes the queued job by default",
+                  "title_bn": "মডেল রো ডিলিট হয়ে গেলে Queue Job নিজে থেকেই ডিলিট হয়ে যায়",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "queues",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-missing-model-deletes.md",
+                  "url": "/tips/tip-missing-model-deletes"
+                },
+                {
+                  "order": 3,
+                  "id": "tip-name-scheduled-callbacks",
+                  "slug": "tip-name-scheduled-callbacks",
+                  "title_en": "Name a scheduled callback before locking it",
+                  "title_bn": "on_one_runner বা without_overlapping দেওয়ার আগে Scheduled Callback-এর নাম দাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "queues",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-name-scheduled-callbacks.md",
+                  "url": "/tips/tip-name-scheduled-callbacks"
+                }
+              ],
+              "verified_count": 3,
+              "total_count": 3
+            },
+            {
+              "order": 9,
+              "group_id": "tips-testing",
+              "title_en": "Testing",
+              "title_bn": "Testing tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-ids-keep-climbing",
+                  "slug": "tip-ids-keep-climbing",
+                  "title_en": "Assert against factory model IDs instead of hard-coded 1",
+                  "title_bn": "টেস্টে হার্ডকোডেড ID 1 নয়, ফ্যাক্টরি থেকে পাওয়া parcel.id তুলনা করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "testing",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-ids-keep-climbing.md",
+                  "url": "/tips/tip-ids-keep-climbing"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-travel-needs-now",
+                  "slug": "tip-travel-needs-now",
+                  "title_en": "Read the clock with laravel::now() so app.travel() works",
+                  "title_bn": "app.travel() কাজ করাতে কোডে সবসময় laravel::now() ব্যবহার করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "testing",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-travel-needs-now.md",
+                  "url": "/tips/tip-travel-needs-now"
+                },
+                {
+                  "order": 3,
+                  "id": "tip-fake-the-network",
+                  "slug": "tip-fake-the-network",
+                  "title_en": "Bind client::fake() to a variable to keep HTTP calls faked",
+                  "title_bn": "client::fake() হ্যান্ডল ভেরিয়েবলে ধরে রাখো, নইলে আসল নেটওয়ার্ক চালু হবে",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "testing",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-fake-the-network.md",
+                  "url": "/tips/tip-fake-the-network"
+                },
+                {
+                  "order": 4,
+                  "id": "tip-one-test-program",
+                  "slug": "tip-one-test-program",
+                  "title_en": "Put all feature tests in one Cargo test binary",
+                  "title_bn": "সব ফিচার টেস্ট একটি বাইনারিতে (tests/feature/main.rs) রাখো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "testing",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-one-test-program.md",
+                  "url": "/tips/tip-one-test-program"
+                }
+              ],
+              "verified_count": 4,
+              "total_count": 4
+            },
+            {
+              "order": 10,
+              "group_id": "tips-authentication",
+              "title_en": "Auth",
+              "title_bn": "Auth tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-lowercase-emails",
+                  "slug": "tip-lowercase-emails",
+                  "title_en": "Lowercase emails on both signup and login inputs",
+                  "title_bn": "সাইন-আপ ও লগইন দুজায়গাতেই ইমেইল লোয়ারকেস করে নাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "authentication",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-lowercase-emails.md",
+                  "url": "/tips/tip-lowercase-emails"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-logout-everywhere",
+                  "slug": "tip-logout-everywhere",
+                  "title_en": "auth.logout() invalidates remember-me cookies on all devices",
+                  "title_bn": "auth.logout() এক কলেই সব ডিভাইসের remember-me বাতিল করে",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "authentication",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-logout-everywhere.md",
+                  "url": "/tips/tip-logout-everywhere"
+                },
+                {
+                  "order": 3,
+                  "id": "tip-hide-in-every-ability",
+                  "slug": "tip-hide-in-every-ability",
+                  "title_en": "Return deny_as_not_found() from every policy ability to hide records",
+                  "title_bn": "রেকর্ড লুকাতে হলে পলিসির প্রতিটি অ্যাবিলিটি থেকেই 404 দাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "authentication",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-hide-in-every-ability.md",
+                  "url": "/tips/tip-hide-in-every-ability"
+                },
+                {
+                  "order": 4,
+                  "id": "tip-before-skips-async-checks",
+                  "slug": "tip-before-skips-async-checks",
+                  "title_en": "Policy before() short-circuits before ability methods and async queries",
+                  "title_bn": "পলিসির before() সব অ্যাবিলিটি (এমনকি অ্যাসিঙ্ক চেকও) স্কিপ করে",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "authentication",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-before-skips-async-checks.md",
+                  "url": "/tips/tip-before-skips-async-checks"
+                }
+              ],
+              "verified_count": 4,
+              "total_count": 4
+            },
+            {
+              "order": 11,
+              "group_id": "tips-frontend",
+              "title_en": "Frontend",
+              "title_bn": "Frontend tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-copy-before-defer",
+                  "slug": "tip-copy-before-defer",
+                  "title_en": "Copy IDs before deferring an Inertia prop",
+                  "title_bn": "inertia::defer ব্যবহারের আগে মডেল ID লোকাল ভেরিয়েবলে কপি করে নাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "frontend",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-copy-before-defer.md",
+                  "url": "/tips/tip-copy-before-defer"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-camelcase-props",
+                  "slug": "tip-camelcase-props",
+                  "title_en": "props! keeps the exact casing you write",
+                  "title_bn": "props! ম্যাক্রো তোমার লেখা কেসিং হুবহু রাখে: camelCase চাইলে alias লেখো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "frontend",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-camelcase-props.md",
+                  "url": "/tips/tip-camelcase-props"
+                }
+              ],
+              "verified_count": 2,
+              "total_count": 2
+            },
+            {
+              "order": 12,
+              "group_id": "tips-mail",
+              "title_en": "Mail",
+              "title_bn": "Mail tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-mail-renders-on-queue",
+                  "slug": "tip-mail-renders-on-queue",
+                  "title_en": "Queued email renders before it is queued",
+                  "title_bn": "Queued Email কিউয়ে যাওয়ার আগেই রেন্ডার ও ভ্যালিডেট হয়ে যায়",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "mail",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-mail-renders-on-queue.md",
+                  "url": "/tips/tip-mail-renders-on-queue"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-no-smtp",
+                  "slug": "tip-no-smtp",
+                  "title_en": "There is no built-in SMTP mailer in Laravel Rust",
+                  "title_bn": "Laravel Rust-এ বিল্ট-ইন SMTP মেইলার নেই: Resend বা SES ব্যবহার করো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "mail",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-no-smtp.md",
+                  "url": "/tips/tip-no-smtp"
+                }
+              ],
+              "verified_count": 2,
+              "total_count": 2
+            },
+            {
+              "order": 13,
+              "group_id": "tips-cache",
+              "title_en": "Cache",
+              "title_bn": "Cache tips",
+              "lessons": [
+                {
+                  "order": 1,
+                  "id": "tip-get-errors-on-old-shape",
+                  "slug": "tip-get-errors-on-old-shape",
+                  "title_en": "cache::get errors when a cached struct shape changes",
+                  "title_bn": "স্ট্রাক্টের ফিল্ড বদলালে cache::get এরর দেয়, কিন্তু cache::remember নিরাপদে রিকম্পিউট করে",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "cache",
+                  "status": "verified",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-get-errors-on-old-shape.md",
+                  "url": "/tips/tip-get-errors-on-old-shape"
+                },
+                {
+                  "order": 2,
+                  "id": "tip-memory-cache-per-process",
+                  "slug": "tip-memory-cache-per-process",
+                  "title_en": "The memory cache is isolated per process",
+                  "title_bn": "Memory ক্যাশ প্রসেস-লোকাল: মাল্টি-সার্ভারে লক ও cache:clear কাজ করে না",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "cache",
+                  "status": "verified",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "content/quick-tip/tip-memory-cache-per-process.md",
+                  "url": "/tips/tip-memory-cache-per-process"
+                }
+              ],
+              "verified_count": 2,
+              "total_count": 2
+            }
+          ],
+          "verified_count": 39,
+          "total_count": 39
+        }
+      ],
+      "lesson_count": 50,
+      "verified_count": 39
+    }
+  ]
+}
