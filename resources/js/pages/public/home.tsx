@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRight, BookOpen, Clock, Terminal } from 'lucide-react';
+import { ArrowRight, Terminal } from 'lucide-react';
 import { SeoHead } from '@/components/kb/seo-head';
 import { toBanglaDigits } from '@/components/kb/track-accent';
 import type { SeoProps, TrackSummary } from '@/types/kb';
@@ -192,39 +192,32 @@ export default function Home({
                         </Link>
                     </div>
 
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="divide-y divide-zinc-200/70 border-y border-zinc-200/70 dark:divide-zinc-800 dark:border-zinc-800">
                         {latestArticles.map((article) => (
                             <Link
                                 key={article.slug}
                                 href={article.url}
-                                className="group flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 shadow-none transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                                className="group flex flex-col gap-2 py-4 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                             >
-                                <div>
-                                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                                        <span className="rounded border border-border bg-secondary px-2 py-0.5 font-medium text-foreground">
-                                            {article.content_type_bn}
-                                        </span>
-                                        {article.framework_version && (
-                                            <span className="font-mono">
-                                                v{article.framework_version}
-                                            </span>
-                                        )}
-                                    </div>
-                                    <h3 className="mt-3 text-lg leading-snug font-semibold text-foreground group-hover:text-primary">
+                                <div className="min-w-0 flex-1">
+                                    <h3 className="text-base leading-snug font-semibold text-zinc-950 transition-colors group-hover:text-primary dark:text-zinc-100">
                                         {article.title_bn}
                                     </h3>
-                                    <p className="mt-2 line-clamp-2 text-sm leading-[1.7] text-muted-foreground">
+                                    <p className="mt-1 line-clamp-1 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                                         {article.summary_bn}
                                     </p>
                                 </div>
 
-                                <div className="mt-5 flex items-center justify-between border-t border-border pt-3 text-xs text-muted-foreground">
+                                <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+                                    <span>{article.content_type_bn}</span>
+                                    {article.framework_version && (
+                                        <span className="font-mono">
+                                            v{article.framework_version}
+                                        </span>
+                                    )}
                                     <span>{article.difficulty_bn}</span>
-                                    <span className="inline-flex items-center gap-1">
-                                        <Clock className="size-3.5" />
-                                        {toBanglaDigits(
-                                            article.read_time_min,
-                                        )}{' '}
+                                    <span className="font-mono">
+                                        {toBanglaDigits(article.read_time_min)}{' '}
                                         মিনিট
                                     </span>
                                 </div>
@@ -255,28 +248,30 @@ export default function Home({
                         </Link>
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="divide-y divide-zinc-200/70 border-y border-zinc-200/70 dark:divide-zinc-800 dark:border-zinc-800">
                         {featuredTips.map((tip) => (
                             <Link
                                 key={tip.slug}
                                 href={tip.url}
-                                className="group rounded-xl border border-zinc-200 bg-white p-5 shadow-none transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                                className="group flex flex-col gap-1.5 py-4 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                             >
-                                <div className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
-                                    <span className="uppercase">
+                                <div className="min-w-0 flex-1">
+                                    <h3 className="text-base leading-snug font-semibold text-zinc-950 transition-colors group-hover:text-primary dark:text-zinc-100">
+                                        {tip.title_bn}
+                                    </h3>
+                                    <p className="mt-1 line-clamp-1 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                                        {tip.summary_bn}
+                                    </p>
+                                </div>
+
+                                <div className="flex shrink-0 items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+                                    <span className="font-mono uppercase">
                                         {tip.category}
                                     </span>
-                                    <span className="inline-flex items-center gap-1 font-sans">
-                                        <BookOpen className="size-3.5" />
+                                    <span className="font-mono">
                                         {toBanglaDigits(tip.read_time_min)} মি.
                                     </span>
                                 </div>
-                                <h3 className="mt-2.5 text-base leading-snug font-semibold text-foreground group-hover:text-primary">
-                                    {tip.title_bn}
-                                </h3>
-                                <p className="mt-2 line-clamp-2 text-sm leading-[1.7] text-muted-foreground">
-                                    {tip.summary_bn}
-                                </p>
                             </Link>
                         ))}
                     </div>

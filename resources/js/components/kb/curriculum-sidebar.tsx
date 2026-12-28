@@ -177,8 +177,8 @@ export function CurriculumSidebar({
                         className="fixed inset-0 bg-black/50"
                         onClick={() => setMobileOpen(false)}
                     />
-                    <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto border-r border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
-                        <div className="mb-4 flex items-center justify-between">
+                    <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-hidden border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+                        <div className="flex shrink-0 items-center justify-between border-b border-zinc-200/80 px-5 py-3.5 dark:border-zinc-800">
                             <span className="text-sm font-semibold">
                                 কারিকুলাম
                             </span>
@@ -191,11 +191,13 @@ export function CurriculumSidebar({
                                 <X className="size-4" />
                             </button>
                         </div>
-                        <SidebarModuleList
-                            track={track}
-                            currentSlug={currentSlug}
-                            onNavigate={() => setMobileOpen(false)}
-                        />
+                        <div className="flex-1 overflow-y-auto px-5 py-4">
+                            <SidebarModuleList
+                                track={track}
+                                currentSlug={currentSlug}
+                                onNavigate={() => setMobileOpen(false)}
+                            />
+                        </div>
                     </div>
                 </div>
             )}

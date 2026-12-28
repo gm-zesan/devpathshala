@@ -110,7 +110,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <SidebarGroup className="px-2 py-0">
+                <SidebarGroup className="px-2 py-0 group-data-[collapsible=icon]:px-1.5">
                     <SidebarGroupLabel>
                         {isAdmin ? 'কনটেন্ট ও সিস্টেম' : 'Platform'}
                     </SidebarGroupLabel>
