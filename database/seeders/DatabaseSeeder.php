@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
             $admin->username = 'gmzesan';
             $admin->headline = 'Full-Stack Software Engineer';
             $admin->email_verified_at = now();
-            $admin->password = Hash::make('password');
+            $admin->password = Hash::make('12345678aA');
         }
 
         $admin->is_admin = true;
