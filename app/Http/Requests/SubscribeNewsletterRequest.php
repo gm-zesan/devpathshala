@@ -20,7 +20,8 @@ class SubscribeNewsletterRequest extends FormRequest
     {
         return [
             'email' => ['required', 'string', 'email', 'max:255'],
-            'source' => ['nullable', 'string', 'max:40'],
+            'source' => ['nullable', 'string', 'in:footer,homepage,guide,tips'],
+            'website' => ['nullable', 'string', 'max:255'],
         ];
     }
 

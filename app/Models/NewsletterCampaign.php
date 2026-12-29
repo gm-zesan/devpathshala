@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -16,6 +17,7 @@ use Illuminate\Support\Carbon;
  * @property string $status
  * @property int $recipients_count
  * @property int $sent_count
+ * @property int $failed_count
  * @property Carbon|null $sent_at
  * @property int|null $created_by
  * @property Carbon|null $created_at
@@ -30,6 +32,7 @@ class NewsletterCampaign extends Model
         'status',
         'recipients_count',
         'sent_count',
+        'failed_count',
         'sent_at',
         'created_by',
     ];
@@ -43,6 +46,14 @@ class NewsletterCampaign extends Model
     }
 
     /**
+     * @return HasMany<NewsletterCampaignDelivery, $this>
+     */
+    public function deliveries(): HasMany
+    {
+        return $this->hasMany(NewsletterCampaignDelivery::class, 'campaign_id');
+    }
+
+    /**
      * @return array<string, string>
      */
     protected function casts(): array
@@ -50,6 +61,7 @@ class NewsletterCampaign extends Model
         return [
             'recipients_count' => 'integer',
             'sent_count' => 'integer',
+            'failed_count' => 'integer',
             'sent_at' => 'datetime',
         ];
     }

@@ -25,6 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state', SetLocale::COOKIE_NAME]);
 
+        $middleware->validateCsrfTokens(except: [
+            'unsubscribe/*',
+            'en/unsubscribe/*',
+        ]);
+
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
         ]);

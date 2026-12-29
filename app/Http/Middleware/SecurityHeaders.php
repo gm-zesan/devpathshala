@@ -30,11 +30,14 @@ class SecurityHeaders
 
         $scriptSrc = "'self' 'nonce-{$nonce}'";
         $styleSrc = "'self' 'unsafe-inline'";
+        $fontSrc = "'self' data:";
         $connectSrc = "'self'";
 
         if (app()->isLocal() && file_exists(public_path('hot'))) {
-            $scriptSrc .= ' http://localhost:5174 http://[::1]:5174';
-            $connectSrc .= ' ws://localhost:5174 ws://[::1]:5174 http://localhost:5174 http://[::1]:5174';
+            $scriptSrc .= ' http://localhost:5174 http://127.0.0.1:5174';
+            $styleSrc .= ' http://localhost:5174 http://127.0.0.1:5174';
+            $fontSrc .= ' http://localhost:5174 http://127.0.0.1:5174';
+            $connectSrc .= ' ws://localhost:5174 ws://127.0.0.1:5174 http://localhost:5174 http://127.0.0.1:5174';
         }
 
         $csp = implode('; ', [
@@ -42,7 +45,7 @@ class SecurityHeaders
             "script-src {$scriptSrc}",
             "style-src {$styleSrc}",
             "img-src 'self' data: blob:",
-            "font-src 'self' data:",
+            "font-src {$fontSrc}",
             "connect-src {$connectSrc}",
             "worker-src 'self' blob:",
             "frame-ancestors 'self'",

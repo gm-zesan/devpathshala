@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\SyncController as AdminSyncController;
 use App\Http\Controllers\Admin\TrackController as AdminTrackController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsletterConfirmController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\NewsletterUnsubscribeController;
 use App\Http\Controllers\QuickTipController;
@@ -57,10 +58,17 @@ Route::get('/search/suggest', [SearchController::class, 'suggest'])
 Route::post('/subscribe', NewsletterController::class)
     ->middleware('throttle:newsletter-subscribe')
     ->name('newsletter.subscribe');
-Route::get('/unsubscribe/{token}', NewsletterUnsubscribeController::class)
+Route::get('/newsletter/confirm/{subscriber}', NewsletterConfirmController::class)
+    ->middleware(['signed', 'throttle:30,1'])
+    ->name('newsletter.confirm');
+Route::get('/unsubscribe/{token}', [NewsletterUnsubscribeController::class, 'show'])
     ->middleware('throttle:30,1')
     ->where('token', '[A-Za-z0-9]+')
     ->name('newsletter.unsubscribe');
+Route::post('/unsubscribe/{token}', [NewsletterUnsubscribeController::class, 'destroy'])
+    ->middleware('throttle:30,1')
+    ->where('token', '[A-Za-z0-9]+')
+    ->name('newsletter.unsubscribe.confirm');
 
 // English public routes under /en
 Route::prefix('en')->name('en.')->group(function (): void {
@@ -79,10 +87,17 @@ Route::prefix('en')->name('en.')->group(function (): void {
     Route::post('/subscribe', NewsletterController::class)
         ->middleware('throttle:newsletter-subscribe')
         ->name('newsletter.subscribe');
-    Route::get('/unsubscribe/{token}', NewsletterUnsubscribeController::class)
+    Route::get('/newsletter/confirm/{subscriber}', NewsletterConfirmController::class)
+        ->middleware(['signed', 'throttle:30,1'])
+        ->name('newsletter.confirm');
+    Route::get('/unsubscribe/{token}', [NewsletterUnsubscribeController::class, 'show'])
         ->middleware('throttle:30,1')
         ->where('token', '[A-Za-z0-9]+')
         ->name('newsletter.unsubscribe');
+    Route::post('/unsubscribe/{token}', [NewsletterUnsubscribeController::class, 'destroy'])
+        ->middleware('throttle:30,1')
+        ->where('token', '[A-Za-z0-9]+')
+        ->name('newsletter.unsubscribe.confirm');
     Route::get('/{track}/{article}', ArticleController::class)
         ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
         ->name('articles.show');
@@ -119,6 +134,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/newsletters/{campaign}/edit', [AdminNewsletterCampaignController::class, 'edit'])->name('newsletters.edit');
     Route::put('/newsletters/{campaign}', [AdminNewsletterCampaignController::class, 'update'])->name('newsletters.update');
     Route::post('/newsletters/{campaign}/send', [AdminNewsletterCampaignController::class, 'send'])->name('newsletters.send');
+    Route::post('/newsletters/{campaign}/test', [AdminNewsletterCampaignController::class, 'sendTest'])->name('newsletters.test');
     Route::delete('/newsletters/{campaign}', [AdminNewsletterCampaignController::class, 'destroy'])->name('newsletters.destroy');
     Route::get('/tracks', AdminTrackController::class)->name('tracks.index');
     Route::patch('/tracks/{track}/visibility', [AdminTrackController::class, 'toggleVisibility'])->name('tracks.visibility');

@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SubscribeNewsletterRequest;
-use App\Mail\WelcomeSubscriberMail;
+use App\Mail\ConfirmSubscriptionMail;
 use App\Models\NewsletterSubscriber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 class NewsletterController extends Controller
@@ -16,41 +17,61 @@ class NewsletterController extends Controller
     public function __invoke(SubscribeNewsletterRequest $request): RedirectResponse
     {
         $validated = $request->validated();
+
+        // Honeypot trap: return neutral success without persisting or sending email
+        if (isset($validated['website']) && trim((string) $validated['website']) !== '') {
+            return back()->with('subscribe_status', 'pending_confirmation');
+        }
+
         $email = mb_strtolower(trim((string) $validated['email']), 'UTF-8');
         $locale = app()->getLocale() === 'en' ? 'en' : 'bn';
         $source = isset($validated['source']) && $validated['source'] !== ''
             ? (string) $validated['source']
             : 'footer';
 
-        $subscriber = NewsletterSubscriber::query()->firstOrCreate(
-            ['email' => $email],
-            [
+        $subscriber = NewsletterSubscriber::query()->firstWhere('email', $email);
+
+        if ($subscriber === null) {
+            $subscriber = NewsletterSubscriber::query()->create([
+                'email' => $email,
                 'locale' => $locale,
                 'source' => $source,
                 'unsubscribe_token' => Str::random(48),
                 'subscribed_at' => now(),
-            ],
-        );
+                'confirmed_at' => null,
+                'unsubscribed_at' => null,
+            ]);
 
-        $shouldSendWelcome = $subscriber->wasRecentlyCreated;
-
-        if (! $subscriber->wasRecentlyCreated && $subscriber->unsubscribed_at !== null) {
+            $this->queueConfirmation($subscriber);
+        } elseif ($subscriber->unsubscribed_at !== null || $subscriber->confirmed_at === null) {
             $subscriber->update([
                 'locale' => $locale,
                 'source' => $source,
-                'unsubscribed_at' => null,
                 'subscribed_at' => now(),
-                'unsubscribe_token' => $subscriber->unsubscribe_token ?: Str::random(48),
+                'confirmed_at' => null,
+                'unsubscribed_at' => null,
             ]);
-            $shouldSendWelcome = true;
+            $subscriber->ensureUnsubscribeToken();
+
+            $this->queueConfirmation($subscriber);
         }
 
-        if ($shouldSendWelcome) {
-            Mail::to($subscriber->email)->queue(new WelcomeSubscriberMail($subscriber));
-        }
+        // Always return a neutral status so existing subscribers cannot be enumerated
+        return back()->with('subscribe_status', 'pending_confirmation');
+    }
 
-        $status = $shouldSendWelcome ? 'subscribed' : 'already_subscribed';
+    private function queueConfirmation(NewsletterSubscriber $subscriber): void
+    {
+        $routeName = $subscriber->locale === 'en'
+            ? 'en.newsletter.confirm'
+            : 'newsletter.confirm';
 
-        return back()->with('subscribe_status', $status);
+        $confirmUrl = URL::temporarySignedRoute(
+            $routeName,
+            now()->addHours(48),
+            ['subscriber' => $subscriber->id],
+        );
+
+        Mail::to($subscriber->email)->queue(new ConfirmSubscriptionMail($subscriber, $confirmUrl));
     }
 }

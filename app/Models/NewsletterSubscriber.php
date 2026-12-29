@@ -16,6 +16,7 @@ use Illuminate\Support\Str;
  * @property string $source
  * @property string|null $unsubscribe_token
  * @property Carbon $subscribed_at
+ * @property Carbon|null $confirmed_at
  * @property Carbon|null $unsubscribed_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -28,6 +29,7 @@ class NewsletterSubscriber extends Model
         'source',
         'unsubscribe_token',
         'subscribed_at',
+        'confirmed_at',
         'unsubscribed_at',
     ];
 
@@ -40,13 +42,27 @@ class NewsletterSubscriber extends Model
         });
     }
 
+    public function ensureUnsubscribeToken(): string
+    {
+        if (is_string($this->unsubscribe_token) && $this->unsubscribe_token !== '') {
+            return $this->unsubscribe_token;
+        }
+
+        $token = Str::random(48);
+        $this->forceFill(['unsubscribe_token' => $token])->save();
+
+        return $token;
+    }
+
     /**
      * @param  Builder<self>  $query
      * @return Builder<self>
      */
     public function scopeActive(Builder $query): Builder
     {
-        return $query->whereNull('unsubscribed_at');
+        return $query
+            ->whereNull('unsubscribed_at')
+            ->whereNotNull('confirmed_at');
     }
 
     /**
@@ -56,6 +72,7 @@ class NewsletterSubscriber extends Model
     {
         return [
             'subscribed_at' => 'datetime',
+            'confirmed_at' => 'datetime',
             'unsubscribed_at' => 'datetime',
         ];
     }

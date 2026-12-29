@@ -103,6 +103,10 @@ return [
 
     'csp_report_only' => (bool) env('SECURITY_CSP_REPORT_ONLY', true),
 
+    'admin_email' => env('ADMIN_EMAIL', ''),
+
+    'admin_password' => env('ADMIN_PASSWORD', ''),
+
     'previous_keys' => [
         ...array_filter(
             explode(',', (string) env('APP_PREVIOUS_KEYS', '')),
