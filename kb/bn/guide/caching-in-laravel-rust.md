@@ -80,7 +80,7 @@ flowchart LR
     T0[0 - 5 min: Fresh Window] -->|সরাসরি ক্যাশড ভ্যালু রিটার্ন| R1[Fast Response - No DB Hit]
     T1[5 - 15 min: Grace Window] -->|সাথে সাথে Stale ভ্যালু রিটার্ন| R2[Fast Response]
     T1 -->|ব্যাকগ্রাউন্ড টাস্কে রিফ্রেশ| BG[Recompute & Update Cache]
-    T2[> 15 min: Expired] -->|সিনক্রোনাস রি-কম্পিউট| DB[Query DB & Store Fresh]
+    T2["> 15 min: Expired"] -->|সিনক্রোনাস রি-কম্পিউট| DB[Query DB & Store Fresh]
 ```
 
 ## কখন ব্যবহার করবে, কখন করবে না
@@ -201,4 +201,4 @@ DeshCourier-এর জন্য `get_district_rates` ফাংশন লেখ�
 
 ## পরবর্তী ধাপ
 
-পার্সেল ও COD রিসিট ইমেইল পাঠাতে পরের গাইডটি পড়ো: [Laravel Rust-এ Email পাঠানো](/tracks/laravel-rust/sending-email-in-laravel-rust)।
+পার্সেল ও COD রিসিট ইমেইল পাঠাতে পরের গাইডটি পড়ো: [Laravel Rust-এ Email পাঠানো](/laravel-rust/sending-email-in-laravel-rust)।

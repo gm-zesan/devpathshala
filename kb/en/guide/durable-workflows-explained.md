@@ -277,4 +277,4 @@ Inside `handle(self, run: &Run)`, write `let uploaded = run.step("check nid uplo
 
 ## Next Steps
 
-To reduce database load under high traffic and learn about distributed locks, read the next guide: [Caching in Laravel Rust](/tracks/laravel-rust/caching-in-laravel-rust).
+To reduce database load under high traffic and learn about distributed locks, read the next guide: [Caching in Laravel Rust](/laravel-rust/caching-in-laravel-rust).

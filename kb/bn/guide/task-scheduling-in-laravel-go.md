@@ -254,4 +254,4 @@ func TestPruningExpiredTrackingTokensRemovesOldRows(t *testing.T) {
 
 ## পরবর্তী ধাপ
 
-এবার পার্সেলের ডেলিভারি প্রুফ ছবি (POD), প্রাইভেট KYC ডকুমেন্ট আর S3/R2 ফাইল স্টোরেজ শেখো: [File Storage and Uploads in Laravel Go](/tracks/laravel-go/file-storage-and-uploads-in-laravel-go)।
+এবার পার্সেলের ডেলিভারি প্রুফ ছবি (POD), প্রাইভেট KYC ডকুমেন্ট আর S3/R2 ফাইল স্টোরেজ শেখো: [File Storage and Uploads in Laravel Go](/laravel-go/file-storage-and-uploads-in-laravel-go)।

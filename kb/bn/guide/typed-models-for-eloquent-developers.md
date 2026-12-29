@@ -236,4 +236,4 @@ let busy_hubs = Hub::query()
 
 ## পরবর্তী ধাপ
 
-মডেল তৈরির পর এবার চলো ডেটাবেস স্কিমা, ফরওয়ার্ড-অনলি মাইগ্রেশন এবং অনলাইন ইনডেক্সিং শিখি: [Laravel Rust-এ মাইগ্রেশন ও ডেটাবেস](/content/guide/migrations-and-the-database-in-laravel-rust.md)।
+মডেল তৈরির পর এবার চলো ডেটাবেস স্কিমা, ফরওয়ার্ড-অনলি মাইগ্রেশন এবং অনলাইন ইনডেক্সিং শিখি: [Laravel Rust-এ মাইগ্রেশন ও ডেটাবেস](/laravel-rust/migrations-and-the-database-in-laravel-rust)।

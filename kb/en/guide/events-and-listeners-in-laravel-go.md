@@ -272,4 +272,4 @@ func TestDeliveringParcelDispatchesEvent(t *testing.T) {
 
 ## Next Steps
 
-Now that you have mastered events and queues, see how to automate recurring tasks (like COD reconciliation every night at 11 PM): [Task Scheduling in Laravel Go](/tracks/laravel-go/task-scheduling-in-laravel-go).
+Now that you have mastered events and queues, see how to automate recurring tasks (like COD reconciliation every night at 11 PM): [Task Scheduling in Laravel Go](/laravel-go/task-scheduling-in-laravel-go).

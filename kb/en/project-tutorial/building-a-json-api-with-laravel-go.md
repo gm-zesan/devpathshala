@@ -13,10 +13,10 @@ category: "project-tutorial"
 tags: ["api", "json", "tokens", "rate-limiting", "project-tutorial", "laravel-go"]
 difficulty: "intermediate"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 14
 prerequisites: ["routing-and-handlers-in-laravel-go", "validation-in-laravel-go", "models-and-relationships-in-laravel-go", "authentication-in-laravel-go"]
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Go Official Docs - Routing"
@@ -189,8 +189,8 @@ type UpdateParcel struct {
 
 func (f *UpdateParcel) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.Address, rule.Optional, rule.Max(255)),
-		rule.Field(&f.CodAmount, rule.Optional, rule.Min(0)),
+		rule.Field(&f.Address, rule.Max(255)),
+		rule.Field(&f.CodAmount, rule.Min(0)),
 	)
 }
 
@@ -201,7 +201,7 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if parcel.UserID != user.ID {
-		return web.Forbidden()
+		return web.Abort(http.StatusForbidden)
 	}
 
 	form, err := r.Validate[UpdateParcel]()
@@ -230,7 +230,7 @@ func Destroy(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if parcel.UserID != user.ID {
-		return web.Forbidden()
+		return web.Abort(http.StatusForbidden)
 	}
 
 	if err := model.Delete(r, &parcel); err != nil {
@@ -271,15 +271,15 @@ import (
 func API(route *routing.Router, cfg *config.Config) {
 	route.Post("/tokens", tokens.Store) // auth.Attempt throttles to 5/min by default in v0.6.0+
 
-	route.Group(func(route *routing.Router) {
+	route.Middleware(
+		auth.Authenticate{},
+		middleware.ThrottlePerMinute(60),
+	).Group(func(route *routing.Router) {
 		route.Get("/parcels", parcels.Index)
 		route.Post("/parcels", parcels.Store)
 		route.Patch("/parcels/{parcel}", parcels.Update)
 		route.Delete("/parcels/{parcel}", parcels.Destroy)
-	}).Middleware(
-		auth.Authenticate{},
-		middleware.ThrottlePerMinute(60),
-	)
+	})
 }
 ```
 
@@ -330,10 +330,10 @@ func TestMerchantCanCreateAndPatchParcelViaAPI(t *testing.T) {
 
 ## Try It Yourself
 
-**Mini Challenge:** Add `auth.WithScopes("parcels:write")` scope checking to the `POST /api/v1/parcels` route and write a test case to ensure that read-only tokens receive a `403 Forbidden` response.
+**Mini Challenge:** Add `auth.RequireScopes("parcels:write")` scope checking to the `POST /api/v1/parcels` route and write a test case to ensure that read-only tokens receive a `403 Forbidden` response.
 
 > **Hint:** When creating the token, use `auth.CreateToken(r, user, "readonly", auth.WithScopes("parcels:read"))` and verify the scopes in your handler or middleware.
 
 ## Next Steps
 
-Now, let's build our second hands-on project: a session-free, high-speed **SMS Tracking Shortlink Service** (including `r.Background` click counters): [Build a URL Shortener with Laravel Go](/tracks/laravel-go/build-a-url-shortener-with-laravel-go).
+Now, let's build our second hands-on project: a session-free, high-speed **SMS Tracking Shortlink Service** (including `r.Background` click counters): [Build a URL Shortener with Laravel Go](/laravel-go/build-a-url-shortener-with-laravel-go).

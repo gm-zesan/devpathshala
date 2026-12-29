@@ -12,10 +12,10 @@ category: "getting-started"
 tags: ["getting-started", "installation", "laravel-go", "go-1.27", "cli"]
 difficulty: "beginner"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 10
 prerequisites: []
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Go Official Docs - Installation"
@@ -31,30 +31,30 @@ sources:
 
 # Laravel Go শুরু করা: ইনস্টলেশন, প্রজেক্ট স্ট্রাকচার এবং প্রথম DeshCourier অ্যাপ
 
-তুমি যদি আগে থেকেই Laravel PHP-তে কাজ করে থাকো, তাহলে **Laravel Go** (`go.laravel.com») তোমার কাছে অনেকটাই চেনা মনে হবে। রাউটিং, মাইগ্রেশন, মডেল, ভ্যালিডেশন, কিউ আর Inertia সবই এখানে আছে, তবে পুরো অ্যাপটা কম্পাইল হয়ে একটা মাত্র Go বাইনারি হয়ে যায়।
+তুমি যদি আগে থেকেই Laravel PHP-তে কাজ করে থাকো, তাহলে **Laravel Go** (`go.laravel.com`) তোমার কাছে অনেকটাই চেনা মনে হবে। রাউটিং, মাইগ্রেশন, মডেল, ভ্যালিডেশন, কিউ আর Inertia সবই এখানে আছে, তবে পুরো অ্যাপটা কম্পাইল হয়ে একটা মাত্র Go বাইনারি হয়ে যায়।
 
-সবচেয়ে দারুণ ব্যাপার হলো, Laravel Go সরাসরি Go-এর স্ট্যান্ডার্ড `net/http» প্যাকেজের ওপর তৈরি। তোমার পুরো অ্যাপটাই একটা `http.Handler», আর প্রতিটি `*web.Request» ভেতরে স্ট্যান্ডার্ড `*http.Request» এম্বেড করে রাখে।
+সবচেয়ে দারুণ ব্যাপার হলো, Laravel Go সরাসরি Go-এর স্ট্যান্ডার্ড `net/http` প্যাকেজের ওপর তৈরি। তোমার পুরো অ্যাপটাই একটা `http.Handler`, আর প্রতিটি `*web.Request` ভেতরে স্ট্যান্ডার্ড `*http.Request` এম্বেড করে রাখে।
 
 > [!WARNING]
-> **বেটা রিলিজ নোট (`v0.7.0»):** Laravel for Go এখনো বেটা পর্যায়ে আছে। `1.0» রিলিজের আগে API বা কনফিগারেশনে ব্রেকিং চেঞ্জ আসতে পারে। এই গাইডের প্রতিটি কমান্ড ও API অফিসিয়াল `laravel/go-framework v0.7.0» (২৭ ডিসেম্বর ২০২৬) এবং `Go 1.27+» অনুযায়ী যাচাই করা।
+> **বেটা রিলিজ নোট (`v0.7.0`):** Laravel for Go এখনো বেটা পর্যায়ে আছে। `1.0` রিলিজের আগে API বা কনফিগারেশনে ব্রেকিং চেঞ্জ আসতে পারে। এই গাইডের প্রতিটি কমান্ড ও API অফিসিয়াল `laravel/go-framework v0.7.0` (২৭ ডিসেম্বর ২০২৬) এবং `Go 1.27+` অনুযায়ী যাচাই করা।
 
 ## কী শিখবে
 
-- **Go 1.27+ ও নতুন Laravel CLI** ইনস্টল করা এবং Herd বা পুরনো Composer ইনস্টলারের `PATH» কনফ্লিক্ট ঠিক করা।
-- `laravel new desh-courier --go» দিয়ে প্রজেক্ট তৈরি করে ফোল্ডার স্ট্রাকচার বোঝা।
-- আমাদের রিয়েল-ওয়ার্ল্ড **DeshCourier** ডোমেইনে প্রথম `parcels» মাইগ্রেশন, `Parcel» মডেল, হ্যান্ডলার ও রাউট লেখা।
-- ডেভেলপমেন্টে `laravel serve», টেস্টে `go test ./...» এবং প্রোডাকশনে সিঙ্গেল বাইনারি `./app» চালানো।
+- **Go 1.27+ ও নতুন Laravel CLI** ইনস্টল করা এবং Herd বা পুরনো Composer ইনস্টলারের `PATH` কনফ্লিক্ট ঠিক করা।
+- `laravel new desh-courier --go` দিয়ে প্রজেক্ট তৈরি করে ফোল্ডার স্ট্রাকচার বোঝা।
+- আমাদের রিয়েল-ওয়ার্ল্ড **DeshCourier** ডোমেইনে প্রথম `parcels` মাইগ্রেশন, `Parcel` মডেল, হ্যান্ডলার ও রাউট লেখা।
+- ডেভেলপমেন্টে `laravel dev`, টেস্টে `go test ./...` এবং প্রোডাকশনে সিঙ্গেল বাইনারি `./app` চালানো।
 
 ## সহজ তুলনা (Laravel PHP বনাম Laravel Go)
 
-| বিষয় | Laravel PHP (12/13) | Laravel Go (`v0.7.0») |
+| বিষয় | Laravel PHP (12/13) | Laravel Go (`v0.7.0`) |
 | --- | --- | --- |
-| রানটাইম ও প্যাকেজ | PHP 8.4+ ও Composer | Go 1.27+ ও `go.mod» (`go.laravel.com») |
-| নতুন প্রজেক্ট | `laravel new desh-courier» | `laravel new desh-courier --go» |
-| ডেভ সার্ভার | `php artisan serve» | `laravel serve» |
-| কন্ট্রোলার / হ্যান্ডলার | `app/Http/Controllers/*.php» ক্লাস | `handlers/<feature>/*.go» প্লেইন ফাংশন |
-| মডেল | `Eloquent» ক্লাস (`app/Models/») | `model.Model» এম্বেড করা Go `struct» (`models/») |
-| প্রোডাকশন ডিপ্লয় | PHP-FPM + Nginx + `vendor/» | একটিমাত্র কম্পাইলড বাইনারি (`./app») |
+| রানটাইম ও প্যাকেজ | PHP 8.4+ ও Composer | Go 1.27+ ও `go.mod` (`go.laravel.com`) |
+| নতুন প্রজেক্ট | `laravel new desh-courier` | `laravel new desh-courier --go` |
+| ডেভ সার্ভার | `php artisan serve` | `laravel dev` (শুধু HTTP সার্ভারের জন্য `laravel serve`) |
+| কন্ট্রোলার / হ্যান্ডলার | `app/Http/Controllers/*.php` ক্লাস | `handlers/<feature>/*.go` প্লেইন ফাংশন |
+| মডেল | `Eloquent` ক্লাস (`app/Models/`) | `model.Model` এম্বেড করা Go `struct` (`models/`) |
+| প্রোডাকশন ডিপ্লয় | PHP-FPM + Nginx + `vendor/` | একটিমাত্র কম্পাইলড বাইনারি (`./app`) |
 
 নিচের দুটো কোড ব্লকে একই পার্সেল দেখানোর লজিক PHP আর Go-তে পাশাপাশি দেখো:
 
@@ -91,7 +91,7 @@ func Show(r *web.Request) *web.Response {
 ```
 
 > [!NOTE]
-> **ভার্সন আপডেট (`v0.4.0+»):** পুরনো গাইড বা `rustlaravel.com»-এ `model.FromRoute[models.Parcel](r, "parcel")» লেখা দেখতে পারো। `v0.4.0» থেকে রাউট প্যারামিটারের নাম মডেলের নামের সাথে মিলে গেলে দ্বিতীয় আর্গুমেন্ট বাদ দিয়ে সরাসরি `model.FromRoute[models.Parcel](r)» লেখা যায়।
+> **ভার্সন আপডেট (`v0.4.0+`):** পুরনো গাইড বা `rustlaravel.com`-এ `model.FromRoute[models.Parcel](r, "parcel")` লেখা দেখতে পারো। `v0.4.0` থেকে রাউট প্যারামিটারের নাম মডেলের নামের সাথে মিলে গেলে দ্বিতীয় আর্গুমেন্ট বাদ দিয়ে সরাসরি `model.FromRoute[models.Parcel](r)` লেখা যায়।
 
 ## ডেভেলপমেন্ট থেকে প্রোডাকশন ফ্লো
 
@@ -99,7 +99,7 @@ func Show(r *web.Request) *web.Response {
 flowchart LR
     A[laravel new desh-courier --go] --> B[go.mod + routes/ + handlers/ + models/]
     B --> C[laravel make:migration & laravel migrate]
-    C --> D[laravel serve: Dev Auto-Build]
+    C --> D[laravel dev: App + Queue + Vite]
     C --> E[go test ./...: Fast Go Tests]
     D --> F[go build -o app .]
     F --> G[Single Binary ./app in Production]
@@ -138,16 +138,16 @@ Windows PowerShell-এ হলে:
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-নতুন টার্মিনাল খুলে চেক করো সঠিক `laravel» বাইনারি চলছে কি না:
+নতুন টার্মিনাল খুলে চেক করো সঠিক `laravel` বাইনারি চলছে কি না:
 
 ```bash
 laravel --version
 ```
 
-আউটপুট অবশ্যই `Laravel CLI» দিয়ে শুরু হতে হবে।
+আউটপুট অবশ্যই `Laravel CLI` দিয়ে শুরু হতে হবে।
 
 > [!TIP]
-> **Herd বা পুরনো Composer ইনস্টলারের সাথে PATH কনফ্লিক্ট:** যদি `laravel --version» পুরনো ইনস্টলার দেখায়, তবে `which -a laravel» (Windows-এ `Get-Command laravel -All») চালিয়ে দেখো কোনটা আগে আছে। তারপর `~/.zshrc» বা `~/.bashrc»-এ `~/.laravel/bin»-কে `PATH»-এর শুরুতে নিয়ে এসো।
+> **Herd বা পুরনো Composer ইনস্টলারের সাথে PATH কনফ্লিক্ট:** যদি `laravel --version` পুরনো ইনস্টলার দেখায়, তবে `which -a laravel` (Windows-এ `Get-Command laravel -All`) চালিয়ে দেখো কোনটা আগে আছে। তারপর `~/.zshrc` বা `~/.bashrc`-এ `~/.laravel/bin`-কে `PATH`-এর শুরুতে নিয়ে এসো।
 
 ### ২. DeshCourier প্রজেক্ট তৈরি ও ডাটাবেস সেটআপ
 
@@ -157,14 +157,14 @@ cd desh-courier
 ```
 
 প্রজেক্টের গুরুত্বপূর্ণ ফোল্ডারগুলো এক নজরে:
-- `main.go» ও `bootstrap/app.go»: অ্যাপ বুট, মিডলওয়্যার, রাউট ও সার্ভিস রেজিস্ট্রেশন।
-- `routes/»: `web.go», `api.go» ইত্যাদি।
-- `handlers/»: ফিচার অনুযায়ী হ্যান্ডলার প্যাকেজ (যেমন `handlers/parcels/»)।
-- `models/»: ডাটাবেস মডেল স্ট্রাক্ট।
-- `database/migrations/», `database/seeders/», `database/factories/»: স্কিমা ও ডেটা টুলস।
-- `resources/»: ফ্রন্টএন্ড (Inertia / Vite / টেমপ্লেট)।
+- `main.go` ও `bootstrap/app.go`: অ্যাপ বুট, মিডলওয়্যার, রাউট ও সার্ভিস রেজিস্ট্রেশন।
+- `routes/`: `web.go`, `api.go` ইত্যাদি।
+- `handlers/`: ফিচার অনুযায়ী হ্যান্ডলার প্যাকেজ (যেমন `handlers/parcels/`)।
+- `models/`: ডাটাবেস মডেল স্ট্রাক্ট।
+- `database/migrations/`, `database/seeders/`, `database/factories/`: স্কিমা ও ডেটা টুলস।
+- `resources/`: ফ্রন্টএন্ড (Inertia / Vite / টেমপ্লেট)।
 
-এবার `.env» ফাইলে ডাটাবেস কানেকশন সেট করো (PostgreSQL, MySQL বা SQLite সবই সাপোর্ট করে):
+এবার `.env` ফাইলে ডাটাবেস কানেকশন সেট করো (PostgreSQL, MySQL বা SQLite সবই সাপোর্ট করে):
 
 ```ini
 DATABASE_URL=postgres://postgres@127.0.0.1/desh_courier
@@ -176,7 +176,7 @@ DATABASE_URL=postgres://postgres@127.0.0.1/desh_courier
 laravel make:migration create_parcels_table
 ```
 
-এই কমান্ড `database/migrations/»-এ নতুন ফাইল তৈরি করবে এবং অটোমেটিক `database/migrations/migrations.go»-এর `All» স্লাইসে রেজিস্টার করে দেবে। ফাইলটি খুলে নিচের মতো লেখো:
+এই কমান্ড `database/migrations/`-এ নতুন ফাইল তৈরি করবে এবং অটোমেটিক `database/migrations/migrations.go`-এর `All` স্লাইসে রেজিস্টার করে দেবে। ফাইলটি খুলে নিচের মতো লেখো:
 
 ```go
 package migrations
@@ -206,9 +206,9 @@ func createParcelsTable(ctx context.Context) error {
 laravel migrate
 ```
 
-### ৪. `Parcel» মডেল ও রাউট-হ্যান্ডলার লেখা
+### ৪. `Parcel` মডেল ও রাউট-হ্যান্ডলার লেখা
 
-Laravel Go-তে `make:model» বা `make:controller» নেই, কারণ Go-তে এগুলো একেবারে হালকা স্ট্রাক্ট ও ফাংশন। `models/parcel.go» তৈরি করো:
+Laravel Go-তে `make:model` বা `make:controller` নেই, কারণ Go-তে এগুলো একেবারে হালকা স্ট্রাক্ট ও ফাংশন। `models/parcel.go` তৈরি করো:
 
 ```go
 package models
@@ -222,14 +222,14 @@ import (
 type Parcel struct {
 	model.Model
 
-	ID             int64     `json:"id"»
-	TrackingCode   string    `json:"tracking_code"»
-	RecipientName  string    `json:"recipient_name"»
-	DestinationHub string    `json:"destination_hub"»
-	CodBDT         int64     `json:"cod_bdt" db:",default"»
-	Status         string    `json:"status" db:",default"»
-	CreatedAt      time.Time `json:"created_at"»
-	UpdatedAt      time.Time `json:"updated_at"»
+	ID             int64     `json:"id"`
+	TrackingCode   string    `json:"tracking_code"`
+	RecipientName  string    `json:"recipient_name"`
+	DestinationHub string    `json:"destination_hub"`
+	CodBDT         int64     `json:"cod_bdt" db:",default"`
+	Status         string    `json:"status" db:",default"`
+	CreatedAt      time.Time `json:"created_at"`
+	UpdatedAt      time.Time `json:"updated_at"`
 }
 
 func (Parcel) RouteKeyName() string {
@@ -237,7 +237,7 @@ func (Parcel) RouteKeyName() string {
 }
 ```
 
-এবার `handlers/parcels/parcels.go» তৈরি করো:
+এবার `handlers/parcels/parcels.go` তৈরি করো:
 
 ```go
 package parcels
@@ -268,7 +268,7 @@ func Show(r *web.Request) *web.Response {
 }
 ```
 
-এবং `routes/web.go»-এ রাউট যুক্ত করো:
+এবং `routes/web.go`-এ রাউট যুক্ত করো:
 
 ```go
 package routes
@@ -291,7 +291,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 ডেভ সার্ভার চালাতে:
 
 ```bash
-laravel serve
+laravel dev
 ```
 
 টেস্ট চালাতে (PHPUnit নয়, স্ট্যান্ডার্ড Go টেস্ট রানার):
@@ -308,23 +308,23 @@ go build -o app .
 ./app
 ```
 
-ডিফল্টভাবে `/up» হেলথ-চেক রাউট চালু থাকে, যেটা লোড ব্যালেন্সার বা Docker হেলথচেকের জন্য সরাসরি ব্যবহার করা যায়।
+ডিফল্টভাবে `/up` হেলথ-চেক রাউট চালু থাকে, যেটা লোড ব্যালেন্সার বা Docker হেলথচেকের জন্য সরাসরি ব্যবহার করা যায়।
 
 ## প্রোডাকশন গটচা ও ডিবাগিং
 
-1. **`go: go.mod requires go >= 1.27»**: তোমার মেশিনে Go 1.25 বা 1.26 থাকলে `laravel/go-framework v0.7.0» কম্পাইল হবে না। `go.dev/dl/» থেকে Go 1.27+ আপডেট করো।
-2. **`laravel new --go» ফ্ল্যাগ অচেনা দেখাচ্ছে**: এর মানে তোমার টার্মিনাল পুরনো Composer-ভিত্তিক `laravel» বাইনারি চালাচ্ছে। `which -a laravel» দেখে `~/.laravel/bin» আগে সেট করো।
-3. **মাইগ্রেশন ফাইল রান হচ্ছে না**: ম্যানুয়ালি মাইগ্রেশন ফাইল বানালে সেটা `database/migrations/migrations.go»-এর `All» লিস্টে যোগ না করলে `laravel migrate» সেটা চিনবে না। সবসময় `laravel make:migration» ব্যবহার করো।
-4. **প্রোডাকশনে `.env» ছাড়া `APP_KEY» মিসিং**: বাইনারিতে `.env» ঢোকে না। সার্ভারে এনভায়রনমেন্ট ভেরিয়েবল হিসেবে `APP_KEY» ও `DATABASE_URL» সেট রাখতে হবে।
+1. **`go: go.mod requires go >= 1.27`**: তোমার মেশিনে Go 1.25 বা 1.26 থাকলে `laravel/go-framework v0.7.0` কম্পাইল হবে না। `go.dev/dl/` থেকে Go 1.27+ আপডেট করো।
+2. **`laravel new --go` ফ্ল্যাগ অচেনা দেখাচ্ছে**: এর মানে তোমার টার্মিনাল পুরনো Composer-ভিত্তিক `laravel` বাইনারি চালাচ্ছে। `which -a laravel` দেখে `~/.laravel/bin` আগে সেট করো।
+3. **মাইগ্রেশন ফাইল রান হচ্ছে না**: ম্যানুয়ালি মাইগ্রেশন ফাইল বানালে সেটা `database/migrations/migrations.go`-এর `All` লিস্টে যোগ না করলে `laravel migrate` সেটা চিনবে না। সবসময় `laravel make:migration` ব্যবহার করো।
+4. **প্রোডাকশনে `.env` ছাড়া `APP_KEY` মিসিং**: বাইনারিতে `.env` ঢোকে না। সার্ভারে এনভায়রনমেন্ট ভেরিয়েবল হিসেবে `APP_KEY` ও `DATABASE_URL` সেট রাখতে হবে।
 
 ## নিজে চেষ্টা করো
 
 **মিনি চ্যালেঞ্জ (৫-১০ মিনিট):**
-DeshCourier-এর জন্য একটি `hubs» টেবিলের মাইগ্রেশন (`code», `name», `district») বানাও, `models/hub.go» স্ট্রাক্ট লেখো, আর `GET /hubs» রাউট দিয়ে সব হাবের JSON তালিকা রিটার্ন করো।
+DeshCourier-এর জন্য একটি `hubs` টেবিলের মাইগ্রেশন (`code`, `name`, `district`) বানাও, `models/hub.go` স্ট্রাক্ট লেখো, আর `GET /hubs` রাউট দিয়ে সব হাবের JSON তালিকা রিটার্ন করো।
 
 > [!TIP]
-> **সমাধানের ইঙ্গিত:** `laravel make:migration create_hubs_table» চালাও, `table.String("code").Unique()» যোগ করো, তারপর `handlers/hubs/hubs.go»-এ `model.Query[models.Hub]().OrderBy("name").Get(r)» কল করে `web.JSON(hubs)» রিটার্ন করো।
+> **সমাধানের ইঙ্গিত:** `laravel make:migration create_hubs_table` চালাও, `table.String("code").Unique()` যোগ করো, তারপর `handlers/hubs/hubs.go`-এ `model.Query[models.Hub]().OrderBy("name").Get(r)` কল করে `web.JSON(hubs)` রিটার্ন করো।
 
 ## পরবর্তী ধাপ
 
-ইনস্টল আর প্রথম অ্যাপ তো হয়ে গেল! এখন PHP আর Go-এর মানসিক মডেলের আসল পার্থক্য বুঝতে পড়ো: [Laravel Go বনাম Laravel PHP: কী বদলায় আর কখন সুইচ করবে](/learn/laravel-go/laravel-go-vs-laravel-php)।
+ইনস্টল আর প্রথম অ্যাপ তো হয়ে গেল! এখন PHP আর Go-এর মানসিক মডেলের আসল পার্থক্য বুঝতে পড়ো: [Laravel Go বনাম Laravel PHP: কী বদলায় আর কখন সুইচ করবে](/laravel-go/laravel-go-vs-laravel-php)।

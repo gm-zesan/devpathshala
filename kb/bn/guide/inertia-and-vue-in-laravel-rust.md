@@ -224,4 +224,4 @@ DeshCourier-এর `Hubs/Show` পেজের জন্য একটি হ্�
 
 ## পরবর্তী ধাপ
 
-এখন আমাদের Laravel Rust ফাউন্ডেশন ও অ্যাডভান্সড ট্র্যাকের মূল গাইডগুলো শেষ! রিলেটেড সব দ্রুত সমাধানের জন্য [Quick Tips](/tips) সেকশন ঘুরে দেখো অথবা [Laravel Go ট্র্যাক](/tracks/laravel-go/getting-started-with-laravel-go) শুরু করো।
+এখন আমাদের Laravel Rust ফাউন্ডেশন ও অ্যাডভান্সড ট্র্যাকের মূল গাইডগুলো শেষ! রিলেটেড সব দ্রুত সমাধানের জন্য [Quick Tips](/tips) সেকশন ঘুরে দেখো অথবা [Laravel Go ট্র্যাক](/laravel-go/getting-started-with-laravel-go) শুরু করো।

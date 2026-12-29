@@ -197,4 +197,4 @@ Add `#[derive(Mailable)]` and call `mail::to(&parcel.merchant).queue(ParcelDeliv
 
 ## Next Steps
 
-To deploy your application to Docker or a Linux VPS, read the next guide: [Laravel Rust VPS and Docker Deployment](/tracks/laravel-rust/deploying-laravel-rust-to-a-vps-or-docker).
+To deploy your application to Docker or a Linux VPS, read the next guide: [Laravel Rust VPS and Docker Deployment](/laravel-rust/deploying-laravel-rust-to-a-vps-or-docker).

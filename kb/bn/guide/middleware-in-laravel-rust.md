@@ -243,4 +243,4 @@ route
 
 ## পরবর্তী ধাপ
 
-রিকোয়েস্ট পাইপলাইন বুঝে নেওয়ার পর ডেটাবেস রিলেশনশিপ শিখে নাও: [Laravel Rust-এ মডেল রিলেশনশিপ](/guides/relationships-in-laravel-rust)।
+রিকোয়েস্ট পাইপলাইন বুঝে নেওয়ার পর ডেটাবেস রিলেশনশিপ শিখে নাও: [Laravel Rust-এ মডেল রিলেশনশিপ](/laravel-rust/relationships-in-laravel-rust)।

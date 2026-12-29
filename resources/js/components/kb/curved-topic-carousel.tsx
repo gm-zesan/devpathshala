@@ -271,7 +271,7 @@ export function CurvedTopicCarousel({
                             }
 
                             const isCenter = offset === 0;
-                            const translateX = offset * 195;
+                            const translateX = offset * 228;
                             const translateY = absOffset * absOffset * 10;
                             const rotateY = Math.max(
                                 -12,
@@ -296,8 +296,8 @@ export function CurvedTopicCarousel({
                                     : absOffset === 1
                                       ? 0.92
                                       : absOffset === 2
-                                        ? 0.68
-                                        : 0.35;
+                                        ? 0.75
+                                        : 0.6;
 
                             return (
                                 <button
@@ -322,11 +322,11 @@ export function CurvedTopicCarousel({
                                     }`}
                                 >
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="font-mono text-[11px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                                        <span className="font-mono text-[11px] font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-300">
                                             {topic.track_tag}
                                         </span>
                                         {topic.guides_count !== undefined && (
-                                            <span className="font-mono text-[11px] text-zinc-400 tabular-nums dark:text-zinc-500">
+                                            <span className="font-mono text-[11px] text-zinc-500 tabular-nums dark:text-zinc-400">
                                                 {t('carousel.guides_count', {
                                                     count: formatNumber(
                                                         topic.guides_count,
@@ -349,7 +349,7 @@ export function CurvedTopicCarousel({
                                                 <ArrowRight className="size-4 text-zinc-950 transition-transform duration-150 group-hover:translate-x-0.5 dark:text-white" />
                                             )}
                                         </div>
-                                        <p className="mt-1 line-clamp-1 text-xs text-zinc-500 dark:text-zinc-400">
+                                        <p className="mt-1 line-clamp-1 text-xs text-zinc-600 dark:text-zinc-300">
                                             {topic.note ?? topic.note_bn}
                                         </p>
                                     </div>

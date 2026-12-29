@@ -258,4 +258,4 @@ hub.riders().toggle([&rider_1, &rider_2]).await?;
 
 ## পরবর্তী ধাপ
 
-রিলেশনশিপ শেষ করে এখন ইউজার লগইন, সেশন ও API টোকেন সিকিউরিটি শেখো: [Laravel Rust-এ অথেনটিকেশন](/guides/authentication-in-laravel-rust)।
+রিলেশনশিপ শেষ করে এখন ইউজার লগইন, সেশন ও API টোকেন সিকিউরিটি শেখো: [Laravel Rust-এ অথেনটিকেশন](/laravel-rust/authentication-in-laravel-rust)।

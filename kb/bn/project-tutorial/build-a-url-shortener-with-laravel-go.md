@@ -12,10 +12,10 @@ category: "project-tutorial"
 tags: ["project-tutorial", "routing", "background-work", "redirects", "laravel-go"]
 difficulty: "beginner"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 11
 prerequisites: ["getting-started-with-laravel-go", "routing-and-handlers-in-laravel-go", "models-and-relationships-in-laravel-go"]
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Go Official Docs - Context & Background Work"
@@ -191,7 +191,7 @@ func Redirect(r *web.Request) *web.Response {
 		WhereEq("code", code).
 		First(r)
 	if err != nil {
-		return web.NotFound()
+		return web.Abort(http.StatusNotFound)
 	}
 
 	// রেসপন্স ব্লক না করে নিরাপদ ব্যাকগ্রাউন্ডে ক্লিক কাউন্ট বাড়াও
@@ -282,4 +282,4 @@ func TestTrackingShortlinkRedirectsAndCountsClick(t *testing.T) {
 
 ## পরবর্তী ধাপ
 
-অভিনন্দন! তুমি Laravel Go-এর সব কোর গাইড ও দুটি পূর্ণাঙ্গ প্রোডাকশন প্রজেক্ট শেষ করেছো। এবার তোমার অর্জিত জ্ঞান ঝালাই করতে দেখতে পারো [Laravel Go CLI Cheat Sheet](/tracks/laravel-go/laravel-go-cli-cheat-sheet) অথবা আমাদের [Laravel Rust ট্র্যাক](/tracks/laravel-rust/getting-started-with-laravel-rust)!
+অভিনন্দন! তুমি Laravel Go-এর সব কোর গাইড ও দুটি পূর্ণাঙ্গ প্রোডাকশন প্রজেক্ট শেষ করেছো। এবার তোমার অর্জিত জ্ঞান ঝালাই করতে দেখতে পারো [Laravel Go CLI Cheat Sheet](/laravel-go/laravel-go-cli-cheat-sheet) অথবা আমাদের [Laravel Rust ট্র্যাক](/laravel-rust/getting-started-with-laravel-rust)!

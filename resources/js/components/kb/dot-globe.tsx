@@ -148,6 +148,9 @@ export default function DotGlobe({
 
         const classObserver = new MutationObserver(() => {
             isDark = document.documentElement.classList.contains('dark');
+            if (reducedMotion) {
+                rafId = window.requestAnimationFrame(renderFrame);
+            }
         });
         classObserver.observe(document.documentElement, {
             attributes: true,
@@ -212,20 +215,29 @@ export default function DotGlobe({
 
                 if (p.isGuide) {
                     const pulse = reducedMotion
-                        ? 0.9
-                        : 0.7 + 0.3 * Math.sin(pulseTime + p.phase);
+                        ? 0.92
+                        : 0.78 + 0.22 * Math.sin(pulseTime + p.phase);
                     const alpha = Math.min(
                         0.95,
-                        ((isDark ? 0.28 : 0.24) + depth * (isDark ? 0.67 : 0.64)) *
+                        (isDark ? 0.28 + depth * 0.67 : 0.35 + depth * 0.6) *
                             pulse,
                     );
                     ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-                    ctx.fillRect(screenX - 1.25, screenY - 2, 2.5, 4);
+                    if (isDark) {
+                        ctx.fillRect(screenX - 1.25, screenY - 2, 2.5, 4);
+                    } else {
+                        ctx.fillRect(screenX - 1.5, screenY - 2.25, 3, 4.5);
+                    }
                 } else {
-                    const alpha =
-                        (isDark ? 0.06 : 0.05) + depth * (isDark ? 0.29 : 0.22);
+                    const alpha = isDark
+                        ? 0.06 + depth * 0.29
+                        : 0.2 + depth * 0.55;
                     ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-                    ctx.fillRect(screenX, screenY - 1, 1.3, 2.2);
+                    if (isDark) {
+                        ctx.fillRect(screenX, screenY - 1, 1.3, 2.2);
+                    } else {
+                        ctx.fillRect(screenX - 0.2, screenY - 1.2, 1.7, 2.6);
+                    }
                 }
             }
 

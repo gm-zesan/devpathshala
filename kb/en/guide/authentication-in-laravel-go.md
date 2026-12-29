@@ -91,7 +91,7 @@ flowchart TB
     B -->|routes/api.go| D[Bearer Token: personal_access_tokens SHA-256]
     C --> E[auth.Authenticate Middleware]
     D --> E
-    E -->|Unauthenticated| F[Web: Redirect /login | API: 401 JSON]
+    E -->|Unauthenticated| F["Web: Redirect /login | API: 401 JSON"]
     E -->|Authenticated| G[Handler: r.User models.User]
 ```
 
@@ -246,7 +246,7 @@ func User(r *web.Request) (*models.User, error) {
 > [!NOTE]
 > **`v0.7.0` Custom Guards no longer need `auth.Found`:** Older guides on `rustlaravel.com` used `auth.Found` in custom providers or request guards. From `v0.7.0` onwards, simply returning the query error allows Laravel to treat a missing row as "no user". If you want to explicitly block an existing user, return `auth.ErrUserNotFound`.
 
-1. **Not Lowercasing Emails**: Use `Email string `json:"email" transform:"lowercase"`` in both sign-up and login forms. Otherwise, `Zesan@shop.bd` and `zesan@shop.bd` might be treated as separate accounts.
+1. **Not Lowercasing Emails**: Use `` Email string `json:"email" transform:"lowercase"` `` in both sign-up and login forms. Otherwise, `Zesan@shop.bd` and `zesan@shop.bd` might be treated as separate accounts.
 2. **Where Auth Works**: `auth.Session` only works in `routes/web.go`. Sessions do not exist in `routes/api.go`; use Bearer tokens or request guards there. Console commands have no request or user session.
 3. **`r.User[models.User]()` Null Check**: Calling `r.User[models.User]()` on public routes without the `auth.Authenticate{}` middleware may return `nil`. Always check `if user != nil` before accessing fields.
 
@@ -256,7 +256,7 @@ func User(r *web.Request) (*models.User, error) {
 Enable Personal Access Tokens for DeshCourier in `bootstrap/app.go` with the `dc_` prefix. Then, write a handler for the `POST /settings/tokens` route that creates a token only with validated scopes (`parcels:read`, `parcels:write`, `webhooks:manage`) and displays it once using `inertia.Flash`.
 
 > [!TIP]
-> **Solution Hint:** In your validation struct, include a `Scopes []string `json:"scopes"`` field and validate it using `rule.Each(rule.In("parcels:read", "parcels:write", "webhooks:manage"))`. Then, pass `auth.WithScopes(form.Scopes...)` to `CreateToken`.
+> **Solution Hint:** In your validation struct, include a `` Scopes []string `json:"scopes"` `` field and validate it using `rule.Each(rule.In("parcels:read", "parcels:write", "webhooks:manage"))`. Then, pass `auth.WithScopes(form.Scopes...)` to `CreateToken`.
 
 ## Next Steps
 

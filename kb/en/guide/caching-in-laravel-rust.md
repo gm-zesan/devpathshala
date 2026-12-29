@@ -81,7 +81,7 @@ flowchart LR
     T0[0 - 5 min: Fresh Window] -->|Return cached value directly| R1[Fast Response - No DB Hit]
     T1[5 - 15 min: Grace Window] -->|Return stale value immediately| R2[Fast Response]
     T1 -->|Refresh in background task| BG[Recompute & Update Cache]
-    T2[> 15 min: Expired] -->|Synchronous re-compute| DB[Query DB & Store Fresh]
+    T2["> 15 min: Expired"] -->|Synchronous re-compute| DB[Query DB & Store Fresh]
 ```
 
 ## When to Use (and When Not To)
@@ -202,4 +202,4 @@ Add `#[derive(Serialize, Deserialize)]` to `DistrictRateCard`. Call `cache::flex
 
 ## Next Steps
 
-To learn how to send parcel and COD receipt emails, read the next guide: [Sending Emails in Laravel Rust](/tracks/laravel-rust/sending-email-in-laravel-rust).
+To learn how to send parcel and COD receipt emails, read the next guide: [Sending Emails in Laravel Rust](/laravel-rust/sending-email-in-laravel-rust).

@@ -203,4 +203,4 @@ Build a custom command named `hubs:stats` for DeshCourier that accepts a `--dist
 
 ## Next Steps
 
-Now that you have a clear understanding of the CLI and commands, move on to learn the real heart of Laravel Go: [Routing and Handlers in Laravel Go: Functions, Route Model Binding, and net/http Interop](/learn/laravel-go/routing-and-handlers-in-laravel-go).
+Now that you have a clear understanding of the CLI and commands, move on to learn the real heart of Laravel Go: [Routing and Handlers in Laravel Go: Functions, Route Model Binding, and net/http Interop](/laravel-go/routing-and-handlers-in-laravel-go).

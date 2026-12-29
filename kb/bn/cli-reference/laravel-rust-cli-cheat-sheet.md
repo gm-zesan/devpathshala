@@ -190,4 +190,4 @@ pub async fn hub_summary(
 
 ## পরবর্তী ধাপ
 
-Batch 1-এর ৭টি কোর ফাউন্ডেশন গাইড শেষ! এখন দ্রুত বাস্তব সমস্যা সমাধানের জন্য আমাদের ১৬টি ভেরিফায়েড Quick Tips দেখে নাও, শুরু করো: [সঠিক laravel CLI যাচাই করো](/content/quick-tip/tip-which-laravel.md)।
+Batch 1-এর ৭টি কোর ফাউন্ডেশন গাইড শেষ! এখন দ্রুত বাস্তব সমস্যা সমাধানের জন্য আমাদের ১৬টি ভেরিফায়েড Quick Tips দেখে নাও, শুরু করো: [সঠিক laravel CLI যাচাই করো](/laravel-rust/tip-which-laravel)।

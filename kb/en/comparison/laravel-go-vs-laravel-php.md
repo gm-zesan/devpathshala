@@ -190,4 +190,4 @@ Choose a controller method from your current Laravel PHP project (e.g., creating
 
 ## Next Steps
 
-To get comfortable with daily development and production commands, read: [Laravel Go CLI Cheat Sheet: Complete reference for 'laravel' and './app' commands](/learn/laravel-go/laravel-go-cli-cheat-sheet).
+To get comfortable with daily development and production commands, read: [Laravel Go CLI Cheat Sheet: Complete reference for 'laravel' and './app' commands](/laravel-go/laravel-go-cli-cheat-sheet).

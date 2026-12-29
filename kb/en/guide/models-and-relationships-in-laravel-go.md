@@ -229,4 +229,4 @@ Write a query for DeshCourier that returns only those `Merchant` records who hav
 
 ## Next Steps
 
-Once you have mastered models and relationships, learn the core pillars of security: [Authentication in Laravel Go: Session Login, Auto Throttling, and Personal Access Tokens](/learn/laravel-go/authentication-in-laravel-go).
+Once you have mastered models and relationships, learn the core pillars of security: [Authentication in Laravel Go: Session Login, Auto Throttling, and Personal Access Tokens](/laravel-go/authentication-in-laravel-go).

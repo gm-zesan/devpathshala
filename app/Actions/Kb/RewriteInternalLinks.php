@@ -33,15 +33,14 @@ class RewriteInternalLinks
 
         foreach ($linkNodes as $link) {
             $href = trim($link->getAttribute('href'));
+            $resolvedMatch = $this->matchInternalTarget($href);
 
-            if (preg_match('~^/(?:content|bn|en)/([^/]+)/([a-z0-9-]+)\.md(#.*)?$~', $href, $matches) === 1) {
-                $type = $matches[1];
-                $slug = $matches[2];
-                $fragment = $matches[3] ?? '';
-
+            if ($resolvedMatch !== null) {
+                [$slug, $fragment, $isQuickTipHint] = $resolvedMatch;
                 $target = $articleLookup[$slug] ?? null;
+
                 if ($target !== null && $target['is_public']) {
-                    $resolvedUrl = ($type === 'quick-tip' || $target['content_type'] === 'quick-tip')
+                    $resolvedUrl = ($isQuickTipHint || $target['content_type'] === 'quick-tip')
                         ? "{$prefix}/tips/{$slug}{$fragment}"
                         : "{$prefix}/{$target['track']}/{$slug}{$fragment}";
                     $link->setAttribute('href', $resolvedUrl);
@@ -66,5 +65,33 @@ class RewriteInternalLinks
         }
 
         return $warnings;
+    }
+
+    /**
+     * @return array{0: string, 1: string, 2: bool}|null
+     */
+    private function matchInternalTarget(string $href): ?array
+    {
+        if (preg_match('~^/(?:content|bn|en)/([^/]+)/([a-z0-9-]+)\.md(#.*)?$~', $href, $matches) === 1) {
+            return [$matches[2], $matches[3] ?? '', $matches[1] === 'quick-tip'];
+        }
+
+        if (preg_match('~^/(?:en/)?(?:tracks|learn)/(?:laravel-rust|laravel-go|shared)/([a-z0-9-]+)(#.*)?$~', $href, $matches) === 1) {
+            return [$matches[1], $matches[2] ?? '', false];
+        }
+
+        if (preg_match('~^/(?:en/)?guides/([a-z0-9-]+)(#.*)?$~', $href, $matches) === 1) {
+            return [$matches[1], $matches[2] ?? '', false];
+        }
+
+        if (preg_match('~^/(?:en/)?(?:laravel-rust|laravel-go|shared)/([a-z0-9-]+)(#.*)?$~', $href, $matches) === 1) {
+            return [$matches[1], $matches[2] ?? '', false];
+        }
+
+        if (preg_match('~^/(?:en/)?tips/([a-z0-9-]+)(#.*)?$~', $href, $matches) === 1) {
+            return [$matches[1], $matches[2] ?? '', true];
+        }
+
+        return null;
     }
 }

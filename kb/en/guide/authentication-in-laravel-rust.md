@@ -258,4 +258,4 @@ Write a login handler for the **DeshCourier** Rider Portal that:
 
 ## Next Steps
 
-To learn how to confidently test your authentication, validation, middleware, and relationships, read: [Testing in Laravel Rust](/guides/testing-in-laravel-rust).
+To learn how to confidently test your authentication, validation, middleware, and relationships, read: [Testing in Laravel Rust](/laravel-rust/testing-in-laravel-rust).

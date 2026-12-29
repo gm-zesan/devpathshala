@@ -237,4 +237,4 @@ let busy_hubs = Hub::query()
 
 ## Next Steps
 
-After defining your models, learn about database schemas, forward-only migrations, and online indexing: [Migrations and the Database in Laravel Rust](/content/guide/migrations-and-the-database-in-laravel-rust.md).
+After defining your models, learn about database schemas, forward-only migrations, and online indexing: [Migrations and the Database in Laravel Rust](/laravel-rust/migrations-and-the-database-in-laravel-rust).

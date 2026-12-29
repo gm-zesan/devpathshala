@@ -191,4 +191,4 @@ pub async fn hub_summary(
 
 ## Next Steps
 
-That completes the 7 core foundation guides for Batch 1! Now, to quickly solve real-world problems, check out our 16 verified Quick Tips, starting with: [Verify the correct laravel CLI](/content/quick-tip/tip-which-laravel.md).
+That completes the 7 core foundation guides for Batch 1! Now, to quickly solve real-world problems, check out our 16 verified Quick Tips, starting with: [Verify the correct laravel CLI](/laravel-rust/tip-which-laravel).

@@ -256,4 +256,4 @@ pub fn routes(route: &mut Router) {
 
 ## পরবর্তী ধাপ
 
-রাউট থেকে সরাসরি মডেল বাইন্ড করার পর এবার চলো Eloquent-এর অভ্যাসগুলো Laravel Rust-এর টাইপড মডেলে নিয়ে আসি: [Eloquent ডেভেলপারদের জন্য টাইপড মডেল](/content/guide/typed-models-for-eloquent-developers.md)।
+রাউট থেকে সরাসরি মডেল বাইন্ড করার পর এবার চলো Eloquent-এর অভ্যাসগুলো Laravel Rust-এর টাইপড মডেলে নিয়ে আসি: [Eloquent ডেভেলপারদের জন্য টাইপড মডেল](/laravel-rust/typed-models-for-eloquent-developers)।

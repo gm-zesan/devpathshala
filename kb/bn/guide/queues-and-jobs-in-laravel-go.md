@@ -338,4 +338,4 @@ func TestBookingParcelQueuesInvoiceJob(t *testing.T) {
 
 ## পরবর্তী ধাপ
 
-জব আর ব্যাকগ্রাউন্ড ওয়ার্কারের পর এবার শিখো কীভাবে ডোমেইন ইভেন্ট ও লিসেনার দিয়ে সাইড-ইফেক্ট ডিকাপল করবে: [Events and Listeners in Laravel Go](/tracks/laravel-go/events-and-listeners-in-laravel-go)।
+জব আর ব্যাকগ্রাউন্ড ওয়ার্কারের পর এবার শিখো কীভাবে ডোমেইন ইভেন্ট ও লিসেনার দিয়ে সাইড-ইফেক্ট ডিকাপল করবে: [Events and Listeners in Laravel Go](/laravel-go/events-and-listeners-in-laravel-go)।

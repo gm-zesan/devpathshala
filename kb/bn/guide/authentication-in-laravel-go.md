@@ -33,26 +33,26 @@ sources:
 
 যেকোনো বাস্তব SaaS বা লজিস্টিকস প্ল্যাটফর্মে দুধরনের অথেনটিকেশন লাগে: ওয়েব পোর্টালের জন্য **সেশন-ভিত্তিক লগইন**, আর মোবাইল অ্যাপ বা মার্চেন্ট ইন্টিগ্রেশনের জন্য **Bearer API টোকেন**।
 
-Laravel Go-তে এই দুটোই ফ্রেমওয়ার্কের ভেতরে বিল্ট-ইন আছে! আলাদা Sanctum প্যাকেজ ইনস্টল করতে হয় না, আবার `v0.6.0» থেকে ব্রুট-ফোর্স ঠেকাতে লগইন থ্রটলিংও ডিফল্টভাবে চালু থাকে।
+Laravel Go-তে এই দুটোই ফ্রেমওয়ার্কের ভেতরে বিল্ট-ইন আছে! আলাদা Sanctum প্যাকেজ ইনস্টল করতে হয় না, আবার `v0.6.0` থেকে ব্রুট-ফোর্স ঠেকাতে লগইন থ্রটলিংও ডিফল্টভাবে চালু থাকে।
 
 ## কী শিখবে
 
-- `bootstrap/app.go»-এ `auth.Session[models.User]{}» এবং `m.Tokens = true» + `m.TokenPrefix» সেটআপ করা।
-- `auth.Attempt» (ডিফল্ট ৫/মিনিট থ্রটলিং), `auth.AttemptThrottled», `auth.Login» ও `auth.Logout» + `inertia.ClearHistory»।
-- `r.User[models.User]()» দিয়ে টাইপড লগইন ইউজার পড়া এবং `auth.Authenticate{}» / `auth.Guest{}» মিডলওয়্যার দিয়ে রাউট প্রোটেক্ট করা।
-- `auth.CreateToken» দিয়ে স্কোপড Personal Access Token তৈরি এবং `v0.7.0» স্ট্যাটলেস কাস্টম রিকোয়েস্ট গার্ড লেখা।
+- `bootstrap/app.go`-এ `auth.Session[models.User]{}` এবং `m.Tokens = true` + `m.TokenPrefix` সেটআপ করা।
+- `auth.Attempt` (ডিফল্ট ৫/মিনিট থ্রটলিং), `auth.AttemptThrottled`, `auth.Login` ও `auth.Logout` + `inertia.ClearHistory`।
+- `r.User[models.User]()` দিয়ে টাইপড লগইন ইউজার পড়া এবং `auth.Authenticate{}` / `auth.Guest{}` মিডলওয়্যার দিয়ে রাউট প্রোটেক্ট করা।
+- `auth.CreateToken` দিয়ে স্কোপড Personal Access Token তৈরি এবং `v0.7.0` স্ট্যাটলেস কাস্টম রিকোয়েস্ট গার্ড লেখা।
 
 ## সহজ তুলনা (Laravel PHP বনাম Laravel Go)
 
-| Laravel PHP (+ Sanctum) | Laravel Go (`v0.7.0») |
+| Laravel PHP (+ Sanctum) | Laravel Go (`v0.7.0`) |
 | --- | --- |
-| `Auth::attempt($creds, $remember)» | `auth.Attempt(r, form.Email, form.Password, form.Remember)» (অটো ৫/মিনিট থ্রটল!) |
-| `Auth::login($user)» | `auth.Login(r, &user, false)» |
-| `$request->user()» | `r.User[models.User]()» (সরাসরি `*models.User» পয়েন্টার) |
-| `Auth::logout()» | `auth.Logout(r)» + `inertia.ClearHistory(r)» |
-| `middleware('auth')» / `middleware('guest')» | `route.Middleware(auth.Authenticate{})» / `route.Middleware(auth.Guest{})» |
-| `Hash::make($pw)» | `hash.Make(r, form.Password)» |
-| `$user->createToken('rider', ['parcels:scan'])» | `auth.CreateToken(r, user, "rider", auth.WithScopes("parcels:scan"))» |
+| `Auth::attempt($creds, $remember)` | `auth.Attempt(r, form.Email, form.Password, form.Remember)` (অটো ৫/মিনিট থ্রটল!) |
+| `Auth::login($user)` | `auth.Login(r, &user, false)` |
+| `$request->user()` | `r.User[models.User]()` (সরাসরি `*models.User` পয়েন্টার) |
+| `Auth::logout()` | `auth.Logout(r)` + `inertia.ClearHistory(r)` |
+| `middleware('auth')` / `middleware('guest')` | `route.Middleware(auth.Authenticate{})` / `route.Middleware(auth.Guest{})` |
+| `Hash::make($pw)` | `hash.Make(r, form.Password)` |
+| `$user->createToken('rider', ['parcels:scan'])` | `auth.CreateToken(r, user, "rider", auth.WithScopes("parcels:scan"))` |
 
 পাশাপাশি লগইন হ্যান্ডলার দেখো:
 
@@ -90,7 +90,7 @@ flowchart TB
     B -->|routes/api.go| D[Bearer Token: personal_access_tokens SHA-256]
     C --> E[auth.Authenticate Middleware]
     D --> E
-    E -->|Unauthenticated| F[Web: Redirect /login | API: 401 JSON]
+    E -->|Unauthenticated| F["Web: Redirect /login | API: 401 JSON"]
     E -->|Authenticated| G[Handler: r.User models.User]
 ```
 
@@ -98,13 +98,13 @@ flowchart TB
 
 | পদ্ধতি | কখন ব্যবহার করবে | কখন করবে না |
 | --- | --- | --- |
-| `auth.Session[models.User]{}» | ব্রাউজার ওয়েব অ্যাপ ও একই ডোমেইনের Inertia SPA-তে | মোবাইল অ্যাপ বা থার্ড-পার্টি সার্ভার-টু-সার্ভার API-তে |
-| বিল্ট-ইন Personal Access Tokens (`m.Tokens = true») | DeshCourier রাইডার অ্যাপ, মার্চেন্ট ই-কমার্স প্লাগইন ও ওয়েবহুক ইন্টিগ্রেশনে | যদি তোমার আগে থেকেই কাস্টম HMAC বা লিগ্যাসি API-Key হেডার স্কিম থাকে |
+| `auth.Session[models.User]{}` | ব্রাউজার ওয়েব অ্যাপ ও একই ডোমেইনের Inertia SPA-তে | মোবাইল অ্যাপ বা থার্ড-পার্টি সার্ভার-টু-সার্ভার API-তে |
+| বিল্ট-ইন Personal Access Tokens (`m.Tokens = true`) | DeshCourier রাইডার অ্যাপ, মার্চেন্ট ই-কমার্স প্লাগইন ও ওয়েবহুক ইন্টিগ্রেশনে | যদি তোমার আগে থেকেই কাস্টম HMAC বা লিগ্যাসি API-Key হেডার স্কিম থাকে |
 | কাস্টম স্ট্যাটলেস Request Guard | লিগ্যাসি API কী, কাস্টম JWT বা এক্সটার্নাল আইডেন্টিটি প্রোভাইডারের জন্য | সাধারণ Bearer টোকেনের জন্য (বিল্ট-ইন PAT অনেক বেশি নিরাপদ ও কম কোড) |
 
 ## ধাপে ধাপে ইমপ্লিমেন্টেশন
 
-### ১. `bootstrap/app.go»-এ সেশন ও API টোকেন চালু করা
+### ১. `bootstrap/app.go`-এ সেশন ও API টোকেন চালু করা
 
 ```go
 package bootstrap
@@ -126,7 +126,7 @@ Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 ```
 
 > [!TIP]
-> **ফোন নম্বর দিয়ে লগইন:** বাংলাদেশের মার্চেন্ট বা রাইডারদের জন্য ইমেইলের বদলে `phone» কলাম দিয়ে লগইন করাতে চাইলে শুধু লিখো: `m.Web.Append(auth.Session[models.User]{Username: "phone"})»।
+> **ফোন নম্বর দিয়ে লগইন:** বাংলাদেশের মার্চেন্ট বা রাইডারদের জন্য ইমেইলের বদলে `phone` কলাম দিয়ে লগইন করাতে চাইলে শুধু লিখো: `m.Web.Append(auth.Session[models.User]{Username: "phone"})`।
 
 ### ২. সাইন-আপ, লগইন ও নিরাপদ লগআউট
 
@@ -148,7 +148,7 @@ if err := auth.Login(r, &merchant, false); err != nil {
 return web.RedirectRoute("dashboard")
 ```
 
-কাস্টম রেট লিমিট চাইলে `auth.AttemptThrottled» ব্যবহার করো:
+কাস্টম রেট লিমিট চাইলে `auth.AttemptThrottled` ব্যবহার করো:
 
 ```go
 err = auth.AttemptThrottled(r, form.Email, form.Password, form.Remember, rate.PerMinute(3))
@@ -172,7 +172,7 @@ func Destroy(r *web.Request) *web.Response {
 
 ### ৩. বিল্ট-ইন Personal Access Tokens (মাইগ্রেশন + ইস্যু + স্কোপ)
 
-প্রথমে টোকেন টেবিলের মাইগ্রেশন তৈরি করো (`laravel make:migration create_personal_access_tokens_table»):
+প্রথমে টোকেন টেবিলের মাইগ্রেশন তৈরি করো (`laravel make:migration create_personal_access_tokens_table`):
 
 ```go
 package migrations
@@ -203,7 +203,7 @@ inertia.Flash(r, "plain_text_token", token.PlainText())
 return web.Back()
 ```
 
-### ৪. কাস্টম স্ট্যাটলেস Request Guard (`v0.7.0» ক্লিন প্যাটার্ন)
+### ৪. কাস্টম স্ট্যাটলেস Request Guard (`v0.7.0` ক্লিন প্যাটার্ন)
 
 নিজস্ব API টোকেন স্কিম দরকার হলে কাস্টম গার্ড ফাংশন লেখো:
 
@@ -240,22 +240,22 @@ func User(r *web.Request) (*models.User, error) {
 ## প্রোডাকশন গটচা ও ডিবাগিং
 
 > [!NOTE]
-> **`v0.6.0» অটোমেটিক লগইন থ্রটলিং:** `auth.Attempt» ও `auth.Validate» এখন প্রতি লগইন ও ক্লায়েন্ট নেটওয়ার্কের জন্য ডিফল্টভাবে **প্রতি মিনিটে ৫ বার** চেষ্টার লিমিট দেয় এবং JSON ক্লায়েন্টকে `422»-এর বদলে `429» রেসপন্স পাঠায়। আগে থেকে ম্যানুয়াল `rate.Attempt» লিখে থাকলে সেটা মুছে ফেলো।
+> **`v0.6.0` অটোমেটিক লগইন থ্রটলিং:** `auth.Attempt` ও `auth.Validate` এখন প্রতি লগইন ও ক্লায়েন্ট নেটওয়ার্কের জন্য ডিফল্টভাবে **প্রতি মিনিটে ৫ বার** চেষ্টার লিমিট দেয় এবং JSON ক্লায়েন্টকে `422`-এর বদলে `429` রেসপন্স পাঠায়। আগে থেকে ম্যানুয়াল `rate.Attempt` লিখে থাকলে সেটা মুছে ফেলো।
 
 > [!NOTE]
-> **`v0.7.0» কাস্টম গার্ডে `auth.Found» আর লাগে না:** `rustlaravel.com»-এর পুরনো গাইডে কাস্টম প্রোভাইডার বা রিকোয়েস্ট গার্ডে `auth.Found» ব্যবহার করা হয়েছে। `v0.7.0» থেকে কোয়েরির এরর সরাসরি রিটার্ন করলেই Laravel মিসিং রো-কে "no user" হিসেবে ধরে নেয়। কোনো বিদ্যমান ইউজারকে ইচ্ছে করে আটকাতে চাইলে `auth.ErrUserNotFound» রিটার্ন করো।
+> **`v0.7.0` কাস্টম গার্ডে `auth.Found` আর লাগে না:** `rustlaravel.com`-এর পুরনো গাইডে কাস্টম প্রোভাইডার বা রিকোয়েস্ট গার্ডে `auth.Found` ব্যবহার করা হয়েছে। `v0.7.0` থেকে কোয়েরির এরর সরাসরি রিটার্ন করলেই Laravel মিসিং রো-কে "no user" হিসেবে ধরে নেয়। কোনো বিদ্যমান ইউজারকে ইচ্ছে করে আটকাতে চাইলে `auth.ErrUserNotFound` রিটার্ন করো।
 
-1. **ইমেইল লোয়ারকেস না করা**: সাইন-আপ ও লগইন দুটো ফর্মেই `Email string `json:"email" transform:"lowercase"»» দাও, নাহলে `Zesan@shop.bd» আর `zesan@shop.bd» আলাদা অ্যাকাউন্ট মনে হতে পারে।
-2. **কোথায় কোন অথ কাজ করে**: `auth.Session» শুধু `routes/web.go»-তে কাজ করে। `routes/api.go»-তে সেশন থাকে না, সেখানে Bearer টোকেন বা রিকোয়েস্ট গার্ড চলে। আর কনসোল কমান্ডে কোনো রিকোয়েস্ট/ইউজার সেশন নেই।
-3. **`r.User[models.User]()» নাল চেক**: `auth.Authenticate{}» মিডলওয়্যার নেই এমন পাবলিক রাউটে `r.User[models.User]()» কল করলে `nil» আসতে পারে, তাই অ্যাক্সেসের আগে `if user != nil» চেক দাও।
+1. **ইমেইল লোয়ারকেস না করা**: সাইন-আপ ও লগইন দুটো ফর্মেই `` Email string `json:"email" transform:"lowercase"` `` দাও, নাহলে `Zesan@shop.bd` আর `zesan@shop.bd` আলাদা অ্যাকাউন্ট মনে হতে পারে।
+2. **কোথায় কোন অথ কাজ করে**: `auth.Session` শুধু `routes/web.go`-তে কাজ করে। `routes/api.go`-তে সেশন থাকে না, সেখানে Bearer টোকেন বা রিকোয়েস্ট গার্ড চলে। আর কনসোল কমান্ডে কোনো রিকোয়েস্ট/ইউজার সেশন নেই।
+3. **`r.User[models.User]()` নাল চেক**: `auth.Authenticate{}` মিডলওয়্যার নেই এমন পাবলিক রাউটে `r.User[models.User]()` কল করলে `nil` আসতে পারে, তাই অ্যাক্সেসের আগে `if user != nil` চেক দাও।
 
 ## নিজে চেষ্টা করো
 
 **মিনি চ্যালেঞ্জ (৮ মিনিট):**
-DeshCourier-এর জন্য `bootstrap/app.go»-এ `dc_» প্রিফিক্সসহ Personal Access Tokens চালু করো, আর `POST /settings/tokens» রাউটে এমন একটি হ্যান্ডলার লেখো যা শুধু ভ্যালিডেটেড স্কোপ (`parcels:read», `parcels:write», `webhooks:manage») নিয়ে টোকেন তৈরি করবে এবং `inertia.Flash» দিয়ে একবারের জন্য দেখাবে।
+DeshCourier-এর জন্য `bootstrap/app.go`-এ `dc_` প্রিফিক্সসহ Personal Access Tokens চালু করো, আর `POST /settings/tokens` রাউটে এমন একটি হ্যান্ডলার লেখো যা শুধু ভ্যালিডেটেড স্কোপ (`parcels:read`, `parcels:write`, `webhooks:manage`) নিয়ে টোকেন তৈরি করবে এবং `inertia.Flash` দিয়ে একবারের জন্য দেখাবে।
 
 > [!TIP]
-> **সমাধানের ইঙ্গিত:** `CreateToken» ভ্যালিডেশন স্ট্রাক্টে `Scopes []string `json:"scopes"»» ফিল্ড রেখে `rule.Each(rule.In("parcels:read", "parcels:write", "webhooks:manage"))» দিয়ে ভ্যালিডেট করো, তারপর `auth.WithScopes(form.Scopes...)» পাস করো।
+> **সমাধানের ইঙ্গিত:** `CreateToken` ভ্যালিডেশন স্ট্রাক্টে `` Scopes []string `json:"scopes"` `` ফিল্ড রেখে `rule.Each(rule.In("parcels:read", "parcels:write", "webhooks:manage"))` দিয়ে ভ্যালিডেট করো, তারপর `auth.WithScopes(form.Scopes...)` পাস করো।
 
 ## পরবর্তী ধাপ
 

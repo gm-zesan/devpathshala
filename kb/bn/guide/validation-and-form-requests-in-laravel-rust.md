@@ -307,4 +307,4 @@ pub async fn store_fragment(request: Request) -> laravel::Result<Response> {
 
 ## পরবর্তী ধাপ
 
-ভ্যালিডেশনের পর রিকোয়েস্ট লাইফসাইকেল আরও গভীরভাবে নিয়ন্ত্রণ করতে পড়ো: [Laravel Rust-এ মিডলওয়্যার](/guides/middleware-in-laravel-rust)।
+ভ্যালিডেশনের পর রিকোয়েস্ট লাইফসাইকেল আরও গভীরভাবে নিয়ন্ত্রণ করতে পড়ো: [Laravel Rust-এ মিডলওয়্যার](/laravel-rust/middleware-in-laravel-rust)।

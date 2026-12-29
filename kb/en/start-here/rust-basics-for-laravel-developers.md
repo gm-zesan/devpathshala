@@ -227,4 +227,4 @@ pub fn total_charge(base_bdt: i64, priority: &DeliveryPriority) -> i64 {
 
 ## Next Steps
 
-Once you are comfortable with these 6 core Rust concepts, let's look at how typed routing works in Laravel Rust: [Routing for Laravel Developers](/content/guide/routing-for-laravel-developers.md).
+Once you are comfortable with these 6 core Rust concepts, let's look at how typed routing works in Laravel Rust: [Routing for Laravel Developers](/laravel-rust/routing-for-laravel-developers).

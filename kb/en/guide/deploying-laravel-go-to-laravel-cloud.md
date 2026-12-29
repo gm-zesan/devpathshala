@@ -174,4 +174,4 @@ Tuning variables (if needed):
 
 ## Next Steps
 
-You have mastered all the foundational and production concepts! Now let us build two complete hands-on projects, starting with a JSON API: [Building a JSON API with Laravel Go](/tracks/laravel-go/building-a-json-api-with-laravel-go).
+You have mastered all the foundational and production concepts! Now let us build two complete hands-on projects, starting with a JSON API: [Building a JSON API with Laravel Go](/laravel-go/building-a-json-api-with-laravel-go).

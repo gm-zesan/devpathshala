@@ -31,10 +31,6 @@ export function PublicFooter() {
         /^\/(laravel-rust|laravel-go|shared)\/[^/]+$/.test(cleanPathname) ||
         /^\/tips\/[^/]+$/.test(cleanPathname);
 
-    const toggleTheme = () => {
-        updateAppearance(resolvedAppearance === 'dark' ? 'light' : 'dark');
-    };
-
     return (
         <footer className="border-t border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-950">
             <Container className={isReadingPage ? 'max-w-[1440px]' : undefined}>
@@ -259,14 +255,17 @@ export function PublicFooter() {
 
                         <button
                             type="button"
-                            onClick={toggleTheme}
+                            onClick={() =>
+                                updateAppearance(
+                                    resolvedAppearance === 'dark'
+                                        ? 'light'
+                                        : 'dark',
+                                )
+                            }
                             className="inline-flex items-center gap-1.5 transition-colors hover:text-zinc-950 dark:hover:text-white"
                         >
-                            {resolvedAppearance === 'dark' ? (
-                                <Sun className="size-3.5" />
-                            ) : (
-                                <Moon className="size-3.5" />
-                            )}
+                            <Sun className="hidden size-3.5 dark:block" />
+                            <Moon className="block size-3.5 dark:hidden" />
                             <span>{t('footer.toggle_theme')}</span>
                         </button>
                     </div>

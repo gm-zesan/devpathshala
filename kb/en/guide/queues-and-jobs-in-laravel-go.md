@@ -339,4 +339,4 @@ func TestBookingParcelQueuesInvoiceJob(t *testing.T) {
 
 ## Next Steps
 
-After mastering jobs and background workers, learn how to decouple side effects using domain events and listeners: [Events and Listeners in Laravel Go](/tracks/laravel-go/events-and-listeners-in-laravel-go).
+After mastering jobs and background workers, learn how to decouple side effects using domain events and listeners: [Events and Listeners in Laravel Go](/laravel-go/events-and-listeners-in-laravel-go).

@@ -259,4 +259,4 @@ In **DeshCourier**, write a query that:
 
 ## Next Steps
 
-Now that you have mastered relationships, learn about user login, sessions, and API token security: [Authentication in Laravel Rust](/guides/authentication-in-laravel-rust).
+Now that you have mastered relationships, learn about user login, sessions, and API token security: [Authentication in Laravel Rust](/laravel-rust/authentication-in-laravel-rust).

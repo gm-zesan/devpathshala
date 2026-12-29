@@ -244,4 +244,4 @@ Write a `require_hub_header` middleware for **DeshCourier** that:
 
 ## Next Steps
 
-Once you understand the request pipeline, learn about database relationships: [Model Relationships in Laravel Rust](/guides/relationships-in-laravel-rust).
+Once you understand the request pipeline, learn about database relationships: [Model Relationships in Laravel Rust](/laravel-rust/relationships-in-laravel-rust).

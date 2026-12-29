@@ -206,4 +206,4 @@ DeshCourier-এর জন্য একটি `docker-compose.yml` খসড়া �
 
 ## পরবর্তী ধাপ
 
-এখন জেনে নাও কীভাবে Laravel Rust-এ Inertia দিয়ে আধুনিক Vue/React ফ্রন্টএন্ড বানাবে: [Laravel Rust-এ Inertia ও Vue](/tracks/laravel-rust/inertia-and-vue-in-laravel-rust)।
+এখন জেনে নাও কীভাবে Laravel Rust-এ Inertia দিয়ে আধুনিক Vue/React ফ্রন্টএন্ড বানাবে: [Laravel Rust-এ Inertia ও Vue](/laravel-rust/inertia-and-vue-in-laravel-rust)।

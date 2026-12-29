@@ -225,4 +225,4 @@ Copy `let hub_id = hub.id;` in the handler and return `props! { hub, activeParce
 
 ## Next Steps
 
-We have now covered the core guides in our Laravel Rust foundation and advanced tracks! Check out the [Quick Tips](/tips) section for solutions to specific common tasks, or dive into the [Laravel Go track](/tracks/laravel-go/getting-started-with-laravel-go).
+We have now covered the core guides in our Laravel Rust foundation and advanced tracks! Check out the [Quick Tips](/tips) section for solutions to specific common tasks, or dive into the [Laravel Go track](/laravel-go/getting-started-with-laravel-go).

@@ -12,10 +12,10 @@ category: "project-tutorial"
 tags: ["api", "json", "tokens", "rate-limiting", "project-tutorial", "laravel-go"]
 difficulty: "intermediate"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 14
 prerequisites: ["routing-and-handlers-in-laravel-go", "validation-in-laravel-go", "models-and-relationships-in-laravel-go", "authentication-in-laravel-go"]
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Go Official Docs - Routing"
@@ -188,8 +188,8 @@ type UpdateParcel struct {
 
 func (f *UpdateParcel) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.Address, rule.Optional, rule.Max(255)),
-		rule.Field(&f.CodAmount, rule.Optional, rule.Min(0)),
+		rule.Field(&f.Address, rule.Max(255)),
+		rule.Field(&f.CodAmount, rule.Min(0)),
 	)
 }
 
@@ -200,7 +200,7 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if parcel.UserID != user.ID {
-		return web.Forbidden()
+		return web.Abort(http.StatusForbidden)
 	}
 
 	form, err := r.Validate[UpdateParcel]()
@@ -229,7 +229,7 @@ func Destroy(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if parcel.UserID != user.ID {
-		return web.Forbidden()
+		return web.Abort(http.StatusForbidden)
 	}
 
 	if err := model.Delete(r, &parcel); err != nil {
@@ -270,15 +270,15 @@ import (
 func API(route *routing.Router, cfg *config.Config) {
 	route.Post("/tokens", tokens.Store) // auth.Attempt নিজেই v0.6.0-এ ৫/মিনিট থ্রটল করে!
 
-	route.Group(func(route *routing.Router) {
+	route.Middleware(
+		auth.Authenticate{},
+		middleware.ThrottlePerMinute(60),
+	).Group(func(route *routing.Router) {
 		route.Get("/parcels", parcels.Index)
 		route.Post("/parcels", parcels.Store)
 		route.Patch("/parcels/{parcel}", parcels.Update)
 		route.Delete("/parcels/{parcel}", parcels.Destroy)
-	}).Middleware(
-		auth.Authenticate{},
-		middleware.ThrottlePerMinute(60),
-	)
+	})
 }
 ```
 
@@ -329,10 +329,10 @@ func TestMerchantCanCreateAndPatchParcelViaAPI(t *testing.T) {
 
 ## নিজে চেষ্টা করো
 
-**মিনি চ্যালেঞ্জ:** `POST /api/v1/parcels` রুটে `auth.WithScopes("parcels:write")` স্কোপ চেক যোগ করো এবং একটি টেস্ট লেখো যাতে রিড-অনলি টোকেন `403 Forbidden` পায়।
+**মিনি চ্যালেঞ্জ:** `POST /api/v1/parcels` রুটে `auth.RequireScopes("parcels:write")` স্কোপ চেক যোগ করো এবং একটি টেস্ট লেখো যাতে রিড-অনলি টোকেন `403 Forbidden` পায়।
 
 > **হিন্ট:** টোকেন তৈরির সময় `auth.CreateToken(r, user, "readonly", auth.WithScopes("parcels:read"))` দাও এবং হ্যান্ডলার/মিডলওয়্যারে স্কোপ যাচাই করো।
 
 ## পরবর্তী ধাপ
 
-এবার আমাদের দ্বিতীয় হ্যান্ডস-অন প্রজেক্ট বানাই: সেশন-ফ্রি হাই-স্পিড **SMS Tracking Shortlink Service** (`r.Background` ক্লিক কাউন্টারসহ): [Build a URL Shortener with Laravel Go](/tracks/laravel-go/build-a-url-shortener-with-laravel-go)।
+এবার আমাদের দ্বিতীয় হ্যান্ডস-অন প্রজেক্ট বানাই: সেশন-ফ্রি হাই-স্পিড **SMS Tracking Shortlink Service** (`r.Background` ক্লিক কাউন্টারসহ): [Build a URL Shortener with Laravel Go](/laravel-go/build-a-url-shortener-with-laravel-go)।

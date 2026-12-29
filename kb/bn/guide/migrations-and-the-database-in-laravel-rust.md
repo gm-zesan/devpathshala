@@ -271,4 +271,4 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
 
 ## পরবর্তী ধাপ
 
-মাইগ্রেশন ও ডেটাবেস আয়ত্তে চলে এলে এখন পুরো PHP-to-Rust ম্যাপিং এক পাতায় বুকমার্ক করে রাখো: [PHP থেকে Laravel Rust চিট শিট](/content/cheat-sheet/php-to-laravel-rust-cheat-sheet.md)।
+মাইগ্রেশন ও ডেটাবেস আয়ত্তে চলে এলে এখন পুরো PHP-to-Rust ম্যাপিং এক পাতায় বুকমার্ক করে রাখো: [PHP থেকে Laravel Rust চিট শিট](/laravel-rust/php-to-laravel-rust-cheat-sheet)।

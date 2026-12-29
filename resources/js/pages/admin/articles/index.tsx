@@ -375,15 +375,15 @@ export default function AdminArticlesIndex({
                                                 aria-label="Select all articles"
                                                 checked={allSelected}
                                                 onChange={toggleAll}
-                                                className="size-4 rounded border-zinc-300 dark:border-zinc-700"
+                                                className="size-4 rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
                                             />
                                         </th>
                                         <th className="px-4 py-3">Title</th>
-                                        <th className="px-4 py-3">
+                                        <th className="hidden px-4 py-3 md:table-cell">
                                             Track & Type
                                         </th>
                                         <th className="px-4 py-3">Status</th>
-                                        <th className="px-4 py-3">
+                                        <th className="hidden px-4 py-3 lg:table-cell">
                                             Version & Verified
                                         </th>
                                         <th className="px-4 py-3 text-right">
@@ -407,10 +407,10 @@ export default function AdminArticlesIndex({
                                                     onChange={() =>
                                                         toggleOne(article.id)
                                                     }
-                                                    className="size-4 rounded border-zinc-300 dark:border-zinc-700"
+                                                    className="size-4 rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
                                                 />
                                             </td>
-                                            <td className="px-4 py-3.5">
+                                            <td className="min-w-[190px] px-4 py-3.5">
                                                 <div className="flex items-center gap-2">
                                                     <Link
                                                         href={`/admin/articles/${article.id}`}
@@ -428,8 +428,12 @@ export default function AdminArticlesIndex({
                                                         ? ' · unlisted'
                                                         : ''}
                                                 </p>
+                                                <p className="mt-1 text-[11px] text-zinc-500 md:hidden">
+                                                    {article.track_bn} ·{' '}
+                                                    {article.content_type_bn}
+                                                </p>
                                             </td>
-                                            <td className="px-4 py-3.5 text-xs">
+                                            <td className="hidden px-4 py-3.5 text-xs md:table-cell">
                                                 <p className="text-zinc-800 dark:text-zinc-200">
                                                     {article.track_bn}
                                                 </p>
@@ -438,7 +442,7 @@ export default function AdminArticlesIndex({
                                                     {article.difficulty_bn}
                                                 </p>
                                             </td>
-                                            <td className="px-4 py-3.5 text-xs">
+                                            <td className="px-4 py-3.5 text-xs whitespace-nowrap">
                                                 <span className="inline-flex items-center gap-2 text-zinc-800 dark:text-zinc-200">
                                                     <span
                                                         className={`inline-block size-1.5 rounded-full ${statusDotClass(article.effective_status)}`}
@@ -455,7 +459,7 @@ export default function AdminArticlesIndex({
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="px-4 py-3.5 font-mono text-[13px] text-zinc-500 tabular-nums">
+                                            <td className="hidden px-4 py-3.5 font-mono text-[13px] whitespace-nowrap text-zinc-500 tabular-nums lg:table-cell">
                                                 <span>
                                                     v
                                                     {article.framework_version ??

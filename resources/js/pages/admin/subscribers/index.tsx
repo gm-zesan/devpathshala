@@ -272,7 +272,7 @@ export default function AdminSubscribersIndex({
                                                 aria-label="Select all subscribers"
                                                 checked={allSelected}
                                                 onChange={toggleAll}
-                                                className="size-4 rounded border-zinc-300 dark:border-zinc-700"
+                                                className="size-4 rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
                                             />
                                         </th>
                                         <th className="px-4 py-3">Email</th>
@@ -301,7 +301,7 @@ export default function AdminSubscribersIndex({
                                                     onChange={() =>
                                                         toggleOne(row.id)
                                                     }
-                                                    className="size-4 rounded border-zinc-300 dark:border-zinc-700"
+                                                    className="size-4 rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
                                                 />
                                             </td>
                                             <td className="px-4 py-3.5 font-mono text-[13px] font-medium text-zinc-900 dark:text-zinc-100">

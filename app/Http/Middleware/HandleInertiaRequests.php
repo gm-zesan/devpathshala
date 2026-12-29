@@ -77,9 +77,9 @@ class HandleInertiaRequests extends Middleware
             'navigation' => fn (): array => app(NavigationService::class)->tree($locale),
             'tracks' => fn (): array => app(NavigationService::class)->trackSummaries($locale),
             'flash' => [
-                'success' => fn (): mixed => $request->session()->get('success'),
-                'error' => fn (): mixed => $request->session()->get('error'),
-                'subscribeStatus' => fn (): mixed => $request->session()->get('subscribe_status'),
+                'success' => fn (): mixed => $request->hasSession() ? $request->session()->get('success') : null,
+                'error' => fn (): mixed => $request->hasSession() ? $request->session()->get('error') : null,
+                'subscribeStatus' => fn (): mixed => $request->hasSession() ? $request->session()->get('subscribe_status') : null,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

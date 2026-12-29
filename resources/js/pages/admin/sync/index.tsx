@@ -59,7 +59,7 @@ export default function AdminSyncIndex({
                     </h1>
                     <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                         Update the database, FTS5 search index, and cache from
-                        kb/content and kb/data.
+                        kb/bn, kb/en and kb/data.
                     </p>
                 </header>
 
@@ -122,7 +122,7 @@ export default function AdminSyncIndex({
                                     <th className="px-4 py-3">Trigger</th>
                                     <th className="px-4 py-3">Status</th>
                                     <th className="px-4 py-3">
-                                        Seen / + / ~ / =
+                                        Seen / Created / Updated / Unchanged
                                     </th>
                                     <th className="px-4 py-3">Warn / Err</th>
                                     <th className="px-4 py-3 text-right">

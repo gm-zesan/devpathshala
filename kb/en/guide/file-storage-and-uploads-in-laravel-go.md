@@ -258,4 +258,4 @@ func TestRiderCanUploadPodPhoto(t *testing.T) {
 
 ## Next Steps
 
-Queues, events, scheduler, and storage are all ready! Now learn how to deploy your Laravel Go app to production: [Deploying Laravel Go to Laravel Cloud](/tracks/laravel-go/deploying-laravel-go-to-laravel-cloud).
+Queues, events, scheduler, and storage are all ready! Now learn how to deploy your Laravel Go app to production: [Deploying Laravel Go to Laravel Cloud](/laravel-go/deploying-laravel-go-to-laravel-cloud).

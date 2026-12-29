@@ -12,10 +12,10 @@ category: "queues"
 tags: ["queues", "jobs", "batches", "chains", "laravel-rust", "php-to-rust"]
 difficulty: "intermediate"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 12
 prerequisites: ["getting-started-with-laravel-rust", "typed-models-for-eloquent-developers", "migrations-and-the-database-in-laravel-rust"]
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Rust Official Docs - Queues"
@@ -152,7 +152,6 @@ Laravel Rust-এ ডেটাবেস কিউ ড্রাইভার বা
 ```rust
 // database/migrations/0001_01_01_000002_create_jobs_tables.rs
 laravel::queue::tables!();
-laravel::queue::batch_tables!();
 ```
 
 `.env` ফাইলে ড্রাইভার হিসেবে `sync`, `database`, `redis`, অথবা `sqs` সেট করা যায়:
@@ -191,7 +190,7 @@ pub struct GenerateWaybill {
 impl GenerateWaybill {
     async fn handle(mut self, attempt: &Attempt) -> laravel::Result<()> {
         self.parcel.load(Parcel::merchant).await?;
-        laravel::log::info!(
+        tracing::info!(
             job_id = %attempt.id(),
             parcel_id = self.parcel.id,
             "Generating DeshCourier waybill PDF"
@@ -345,4 +344,4 @@ DeshCourier-এর জন্য `NotifyRiderPickup` নামে একটি �
 
 ## পরবর্তী ধাপ
 
-মাল্টি-ডে COD ডিসপিউট বা মার্চেন্ট KYC-এর মতো দীর্ঘমেয়াদি প্রক্রিয়া নির্ভরযোগ্যভাবে চালাতে পরের গাইডটি পড়ো: [Laravel Rust-এ Durable Workflows](/tracks/laravel-rust/durable-workflows-explained)।
+মাল্টি-ডে COD ডিসপিউট বা মার্চেন্ট KYC-এর মতো দীর্ঘমেয়াদি প্রক্রিয়া নির্ভরযোগ্যভাবে চালাতে পরের গাইডটি পড়ো: [Laravel Rust-এ Durable Workflows](/laravel-rust/durable-workflows-explained)।

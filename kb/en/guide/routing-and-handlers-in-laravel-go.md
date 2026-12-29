@@ -13,10 +13,10 @@ category: "routing"
 tags: ["routing", "handlers", "middleware", "net-http", "laravel-go"]
 difficulty: "beginner"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 10
 prerequisites: ["getting-started-with-laravel-go", "laravel-go-vs-laravel-php"]
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Go Official Docs - Routing"
@@ -182,7 +182,7 @@ type VerifyCourierWebhook struct {
 
 func (m VerifyCourierWebhook) Handle(r *web.Request, next web.Next) *web.Response {
 	if r.Header.Get("X-Desh-Signature") != m.Secret {
-		return web.JSON(map[string]string{"error": "Invalid webhook signature"}).Status(401)
+		return web.JSON(map[string]string{"error": "Invalid webhook signature"}).WithStatus(401)
 	}
 
 	return next(r)
@@ -235,4 +235,4 @@ Create a route group for DeshCourier under the `/api/v1` prefix. The `GET /parce
 
 ## Next Steps
 
-Once your routes and handlers are ready, learn how to safely validate user input: [Validation in Laravel Go: Typed Structs, `Sometimes`, `Authorize`, and Database Rules](/learn/laravel-go/validation-in-laravel-go).
+Once your routes and handlers are ready, learn how to safely validate user input: [Validation in Laravel Go: Typed Structs, `Sometimes`, `Authorize`, and Database Rules](/laravel-go/validation-in-laravel-go).

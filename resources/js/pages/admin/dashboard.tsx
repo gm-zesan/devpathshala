@@ -273,9 +273,13 @@ export default function AdminDashboard({
                                     <thead className="border-b border-zinc-200/80 bg-zinc-50/70 text-[11px] font-medium tracking-wider text-zinc-500 uppercase dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
                                         <tr>
                                             <th className="px-4 py-3">Guide</th>
-                                            <th className="px-4 py-3">Track</th>
-                                            <th className="px-4 py-3">Status</th>
+                                            <th className="hidden px-4 py-3 sm:table-cell">
+                                                Track
+                                            </th>
                                             <th className="px-4 py-3">
+                                                Status
+                                            </th>
+                                            <th className="hidden px-4 py-3 md:table-cell">
                                                 Verified
                                             </th>
                                             <th className="px-4 py-3 text-right">
@@ -289,7 +293,7 @@ export default function AdminDashboard({
                                                 key={article.id}
                                                 className="group transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40"
                                             >
-                                                <td className="px-4 py-3.5">
+                                                <td className="min-w-[180px] px-4 py-3.5">
                                                     <Link
                                                         href={`/admin/articles/${article.id}`}
                                                         className="font-medium text-zinc-900 hover:underline dark:text-zinc-100"
@@ -299,11 +303,18 @@ export default function AdminDashboard({
                                                     <p className="mt-0.5 font-mono text-[11px] text-zinc-500">
                                                         {article.slug}
                                                     </p>
+                                                    <p className="mt-1 text-[11px] text-zinc-500 sm:hidden">
+                                                        {article.track_bn} ·{' '}
+                                                        <span className="font-mono">
+                                                            {article.verified_at ??
+                                                                '-'}
+                                                        </span>
+                                                    </p>
                                                 </td>
-                                                <td className="px-4 py-3.5 text-xs text-zinc-600 dark:text-zinc-400">
+                                                <td className="hidden px-4 py-3.5 text-xs whitespace-nowrap text-zinc-600 sm:table-cell dark:text-zinc-400">
                                                     {article.track_bn}
                                                 </td>
-                                                <td className="px-4 py-3.5 text-xs text-zinc-700 dark:text-zinc-300">
+                                                <td className="px-4 py-3.5 text-xs whitespace-nowrap text-zinc-700 dark:text-zinc-300">
                                                     <span className="inline-flex items-center gap-2">
                                                         <span
                                                             className={`inline-block size-1.5 rounded-full ${statusDotClass(article.effective_status)}`}
@@ -315,10 +326,10 @@ export default function AdminDashboard({
                                                         </span>
                                                     </span>
                                                 </td>
-                                                <td className="px-4 py-3.5 font-mono text-[13px] text-zinc-500 tabular-nums">
+                                                <td className="hidden px-4 py-3.5 font-mono text-[13px] whitespace-nowrap text-zinc-500 tabular-nums md:table-cell">
                                                     {article.verified_at ?? '-'}
                                                 </td>
-                                                <td className="px-4 py-3.5 text-right">
+                                                <td className="px-4 py-3.5 text-right whitespace-nowrap">
                                                     <Link
                                                         href={`/admin/articles/${article.id}/edit`}
                                                         className="text-xs font-medium text-zinc-500 opacity-70 transition-opacity group-hover:opacity-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
@@ -412,47 +423,6 @@ export default function AdminDashboard({
                                         </div>
                                     );
                                 })}
-                            </div>
-                        </div>
-
-                        <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
-                            <div className="flex items-center justify-between">
-                                <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
-                                    Bilingual & Subscribers
-                                </h2>
-                                <Languages className="size-4 text-zinc-400" />
-                            </div>
-                            <div className="mt-4 space-y-3 text-xs">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-zinc-500 dark:text-zinc-400">
-                                        Bangla (bn)
-                                    </span>
-                                    <span className="font-mono font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
-                                        {localeCoverage.bnArticles} guides ·{' '}
-                                        {localeCoverage.bnTips} tips
-                                    </span>
-                                </div>
-                                <div className="flex items-center justify-between">
-                                    <span className="text-zinc-500 dark:text-zinc-400">
-                                        English (en)
-                                    </span>
-                                    <span className="font-mono font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
-                                        {localeCoverage.enArticles} guides ·{' '}
-                                        {localeCoverage.enTips} tips
-                                    </span>
-                                </div>
-                                <div className="flex items-center justify-between border-t border-zinc-200/70 pt-3 dark:border-zinc-800">
-                                    <Link
-                                        href="/admin/subscribers"
-                                        className="inline-flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
-                                    >
-                                        <Mail className="size-3.5" />
-                                        <span>Newsletter Subscribers</span>
-                                    </Link>
-                                    <span className="font-mono font-semibold text-zinc-950 tabular-nums dark:text-white">
-                                        {stats.subscribersCount ?? 0}
-                                    </span>
-                                </div>
                             </div>
                         </div>
 

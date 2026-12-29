@@ -44,6 +44,7 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($response->getStatusCode() === 404 && ! $request->is('api/*') && ! $request->expectsJson()) {
                 $locale = $request->is('en', 'en/*') ? 'en' : 'bn';
                 app()->setLocale($locale);
+                Inertia::share(app(HandleInertiaRequests::class)->share($request));
 
                 return Inertia::render('errors/not-found', [
                     'seo' => app(SeoService::class)->forNotFound($locale)->toArray(),

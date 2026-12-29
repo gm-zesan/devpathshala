@@ -278,7 +278,36 @@ export function ArticleContent({
                 mermaid.initialize({
                     startOnLoad: false,
                     securityLevel: 'strict',
-                    theme: isDark ? 'dark' : 'default',
+                    theme: 'base',
+                    themeVariables: isDark
+                        ? {
+                              background: '#09090B',
+                              primaryColor: '#18181B',
+                              primaryTextColor: '#FAFAFA',
+                              primaryBorderColor: '#3F3F46',
+                              lineColor: '#A1A1AA',
+                              secondaryColor: '#111113',
+                              tertiaryColor: '#18181B',
+                              clusterBkg: '#111113',
+                              clusterBorder: '#27272A',
+                              edgeLabelBackground: '#111113',
+                              fontFamily:
+                                  '"Geist Variable", "Anek Bangla Variable", sans-serif',
+                          }
+                        : {
+                              background: '#FFFFFF',
+                              primaryColor: '#FAFAFA',
+                              primaryTextColor: '#09090B',
+                              primaryBorderColor: '#D4D4D8',
+                              lineColor: '#71717A',
+                              secondaryColor: '#F4F4F5',
+                              tertiaryColor: '#FAFAFA',
+                              clusterBkg: '#FAFAFA',
+                              clusterBorder: '#E4E4E7',
+                              edgeLabelBackground: '#FFFFFF',
+                              fontFamily:
+                                  '"Geist Variable", "Anek Bangla Variable", sans-serif',
+                          },
                 });
 
                 for (let i = 0; i < mermaidNodes.length; i++) {

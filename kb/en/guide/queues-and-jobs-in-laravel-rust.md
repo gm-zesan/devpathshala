@@ -13,10 +13,10 @@ category: "queues"
 tags: ["queues", "jobs", "batches", "chains", "laravel-rust", "php-to-rust"]
 difficulty: "intermediate"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 12
 prerequisites: ["getting-started-with-laravel-rust", "typed-models-for-eloquent-developers", "migrations-and-the-database-in-laravel-rust"]
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Rust Official Docs - Queues"
@@ -153,7 +153,6 @@ In Laravel Rust, a single macro is enough to use the database queue driver or jo
 ```rust
 // database/migrations/0001_01_01_000002_create_jobs_tables.rs
 laravel::queue::tables!();
-laravel::queue::batch_tables!();
 ```
 
 You can set the driver to `sync`, `database`, `redis`, or `sqs` in your `.env` file:
@@ -192,7 +191,7 @@ pub struct GenerateWaybill {
 impl GenerateWaybill {
     async fn handle(mut self, attempt: &Attempt) -> laravel::Result<()> {
         self.parcel.load(Parcel::merchant).await?;
-        laravel::log::info!(
+        tracing::info!(
             job_id = %attempt.id(),
             parcel_id = self.parcel.id,
             "Generating DeshCourier waybill PDF"
@@ -346,4 +345,4 @@ In the `#[derive(Queueable)]` struct, include `pub hub_id: i64` and `pub parcel_
 
 ## Next Steps
 
-To reliably run long-running processes like multi-day COD disputes or merchant KYC, read the next guide: [Durable Workflows in Laravel Rust](/tracks/laravel-rust/durable-workflows-explained).
+To reliably run long-running processes like multi-day COD disputes or merchant KYC, read the next guide: [Durable Workflows in Laravel Rust](/laravel-rust/durable-workflows-explained).

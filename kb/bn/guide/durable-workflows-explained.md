@@ -276,4 +276,4 @@ DeshCourier-এর নতুন মার্চেন্ট অনবোর্�
 
 ## পরবর্তী ধাপ
 
-উচ্চ ট্রাফিকে ডেটাবেস লোড কমাতে ও ডিস্ট্রিবিউটেড লক শিখতে পরের গাইডটি পড়ো: [Laravel Rust-এ Caching](/tracks/laravel-rust/caching-in-laravel-rust)।
+উচ্চ ট্রাফিকে ডেটাবেস লোড কমাতে ও ডিস্ট্রিবিউটেড লক শিখতে পরের গাইডটি পড়ো: [Laravel Rust-এ Caching](/laravel-rust/caching-in-laravel-rust)।

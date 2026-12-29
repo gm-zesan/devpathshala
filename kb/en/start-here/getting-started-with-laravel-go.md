@@ -13,10 +13,10 @@ category: "getting-started"
 tags: ["getting-started", "installation", "laravel-go", "go-1.27", "cli"]
 difficulty: "beginner"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 10
 prerequisites: []
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Go Official Docs - Installation"
@@ -44,7 +44,7 @@ The best part is that Laravel Go is built directly on top of Go's standard `net/
 - Installing **Go 1.27+** and the new **Laravel CLI**, and resolving `PATH` conflicts with Herd or legacy Composer installers.
 - Creating a project with `laravel new desh-courier --go` and understanding the folder structure.
 - Writing your first `parcels` migration, `Parcel` model, handler, and route for our real-world **DeshCourier** domain.
-- Using `laravel serve` for development, `go test ./...` for testing, and running the single binary `./app` in production.
+- Using `laravel dev` for development, `go test ./...` for testing, and running the single binary `./app` in production.
 
 ## Quick Comparison (Laravel PHP vs. Laravel Go)
 
@@ -52,7 +52,7 @@ The best part is that Laravel Go is built directly on top of Go's standard `net/
 | --- | --- | --- |
 | Runtime & Packages | PHP 8.4+ and Composer | Go 1.27+ and `go.mod` (`go.laravel.com`) |
 | New Project | `laravel new desh-courier` | `laravel new desh-courier --go` |
-| Dev Server | `php artisan serve` | `laravel serve` |
+| Dev Server | `php artisan serve` | `laravel dev` (`laravel serve` for HTTP only) |
 | Controller / Handler | `app/Http/Controllers/*.php` class | `handlers/<feature>/*.go` plain function |
 | Model | `Eloquent` class (`app/Models/`) | Go `struct` embedding `model.Model` (`models/`) |
 | Production Deploy | PHP-FPM + Nginx + `vendor/` | Single compiled binary (`./app`) |
@@ -100,7 +100,7 @@ func Show(r *web.Request) *web.Response {
 flowchart LR
     A[laravel new desh-courier --go] --> B[go.mod + routes/ + handlers/ + models/]
     B --> C[laravel make:migration & laravel migrate]
-    C --> D[laravel serve: Dev Auto-Build]
+    C --> D[laravel dev: App + Queue + Vite]
     C --> E[go test ./...: Fast Go Tests]
     D --> F[go build -o app .]
     F --> G[Single Binary ./app in Production]
@@ -292,7 +292,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 To run the dev server:
 
 ```bash
-laravel serve
+laravel dev
 ```
 
 To run tests (not PHPUnit, but the standard Go test runner):
@@ -328,4 +328,4 @@ Create a migration for a `hubs` table (`code`, `name`, `district`) for DeshCouri
 
 ## Next Steps
 
-Now that you have installed the framework and built your first app, read about the fundamental differences in mental models between PHP and Go: [Laravel Go vs. Laravel PHP: What Changes and When to Switch](/learn/laravel-go/laravel-go-vs-laravel-php).
+Now that you have installed the framework and built your first app, read about the fundamental differences in mental models between PHP and Go: [Laravel Go vs. Laravel PHP: What Changes and When to Switch](/laravel-go/laravel-go-vs-laravel-php).

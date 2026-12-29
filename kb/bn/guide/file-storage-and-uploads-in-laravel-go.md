@@ -257,4 +257,4 @@ func TestRiderCanUploadPodPhoto(t *testing.T) {
 
 ## পরবর্তী ধাপ
 
-কিউ, ইভেন্ট, শিডিউলার আর স্টোরেজ সব রেডি! এবার তোমার Laravel Go অ্যাপকে প্রোডাকশনে ডিপ্লয় করা শেখো: [Deploying Laravel Go to Laravel Cloud](/tracks/laravel-go/deploying-laravel-go-to-laravel-cloud)।
+কিউ, ইভেন্ট, শিডিউলার আর স্টোরেজ সব রেডি! এবার তোমার Laravel Go অ্যাপকে প্রোডাকশনে ডিপ্লয় করা শেখো: [Deploying Laravel Go to Laravel Cloud](/laravel-go/deploying-laravel-go-to-laravel-cloud)।

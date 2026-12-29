@@ -207,4 +207,4 @@ Use the same `image: deshcourier:latest` for both `web` and `worker` services. O
 
 ## Next Steps
 
-Now learn how to build modern Vue/React frontends in Laravel Rust using Inertia: [Inertia and Vue in Laravel Rust](/tracks/laravel-rust/inertia-and-vue-in-laravel-rust).
+Now learn how to build modern Vue/React frontends in Laravel Rust using Inertia: [Inertia and Vue in Laravel Rust](/laravel-rust/inertia-and-vue-in-laravel-rust).

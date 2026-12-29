@@ -232,4 +232,4 @@ Create a new Laravel Rust project named `desh-courier` on your machine, configur
 
 ## Next Steps
 
-Now that setup is complete, let us explore the essential 6 Rust basics that every Laravel PHP developer needs to get started: [Rust Basics for Laravel Developers](/content/start-here/rust-basics-for-laravel-developers.md).
+Now that setup is complete, let us explore the essential 6 Rust basics that every Laravel PHP developer needs to get started: [Rust Basics for Laravel Developers](/laravel-rust/rust-basics-for-laravel-developers).

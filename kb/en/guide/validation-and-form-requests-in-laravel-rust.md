@@ -308,4 +308,4 @@ Create a `StoreCodSettlement` input struct for **DeshCourier** where:
 
 ## Next Steps
 
-To control the request lifecycle more deeply after validation, read: [Middleware in Laravel Rust](/guides/middleware-in-laravel-rust).
+To control the request lifecycle more deeply after validation, read: [Middleware in Laravel Rust](/laravel-rust/middleware-in-laravel-rust).

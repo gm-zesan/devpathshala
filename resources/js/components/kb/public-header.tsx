@@ -160,18 +160,11 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                     <button
                         type="button"
                         onClick={toggleTheme}
-                        aria-label={
-                            resolvedAppearance === 'dark'
-                                ? t('theme.to_light')
-                                : t('theme.to_dark')
-                        }
+                        aria-label={t('footer.toggle_theme')}
                         className="inline-flex size-9 items-center justify-center rounded-md text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                     >
-                        {resolvedAppearance === 'dark' ? (
-                            <Sun className="size-4" />
-                        ) : (
-                            <Moon className="size-4" />
-                        )}
+                        <Sun className="hidden size-4 dark:block" />
+                        <Moon className="block size-4 dark:hidden" />
                     </button>
 
                     {isAdmin && (

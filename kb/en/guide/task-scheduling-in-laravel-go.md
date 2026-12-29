@@ -255,4 +255,4 @@ func TestPruningExpiredTrackingTokensRemovesOldRows(t *testing.T) {
 
 ## Next Steps
 
-Now, learn about parcel delivery proof (POD) images, private KYC documents, and S3/R2 file storage: [File Storage and Uploads in Laravel Go](/tracks/laravel-go/file-storage-and-uploads-in-laravel-go).
+Now, learn about parcel delivery proof (POD) images, private KYC documents, and S3/R2 file storage: [File Storage and Uploads in Laravel Go](/laravel-go/file-storage-and-uploads-in-laravel-go).

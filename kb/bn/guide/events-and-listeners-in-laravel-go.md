@@ -271,4 +271,4 @@ func TestDeliveringParcelDispatchesEvent(t *testing.T) {
 
 ## পরবর্তী ধাপ
 
-ইভেন্ট ও কিউ শেখা শেষ, এবার রিকারিং কাজগুলো (যেমন প্রতি রাত ১১টায় COD রিকনসিলিয়েশন) কীভাবে অটোমেট করবে তা দেখো: [Task Scheduling in Laravel Go](/tracks/laravel-go/task-scheduling-in-laravel-go)।
+ইভেন্ট ও কিউ শেখা শেষ, এবার রিকারিং কাজগুলো (যেমন প্রতি রাত ১১টায় COD রিকনসিলিয়েশন) কীভাবে অটোমেট করবে তা দেখো: [Task Scheduling in Laravel Go](/laravel-go/task-scheduling-in-laravel-go)।

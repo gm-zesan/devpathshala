@@ -257,4 +257,4 @@ pub async fn store_token(
 
 ## পরবর্তী ধাপ
 
-অথেনটিকেশন, ভ্যালিডেশন, মিডলওয়্যার ও রিলেশনশিপ সব কিছু আত্মবিশ্বাসের সাথে টেস্ট করতে পড়ো: [Laravel Rust-এ টেস্টিং](/guides/testing-in-laravel-rust)।
+অথেনটিকেশন, ভ্যালিডেশন, মিডলওয়্যার ও রিলেশনশিপ সব কিছু আত্মবিশ্বাসের সাথে টেস্ট করতে পড়ো: [Laravel Rust-এ টেস্টিং](/laravel-rust/testing-in-laravel-rust)।

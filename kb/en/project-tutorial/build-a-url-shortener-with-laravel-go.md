@@ -13,10 +13,10 @@ category: "project-tutorial"
 tags: ["project-tutorial", "routing", "background-work", "redirects", "laravel-go"]
 difficulty: "beginner"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 11
 prerequisites: ["getting-started-with-laravel-go", "routing-and-handlers-in-laravel-go", "models-and-relationships-in-laravel-go"]
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Go Official Docs - Context & Background Work"
@@ -192,7 +192,7 @@ func Redirect(r *web.Request) *web.Response {
 		WhereEq("code", code).
 		First(r)
 	if err != nil {
-		return web.NotFound()
+		return web.Abort(http.StatusNotFound)
 	}
 
 	// Increment click count in a safe background task without blocking the response
@@ -283,4 +283,4 @@ func TestTrackingShortlinkRedirectsAndCountsClick(t *testing.T) {
 
 ## Next Steps
 
-Congratulations! You have completed all the core guides and two full production projects for Laravel Go. To sharpen your skills, check out the [Laravel Go CLI Cheat Sheet](/tracks/laravel-go/laravel-go-cli-cheat-sheet) or explore our [Laravel Rust track](/tracks/laravel-rust/getting-started-with-laravel-rust)!
+Congratulations! You have completed all the core guides and two full production projects for Laravel Go. To sharpen your skills, check out the [Laravel Go CLI Cheat Sheet](/laravel-go/laravel-go-cli-cheat-sheet) or explore our [Laravel Rust track](/laravel-rust/getting-started-with-laravel-rust)!

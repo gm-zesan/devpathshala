@@ -231,4 +231,4 @@ cargo run --release
 
 ## পরবর্তী ধাপ
 
-সেটআপ হয়ে গেলে এখন চলো দেখি একজন Laravel PHP ডেভেলপারের জন্য Rust-এর ঠিক কোন ৬টি বেসিক জানলেই কাজ শুরু করা যায়: [Laravel ডেভেলপারদের জন্য Rust বেসিকস](/content/start-here/rust-basics-for-laravel-developers.md)।
+সেটআপ হয়ে গেলে এখন চলো দেখি একজন Laravel PHP ডেভেলপারের জন্য Rust-এর ঠিক কোন ৬টি বেসিক জানলেই কাজ শুরু করা যায়: [Laravel ডেভেলপারদের জন্য Rust বেসিকস](/laravel-rust/rust-basics-for-laravel-developers)।

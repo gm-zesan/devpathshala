@@ -12,10 +12,10 @@ category: "reference"
 tags: ["cheat-sheet", "reference", "php-to-rust", "laravel-rust"]
 difficulty: "beginner"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 7
 prerequisites: []
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Rust Official Docs"
@@ -82,13 +82,12 @@ public function store(StoreParcelRequest $request) {
 // Laravel Rust (v0.7.0)
 use laravel::model::create;
 use laravel::prelude::*;
-use serde::Deserialize;
-
-#[derive(Deserialize, Validate)]
+#[laravel::input]
+#[validate(authenticated)]
 pub struct StoreParcel {
-    #[validate(required, max = 32)]
+    #[validate(required, max_length(32))]
     pub tracking_code: String,
-    #[validate(min = 0)]
+    #[validate(min_value(0))]
     pub cod_amount: i64,
 }
 
@@ -142,11 +141,10 @@ pub async fn store(Valid(input): Valid<StoreParcel>) -> laravel::Result<Redirect
 // src/http/handlers/parcels.rs
 use laravel::model::update;
 use laravel::prelude::*;
-use serde::Deserialize;
-
 use crate::models::{Parcel, ParcelStatus, User};
 
-#[derive(Deserialize, Validate)]
+#[laravel::input]
+#[validate(authenticated)]
 pub struct UpdateStatus {
     pub status: ParcelStatus,
 }
@@ -209,4 +207,4 @@ Ok(Json(parcels))
 
 ## পরবর্তী ধাপ
 
-এবার সব `php artisan` কমান্ডের বিপরীতে `laravel` CLI ও `cargo` কমান্ডগুলোর সম্পূর্ণ রেফারেন্স দেখে নাও: [Laravel Rust CLI চিট শিট](/content/cli-reference/laravel-rust-cli-cheat-sheet.md)।
+এবার সব `php artisan` কমান্ডের বিপরীতে `laravel` CLI ও `cargo` কমান্ডগুলোর সম্পূর্ণ রেফারেন্স দেখে নাও: [Laravel Rust CLI চিট শিট](/laravel-rust/laravel-rust-cli-cheat-sheet)।

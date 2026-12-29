@@ -272,4 +272,4 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
 
 ## Next Steps
 
-Once you have mastered migrations and databases, bookmark the full PHP-to-Rust mapping on one page: [PHP to Laravel Rust Cheat Sheet](/content/cheat-sheet/php-to-laravel-rust-cheat-sheet.md).
+Once you have mastered migrations and databases, bookmark the full PHP-to-Rust mapping on one page: [PHP to Laravel Rust Cheat Sheet](/laravel-rust/php-to-laravel-rust-cheat-sheet).

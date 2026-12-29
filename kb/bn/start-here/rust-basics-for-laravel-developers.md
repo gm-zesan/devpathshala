@@ -226,4 +226,4 @@ pub fn total_charge(base_bdt: i64, priority: &DeliveryPriority) -> i64 {
 
 ## পরবর্তী ধাপ
 
-Rust-এর মূল ৬টি কনসেপ্ট পরিষ্কার হয়ে গেলে এবার চলো দেখি Laravel Rust-এ টাইপড রাউটিং কীভাবে কাজ করে: [Laravel ডেভেলপারদের জন্য রাউটিং](/content/guide/routing-for-laravel-developers.md)।
+Rust-এর মূল ৬টি কনসেপ্ট পরিষ্কার হয়ে গেলে এবার চলো দেখি Laravel Rust-এ টাইপড রাউটিং কীভাবে কাজ করে: [Laravel ডেভেলপারদের জন্য রাউটিং](/laravel-rust/routing-for-laravel-developers)।

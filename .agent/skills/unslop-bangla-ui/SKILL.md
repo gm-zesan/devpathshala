@@ -14,7 +14,7 @@ Apply this checklist BEFORE designing any page/component and AGAIN before finish
   - Do NOT use serif fonts (`Newsreader`, `Noto Serif Bengali`, `Instrument Serif`) or `--font-display`.
   - Weight & tracking hierarchy: Headings (hero, H1, section titles, big topic names) use `font-sans font-semibold tracking-[-0.03em]` (hero H1 may use `font-medium` at large sizes); body uses `font-normal`; UI labels use `font-medium`.
   - Locale line-heights: `:lang(bn)` sets body `1.85` and headings `1.3`; `:lang(en)` sets body `1.7` and headings `1.15`.
-  - Homepage Hero editorial pattern: Homepage hero = theme-adaptive mono decode headline + horizon dot globe + glass cards + curved topic carousel (kept strictly Pure Mono in `Geist Variable` + `Anek Bangla Variable` + `Geist Mono Variable`).
+  - Homepage Hero editorial pattern: Homepage hero follows the light/dark theme (`#FFFFFF` light / `#09090B` dark) with mono decode headline + horizon dot globe + glass cards + curved topic carousel (kept strictly Pure Mono in `Geist Variable` + `Anek Bangla Variable` + `Geist Mono Variable`).
 - **Pure Mono Colour System (Vercel-style: black, white & cool zinc greys ONLY):**
   - Light mode: background `#FFFFFF`, surface `#FAFAFA`, surface-2 `#F4F4F5`, border `#E4E4E7`, border-strong `#D4D4D8`, ink `#09090B`, text-body `#27272A`, text-muted `#71717A` (WCAG AA compliant), text-faint `#A1A1AA`, accent `#09090B` with `#FFFFFF` foreground.
   - Dark mode: background `#09090B`, surface `#111113`, surface-2 `#18181B`, border `#27272A`, border-strong `#3F3F46`, ink `#FAFAFA`, text-body `#D4D4D8`, text-muted `#A1A1AA`, text-faint `#71717A`, accent `#FAFAFA` with `#09090B` foreground.
@@ -23,9 +23,9 @@ Apply this checklist BEFORE designing any page/component and AGAIN before finish
   - **NEVER use yellowish, cream, or warm-beige background tints** (no `#FAF9F6`, `#F3F1EC`, `#FDFDFC`, or sepia/paper tints anywhere on public or admin surfaces).
   - **ZERO decorative gradients, ZERO neon glows, ZERO glassmorphism blobs, ZERO background grain/patterns.**
 - **Unified Alignment Grid & Vertical Rhythm:**
-  - Use ONE `<Container>` (`max-w-[1280px] mx-auto px-6 lg:px-8`) and the shared 12-column grid (`grid grid-cols-12 gap-x-6 lg:gap-x-8`) on EVERY public page (Navbar `h-16`, Hero cols `1-7`/`8-12`, Docs sidebar cols `1-3` / article cols `4-9` / TOC cols `10-12`, Footer cols aligned cleanly to navbar edges).
-  - Everything is **left-aligned** (`no centered headings/sections`). Section spacing comes strictly from `py-16`, `py-24`, `py-32`. Inner spacing uses a `4px` scale.
-  - Reading column max-width `700px` for effortless Bangla/English reading.
+  - Standard public pages (home, tracks, tips index, search, 404) use `<Container>` (`max-w-[1280px] mx-auto px-6 lg:px-8`) and the 12-column grid (`grid grid-cols-12 gap-x-6 lg:gap-x-8`).
+  - Docs pages (guide & quick-tip reading views, including their header/footer) use their own wider full-width grid (`max-w-[1440px]`, not the `1280px` site container) so docs content has more room.
+  - Section spacing comes strictly from `py-16`, `py-24`, `py-32`. Inner spacing uses a `4px` scale.
 - **Bilingual (`bn` + `en`) Rules:**
   - Bangla (`bn`) is served at root (`/`); English (`en`) is served under `/en` with identical slugs. No automatic browser-language redirect on `/`.
   - Every UI label in public components MUST come from `lang/bn.json` / `lang/en.json` via `useLocale().t()` (never hardcode Bangla/English UI strings in components). Use `Intl.NumberFormat` / `Intl.DateTimeFormat` for numbers and dates.

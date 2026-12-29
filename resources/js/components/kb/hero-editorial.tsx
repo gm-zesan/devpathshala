@@ -59,7 +59,7 @@ function GlobePlaceholder() {
     return (
         <div
             aria-hidden="true"
-            className="mx-auto h-full w-[460px] max-w-full overflow-hidden text-zinc-950/35 sm:w-[680px] lg:w-[900px] dark:text-white/40"
+            className="mx-auto h-full w-[460px] max-w-full overflow-hidden text-zinc-950/30 sm:w-[680px] lg:w-[900px] dark:text-white/40"
         >
             <div
                 className="mx-auto mt-4 aspect-square w-[420px] rounded-full opacity-55 sm:w-[580px] lg:w-[780px]"
@@ -186,7 +186,6 @@ export function HeroEditorial({
         };
     }, [mounted, reducedMotion, glassPresets]);
 
-    const activeWidth = wordWidths[currentIndex];
     const startHref = localeUrl(
         '/laravel-rust/getting-started-with-laravel-rust',
     );
@@ -220,76 +219,107 @@ export function HeroEditorial({
 
             {/* Centered Hero Headline + Copy + CTA */}
             <Container className="relative z-10 shrink-0 pt-8 pb-2 text-center sm:pt-10 lg:pt-12">
-                <h1 className="mx-auto max-w-5xl font-sans text-[32px] leading-[1.2] font-medium tracking-[-0.03em] text-zinc-950 sm:text-[42px] lg:text-[54px] dark:text-white">
+                <h1 className="mx-auto grid max-w-5xl grid-cols-1 items-start font-sans text-[clamp(1.65rem,6.2vw,3.375rem)] leading-[1.2] font-medium tracking-[-0.03em] text-zinc-950 dark:text-white">
                     <span className="sr-only">{t('hero.sr_only')}</span>
-                    <span aria-hidden="true" className="block sm:whitespace-nowrap">
-                        {locale === 'en' ? (
-                            <>
-                                {line1}{' '}
-                                <span
-                                    aria-live="off"
-                                    style={
-                                        !reducedMotion &&
-                                        activeWidth &&
-                                        activeWidth > 0
-                                            ? { width: `${activeWidth}px` }
-                                            : undefined
-                                    }
-                                    className="inline-flex justify-center whitespace-nowrap transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                                >
-                                    {segments.map((seg, i) => (
-                                        <span
-                                            key={i}
-                                            style={{ opacity: seg.opacity }}
-                                            className={
-                                                seg.isScrambling
-                                                    ? 'font-mono text-[0.86em] font-normal text-zinc-400 dark:text-zinc-500'
-                                                    : ''
-                                            }
-                                        >
-                                            {seg.char}
-                                        </span>
-                                    ))}
-                                </span>
-                            </>
-                        ) : (
-                            line1
-                        )}
-                    </span>
 
-                    <span aria-hidden="true" className="mt-0.5 block sm:whitespace-nowrap">
-                        {locale === 'en' ? (
-                            line2Suffix
-                        ) : (
-                            <>
-                                <span
-                                    aria-live="off"
-                                    style={
-                                        !reducedMotion &&
-                                        activeWidth &&
-                                        activeWidth > 0
-                                            ? { width: `${activeWidth}px` }
-                                            : undefined
-                                    }
-                                    className="inline-flex justify-center whitespace-nowrap transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                                >
-                                    {segments.map((seg, i) => (
-                                        <span
-                                            key={i}
-                                            style={{ opacity: seg.opacity }}
-                                            className={
-                                                seg.isScrambling
-                                                    ? 'font-mono text-[0.86em] font-normal text-zinc-400 dark:text-zinc-500'
-                                                    : ''
-                                            }
-                                        >
-                                            {seg.char}
+                    {/* Invisible sizers stacked in the same grid cell so height stays constant across all words & widths */}
+                    {ROTATING_WORDS.map((word) => (
+                        <span
+                            key={`sizer-${word}`}
+                            aria-hidden="true"
+                            className="pointer-events-none invisible col-start-1 row-start-1 select-none"
+                        >
+                            <span className="block sm:whitespace-nowrap">
+                                {locale === 'en' ? (
+                                    <>
+                                        {line1}{' '}
+                                        <span className="inline-block whitespace-nowrap">
+                                            {word}
                                         </span>
-                                    ))}
-                                </span>{' '}
-                                {line2Suffix}
-                            </>
-                        )}
+                                    </>
+                                ) : (
+                                    line1
+                                )}
+                            </span>
+                            <span className="mt-0.5 block sm:whitespace-nowrap">
+                                {locale === 'en' ? (
+                                    line2Suffix
+                                ) : (
+                                    <>
+                                        <span className="inline-block whitespace-nowrap">
+                                            {word}
+                                        </span>{' '}
+                                        {line2Suffix}
+                                    </>
+                                )}
+                            </span>
+                        </span>
+                    ))}
+
+                    {/* Visible animated headline */}
+                    <span
+                        aria-hidden="true"
+                        className="col-start-1 row-start-1"
+                    >
+                        <span className="block sm:whitespace-nowrap">
+                            {locale === 'en' ? (
+                                <>
+                                    {line1}{' '}
+                                    <span
+                                        aria-live="off"
+                                        className="inline-flex items-baseline justify-start whitespace-nowrap"
+                                    >
+                                        {segments.map((seg, i) => (
+                                            <span
+                                                key={i}
+                                                style={{ opacity: seg.opacity }}
+                                                className={`inline-block ${
+                                                    seg.isScrambling
+                                                        ? 'font-mono text-[0.86em] font-normal text-zinc-400 dark:text-zinc-500'
+                                                        : ''
+                                                }`}
+                                            >
+                                                {seg.char === ' '
+                                                    ? '\u00A0'
+                                                    : seg.char}
+                                            </span>
+                                        ))}
+                                    </span>
+                                </>
+                            ) : (
+                                line1
+                            )}
+                        </span>
+
+                        <span className="mt-0.5 block sm:whitespace-nowrap">
+                            {locale === 'en' ? (
+                                line2Suffix
+                            ) : (
+                                <>
+                                    <span
+                                        aria-live="off"
+                                        className="inline-flex items-baseline justify-start whitespace-nowrap"
+                                    >
+                                        {segments.map((seg, i) => (
+                                            <span
+                                                key={i}
+                                                style={{ opacity: seg.opacity }}
+                                                className={`inline-block ${
+                                                    seg.isScrambling
+                                                        ? 'font-mono text-[0.86em] font-normal text-zinc-400 dark:text-zinc-500'
+                                                        : ''
+                                                }`}
+                                            >
+                                                {seg.char === ' '
+                                                    ? '\u00A0'
+                                                    : seg.char}
+                                            </span>
+                                        ))}
+                                    </span>{' '}
+                                    {line2Suffix}
+                                </>
+                            )}
+                        </span>
                     </span>
                 </h1>
 
@@ -348,7 +378,7 @@ export function HeroEditorial({
                             card.side === 'left'
                                 ? 'left-4 lg:left-8'
                                 : 'right-4 lg:right-8'
-                        } w-[240px] rounded-xl border border-zinc-200/90 bg-white/80 px-4 py-3 text-left text-[12px] shadow-[0_4px_20px_-6px_rgba(9,9,11,0.08)] backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none`}
+                        } w-[240px] rounded-xl border border-zinc-200 bg-white/70 px-4 py-3 text-left text-[12px] backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04]`}
                     >
                         <div className="flex items-center justify-between gap-2">
                             <span className="truncate font-medium text-zinc-900 dark:text-zinc-200">
@@ -366,10 +396,10 @@ export function HeroEditorial({
             </div>
 
             {/* Bottom Stack Marquee */}
-            <div className="relative z-20 shrink-0 border-t border-zinc-900 bg-[#09090B] dark:border-zinc-800 dark:bg-[#111113]">
+            <div className="relative z-20 shrink-0 border-t border-zinc-200/80 bg-zinc-50 dark:border-zinc-800 dark:bg-[#111113]">
                 <Container className="py-3.5">
                     <div className="hero-marquee-wrap overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-                        <div className="animate-hero-marquee flex w-max items-center gap-12 font-mono text-[13px] text-zinc-300 dark:text-zinc-400">
+                        <div className="animate-hero-marquee flex w-max items-center gap-12 font-mono text-[13px] text-zinc-600 dark:text-zinc-400">
                             {[...STACK_NAMES, ...STACK_NAMES].map((item, i) => (
                                 <span
                                     key={`${item}-${i}`}

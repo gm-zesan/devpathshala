@@ -173,4 +173,4 @@ Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 
 ## পরবর্তী ধাপ
 
-সব ফাউন্ডেশন ও প্রোডাকশন কনসেপ্ট শেখা হয়ে গেছে! এবার চলো হাতে-কলমে দুটো সম্পূর্ণ প্রজেক্ট বানাই, শুরু করছি JSON API দিয়ে: [Building a JSON API with Laravel Go](/tracks/laravel-go/building-a-json-api-with-laravel-go)।
+সব ফাউন্ডেশন ও প্রোডাকশন কনসেপ্ট শেখা হয়ে গেছে! এবার চলো হাতে-কলমে দুটো সম্পূর্ণ প্রজেক্ট বানাই, শুরু করছি JSON API দিয়ে: [Building a JSON API with Laravel Go](/laravel-go/building-a-json-api-with-laravel-go)।

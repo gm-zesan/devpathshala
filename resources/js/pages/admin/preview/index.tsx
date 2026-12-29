@@ -59,7 +59,7 @@ export default function AdminPreview({
                                 htmlFor="article_id"
                                 className="block text-xs font-semibold"
                             >
-                                Existing Article (from kb/content)
+                                Existing Article (from kb/bn and kb/en)
                             </label>
                             <select
                                 id="article_id"

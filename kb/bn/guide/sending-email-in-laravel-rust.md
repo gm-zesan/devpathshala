@@ -196,4 +196,4 @@ DeshCourier-এর জন্য `ParcelDeliveredMail` মেইলেবল ব�
 
 ## পরবর্তী ধাপ
 
-তোমার অ্যাপ্লিকেশন Docker বা Linux VPS-এ প্রোডাকশন ডিপ্লয় করতে পরের গাইডটি পড়ো: [Laravel Rust VPS ও Docker ডিপ্লয়মেন্ট](/tracks/laravel-rust/deploying-laravel-rust-to-a-vps-or-docker)।
+তোমার অ্যাপ্লিকেশন Docker বা Linux VPS-এ প্রোডাকশন ডিপ্লয় করতে পরের গাইডটি পড়ো: [Laravel Rust VPS ও Docker ডিপ্লয়মেন্ট](/laravel-rust/deploying-laravel-rust-to-a-vps-or-docker)।

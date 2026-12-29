@@ -13,10 +13,10 @@ category: "validation"
 tags: ["validation", "form-requests", "sometimes", "security", "laravel-go"]
 difficulty: "beginner"
 framework_version: "0.7.0"
-verified_at: "2026-12-28"
+verified_at: "2026-12-29"
 read_time_min: 10
 prerequisites: ["routing-and-handlers-in-laravel-go"]
-updated_at: "2026-12-28"
+updated_at: "2026-12-29"
 status: "verified"
 sources:
   - label: "Laravel Go Official Docs - Validation"
@@ -48,8 +48,8 @@ In Laravel Go, every form is a **typed Go struct**. This provides two layers of 
 | Rule Definition | `'tracking_code' => ['required', 'max:40', 'unique:parcels']` | `rule.Field(&f.TrackingCode, rule.Required, rule.Max(40), model.Unique[models.Parcel]())` |
 | Handler Call | Type-hinted `StoreParcelRequest $request` | `form, err := r.Validate[StoreParcel]()` |
 | Authorization | `public function authorize(): bool` | `func (StoreParcel) Authorize(r *web.Request) error` |
-| Nullable Fields | `'note' => ['nullable', 'string']` | `Note *string `json:"note"` ` |
-| PATCH Partial Updates | `'service_type' => ['sometimes', 'in:standard,express']` | `ServiceType validation.Sometimes[string] `json:"service_type"` ` |
+| Nullable Fields | `'note' => ['nullable', 'string']` | `` Note *string `json:"note"` `` |
+| PATCH Partial Updates | `'service_type' => ['sometimes', 'in:standard,express']` | `` ServiceType validation.Sometimes[string] `json:"service_type"` `` |
 | Input Normalization | `prepareForValidation()` | Struct tag `transform:"lowercase,trim"` |
 
 Compare the code side-by-side:
@@ -191,11 +191,11 @@ func Update(r *web.Request) *web.Response {
 	}
 
 	values := db.Values{}
-	if form.ServiceType.Present() {
-		values["service_type"] = form.ServiceType.Value()
+	if form.ServiceType.Present {
+		values["service_type"] = form.ServiceType.Value
 	}
-	if form.Note.Present() {
-		values["note"] = form.Note.Value()
+	if form.Note.Present {
+		values["note"] = form.Note.Value
 	}
 
 	if err := model.Update(r, &parcel, values); err != nil {
@@ -242,4 +242,4 @@ Write a validation struct named `AssignRider` for DeshCourier's rider assignment
 
 ## Next Steps
 
-Once your input is validated, dive deeper into database models and relationships: [Laravel Go Models and Relationships: Struct Tags, Eager Loading, and the `v0.4.0+` Query API](/learn/laravel-go/models-and-relationships-in-laravel-go).
+Once your input is validated, dive deeper into database models and relationships: [Laravel Go Models and Relationships: Struct Tags, Eager Loading, and the `v0.4.0+` Query API](/laravel-go/models-and-relationships-in-laravel-go).

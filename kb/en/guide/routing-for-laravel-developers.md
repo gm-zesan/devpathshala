@@ -257,4 +257,4 @@ If `api_prefix("/api/v1")` is set, these will register as `/api/v1/zones/{zone}/
 
 ## Next Steps
 
-Now that you've mastered route model binding, let's bring your Eloquent habits over to Laravel Rust's typed models: [Typed Models for Eloquent Developers](/content/guide/typed-models-for-eloquent-developers.md).
+Now that you've mastered route model binding, let's bring your Eloquent habits over to Laravel Rust's typed models: [Typed Models for Eloquent Developers](/laravel-rust/typed-models-for-eloquent-developers).

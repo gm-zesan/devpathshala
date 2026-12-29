@@ -247,6 +247,16 @@
         color: #09090b;
     }
 
+    input[type='checkbox'],
+    input[type='radio'] {
+        accent-color: #09090b;
+    }
+
+    .dark input[type='checkbox'],
+    .dark input[type='radio'] {
+        accent-color: #fafafa;
+    }
+
     :is(a, summary, [tabindex]):not([data-slot]):focus-visible {
         @apply outline-none ring-2 ring-zinc-950/25 ring-offset-2 ring-offset-white dark:ring-white/30 dark:ring-offset-zinc-950;
     }
@@ -348,8 +358,13 @@ html.theme-transitioning * {
 .prose-devpathshala {
     max-width: 100%;
     font-size: 15px;
-    line-height: 1.75;
+    line-height: 1.85;
     color: #3f3f46;
+}
+
+:lang(bn) .prose-devpathshala,
+:lang(bn) .prose-devpathshala p {
+    line-height: 1.85;
 }
 
 :lang(en) .prose-devpathshala {
