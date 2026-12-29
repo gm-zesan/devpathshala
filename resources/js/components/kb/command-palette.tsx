@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, Lightbulb, Search, X } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale } from '@/hooks/use-locale';
 import type { SearchResultItem } from '@/types/kb';
@@ -128,6 +128,29 @@ export function CommandPalette({
         }
     };
 
+    const quickLinks = [
+        {
+            label: t('nav.rust_track'),
+            url: localeUrl('/tracks/laravel-rust'),
+            icon: Compass,
+        },
+        {
+            label: t('nav.go_track'),
+            url: localeUrl('/tracks/laravel-go'),
+            icon: Compass,
+        },
+        {
+            label: t('nav.tips_hub'),
+            url: localeUrl('/tips'),
+            icon: Lightbulb,
+        },
+        {
+            label: t('tracks.search_all'),
+            url: localeUrl('/search'),
+            icon: BookOpen,
+        },
+    ];
+
     return (
         <div
             className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-16 sm:pt-24"
@@ -137,12 +160,12 @@ export function CommandPalette({
             onKeyDown={handleKeyDown}
         >
             <div
-                className="fixed inset-0 bg-black/50"
+                className="fixed inset-0 bg-zinc-950/45 backdrop-blur-xs dark:bg-black/65"
                 onClick={onClose}
                 aria-hidden="true"
             />
-            <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
-                <div className="flex items-center gap-3 border-b border-zinc-200/80 px-4 py-3 dark:border-zinc-800">
+            <div className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-[0_24px_60px_-15px_rgba(9,9,11,0.22)] dark:border-zinc-800 dark:bg-[#111113] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)]">
+                <div className="flex h-13 items-center gap-3 border-b border-zinc-200/80 px-4 dark:border-zinc-800/90">
                     <Search className="size-4 shrink-0 text-zinc-400" />
                     <input
                         ref={inputRef}
@@ -150,13 +173,13 @@ export function CommandPalette({
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={t('cmd.placeholder')}
-                        className="w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none dark:text-white"
+                        className="w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 dark:text-white dark:placeholder:text-zinc-500 [&::-webkit-search-cancel-button]:appearance-none"
                     />
                     <button
                         type="button"
                         onClick={onClose}
                         aria-label={t('cmd.close')}
-                        className="inline-flex size-8 items-center justify-center rounded-md border border-zinc-200 text-zinc-500 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white"
+                        className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:hover:bg-zinc-800 dark:hover:text-white"
                     >
                         <X className="size-4" />
                     </button>
@@ -164,21 +187,44 @@ export function CommandPalette({
 
                 <div className="max-h-96 overflow-y-auto p-2">
                     {loading && (
-                        <p className="px-3 py-4 text-sm text-zinc-500 dark:text-zinc-400">
+                        <p className="px-3 py-5 text-sm text-zinc-500 dark:text-zinc-400">
                             {t('cmd.searching')}
                         </p>
                     )}
 
                     {!loading && query.trim() === '' && (
-                        <div className="px-3 py-4 text-sm text-zinc-500 dark:text-zinc-400">
-                            {t('cmd.empty_prompt')}
+                        <div className="py-1">
+                            <p className="px-3 py-2 text-xs text-zinc-500 dark:text-zinc-400">
+                                {t('cmd.empty_prompt')}
+                            </p>
+                            <div className="mt-1 space-y-0.5">
+                                {quickLinks.map((item) => {
+                                    const Icon = item.icon;
+                                    return (
+                                        <button
+                                            key={item.url}
+                                            type="button"
+                                            onClick={() => goToResult(item.url)}
+                                            className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-zinc-700 transition-colors hover:bg-zinc-100/80 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800/60 dark:hover:text-white"
+                                        >
+                                            <span className="flex items-center gap-2.5">
+                                                <Icon className="size-4 text-zinc-400" />
+                                                <span className="font-medium">
+                                                    {item.label}
+                                                </span>
+                                            </span>
+                                            <ArrowRight className="size-3.5 text-zinc-400" />
+                                        </button>
+                                    );
+                                })}
+                            </div>
                         </div>
                     )}
 
                     {!loading &&
                         query.trim() !== '' &&
                         results.length === 0 && (
-                            <div className="px-3 py-4 text-sm text-zinc-500 dark:text-zinc-400">
+                            <div className="px-3 py-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
                                 {t('cmd.no_results')}
                             </div>
                         )}
@@ -230,18 +276,22 @@ export function CommandPalette({
                     )}
                 </div>
 
-                {query.trim() !== '' && (
-                    <div className="flex items-center justify-between border-t border-zinc-200/80 bg-zinc-50/70 px-4 py-2 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
-                        <span>{t('cmd.keyboard_hint')}</span>
+                <div className="flex items-center justify-between border-t border-zinc-200/80 bg-zinc-50/80 px-4 py-2.5 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+                    <span>{t('cmd.keyboard_hint')}</span>
+                    {query.trim() !== '' ? (
                         <button
                             type="button"
                             onClick={submitFullSearch}
-                            className="font-medium text-primary hover:underline"
+                            className="font-medium text-zinc-950 hover:underline dark:text-white"
                         >
                             {t('cmd.view_all')} →
                         </button>
-                    </div>
-                )}
+                    ) : (
+                        <kbd className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">
+                            ESC
+                        </kbd>
+                    )}
+                </div>
             </div>
         </div>
     );

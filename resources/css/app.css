@@ -12,7 +12,7 @@
     font-style: normal;
     font-display: swap;
     font-weight: 100 800;
-    size-adjust: 108%;
+    size-adjust: 98%;
     src: url('@fontsource-variable/anek-bangla/files/anek-bangla-bengali-wght-normal.woff2') format('woff2-variations');
     unicode-range: U+0964-0965, U+0980-09FC, U+200B-200D, U+20B9, U+25CC;
 }
@@ -274,16 +274,61 @@
     }
 }
 
+/* Minimal docs sidebar & TOC scrollbar */
+.docs-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    scrollbar-gutter: stable;
+}
+
+.docs-scrollbar:hover {
+    scrollbar-color: rgba(113, 113, 122, 0.35) transparent;
+}
+
+.dark .docs-scrollbar:hover {
+    scrollbar-color: rgba(161, 161, 170, 0.3) transparent;
+}
+
+.docs-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+.docs-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.docs-scrollbar::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 9999px;
+}
+
+.docs-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(113, 113, 122, 0.32);
+}
+
+.docs-scrollbar:hover::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(113, 113, 122, 0.55);
+}
+
+.dark .docs-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(161, 161, 170, 0.28);
+}
+
+.dark .docs-scrollbar:hover::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(161, 161, 170, 0.5);
+}
+
 /* Editorial Bangla & English handbook prose */
 .prose-devpathshala {
     max-width: 100%;
-    font-size: 16.5px;
-    line-height: 1.85;
+    font-size: 15px;
+    line-height: 1.75;
     color: #3f3f46;
 }
 
 :lang(en) .prose-devpathshala {
-    line-height: 1.7;
+    line-height: 1.65;
 }
 
 .dark .prose-devpathshala {
@@ -295,11 +340,9 @@
 }
 
 .prose-devpathshala h2 {
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #e4e4e7;
-    font-size: 1.45rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.3;
     color: #09090b;
@@ -307,14 +350,13 @@
 }
 
 .dark .prose-devpathshala h2 {
-    border-bottom-color: #27272a;
     color: #fafafa;
 }
 
 .prose-devpathshala h3 {
-    margin-top: 1.75rem;
-    margin-bottom: 0.75rem;
-    font-size: 1.1875rem;
+    margin-top: 1.6rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.35;
     color: #09090b;
@@ -326,9 +368,9 @@
 }
 
 .prose-devpathshala h4 {
-    margin-top: 1.35rem;
-    margin-bottom: 0.5rem;
-    font-size: 1.025rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.45rem;
+    font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.4;
     color: #09090b;
@@ -339,15 +381,15 @@
 }
 
 .prose-devpathshala p {
-    margin-top: 1.25rem;
-    margin-bottom: 1.25rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
 }
 
 .prose-devpathshala ul,
 .prose-devpathshala ol {
-    margin-top: 1.25rem;
-    margin-bottom: 1.25rem;
-    padding-left: 1.4rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding-left: 1.35rem;
 }
 
 .prose-devpathshala ul {
@@ -432,8 +474,8 @@
 .prose-devpathshala table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.55;
 }
 
 .prose-devpathshala th,

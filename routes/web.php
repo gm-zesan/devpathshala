@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ModuleController as AdminModuleController;
 use App\Http\Controllers\Admin\PreviewController as AdminPreviewController;
 use App\Http\Controllers\Admin\QuickTipController as AdminQuickTipController;
 use App\Http\Controllers\Admin\SearchHealthController as AdminSearchHealthController;
+use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
 use App\Http\Controllers\Admin\SyncController as AdminSyncController;
 use App\Http\Controllers\Admin\TrackController as AdminTrackController;
 use App\Http\Controllers\ArticleController;
@@ -83,6 +84,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('/articles/{article}/status', [AdminArticleController::class, 'updateStatus'])->name('articles.status');
 
     Route::get('/quick-tips', AdminQuickTipController::class)->name('quick-tips.index');
+    Route::get('/subscribers', [AdminSubscriberController::class, 'index'])->name('subscribers.index');
+    Route::get('/subscribers/export', [AdminSubscriberController::class, 'export'])->name('subscribers.export');
+    Route::delete('/subscribers/{subscriber}', [AdminSubscriberController::class, 'destroy'])->name('subscribers.destroy');
     Route::get('/tracks', AdminTrackController::class)->name('tracks.index');
     Route::patch('/modules/reorder', [AdminModuleController::class, 'reorder'])->name('modules.reorder');
     Route::patch('/lessons/reorder', [AdminModuleController::class, 'reorderLessons'])->name('lessons.reorder');

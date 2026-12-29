@@ -8,6 +8,7 @@ import {
     LayoutDashboard,
     LayoutGrid,
     Lightbulb,
+    Mail,
     Moon,
     RefreshCw,
     Settings,
@@ -63,6 +64,11 @@ const adminContentItems: SidebarNavItem[] = [
         title: 'Quick Tips',
         href: '/admin/quick-tips',
         icon: Lightbulb,
+    },
+    {
+        title: 'Subscribers',
+        href: '/admin/subscribers',
+        icon: Mail,
     },
 ];
 

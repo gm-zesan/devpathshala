@@ -68,7 +68,11 @@ export function TableOfContents({
     }
 
     const renderList = (onPick?: () => void) => (
-        <ul className="space-y-2.5 text-[13px] leading-snug">
+        <ul className="relative space-y-2 text-[12.5px] leading-snug">
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 bottom-0 left-0 w-px bg-zinc-200 dark:bg-zinc-800"
+            />
             {toc.map((item) => {
                 const isActive = activeId === item.id;
 
@@ -77,16 +81,22 @@ export function TableOfContents({
                         <a
                             href={`#${item.id}`}
                             onClick={onPick}
-                            className={`block transition-colors duration-150 ${
+                            className={`relative block pl-3.5 transition-colors duration-150 ${
                                 isActive
                                     ? 'font-medium text-zinc-950 dark:text-white'
                                     : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                             }`}
                         >
+                            {isActive && (
+                                <span
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute top-0.5 bottom-0.5 left-0 w-[2px] rounded-full bg-zinc-950 dark:bg-white"
+                                />
+                            )}
                             {item.text}
                         </a>
                         {item.children.length > 0 && (
-                            <ul className="mt-2 space-y-2 pl-3">
+                            <ul className="mt-1.5 space-y-1.5">
                                 {item.children.map((child) => {
                                     const childActive = activeId === child.id;
 
@@ -95,12 +105,18 @@ export function TableOfContents({
                                             <a
                                                 href={`#${child.id}`}
                                                 onClick={onPick}
-                                                className={`block text-[12.5px] leading-snug transition-colors duration-150 ${
+                                                className={`relative block pl-6 text-[12px] leading-snug transition-colors duration-150 ${
                                                     childActive
                                                         ? 'font-medium text-zinc-950 dark:text-white'
                                                         : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                                 }`}
                                             >
+                                                {childActive && (
+                                                    <span
+                                                        aria-hidden="true"
+                                                        className="pointer-events-none absolute top-0.5 bottom-0.5 left-0 w-[2px] rounded-full bg-zinc-950 dark:bg-white"
+                                                    />
+                                                )}
                                                 {child.text}
                                             </a>
                                         </li>
@@ -143,9 +159,9 @@ export function TableOfContents({
     }
 
     return (
-        <aside className="hidden xl:col-span-3 xl:block">
-            <div className="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto py-10 pl-4">
-                <p className="mb-3 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+        <aside className="hidden xl:block xl:w-[208px] xl:shrink-0">
+            <div className="docs-scrollbar sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto py-8 pl-2">
+                <p className="mb-3 font-mono text-[11px] font-medium tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
                     {t('toc.heading')}
                 </p>
                 {renderList()}

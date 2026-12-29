@@ -11,13 +11,25 @@ export function PublicFooter() {
     const { locale, t, localeUrl, switchLocaleUrl } = useLocale();
     const { resolvedAppearance, updateAppearance } = useAppearance();
 
+    const rawPathname = url.split('?')[0] ?? '/';
+    const cleanPathname =
+        rawPathname === '/en'
+            ? '/'
+            : rawPathname.startsWith('/en/')
+              ? rawPathname.slice(3)
+              : rawPathname;
+
+    const isReadingPage =
+        /^\/(laravel-rust|laravel-go|shared)\/[^/]+$/.test(cleanPathname) ||
+        /^\/tips\/[^/]+$/.test(cleanPathname);
+
     const toggleTheme = () => {
         updateAppearance(resolvedAppearance === 'dark' ? 'light' : 'dark');
     };
 
     return (
         <footer className="border-t border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-            <Container>
+            <Container className={isReadingPage ? 'max-w-[1440px]' : undefined}>
                 {/* Top Band: Integrated Newsletter Subscription */}
                 <NewsletterSection />
 

@@ -14,7 +14,7 @@ Apply this checklist BEFORE designing any page/component and AGAIN before finish
   - Do NOT use serif fonts (`Newsreader`, `Noto Serif Bengali`, `Instrument Serif`) or `--font-display`.
   - Weight & tracking hierarchy: Headings (hero, H1, section titles, big topic names) use `font-sans font-semibold tracking-[-0.03em]` (hero H1 may use `font-medium` at large sizes); body uses `font-normal`; UI labels use `font-medium`.
   - Locale line-heights: `:lang(bn)` sets body `1.85` and headings `1.3`; `:lang(en)` sets body `1.7` and headings `1.15`.
-  - Homepage Hero editorial pattern: Homepage hero = dark mono decode headline + dot globe + glass cards + curved topic carousel (kept strictly Pure Mono in `Geist Variable` + `Anek Bangla Variable` + `Geist Mono Variable`).
+  - Homepage Hero editorial pattern: Homepage hero = theme-adaptive mono decode headline + horizon dot globe + glass cards + curved topic carousel (kept strictly Pure Mono in `Geist Variable` + `Anek Bangla Variable` + `Geist Mono Variable`).
 - **Pure Mono Colour System (Vercel-style: black, white & cool zinc greys ONLY):**
   - Light mode: background `#FFFFFF`, surface `#FAFAFA`, surface-2 `#F4F4F5`, border `#E4E4E7`, border-strong `#D4D4D8`, ink `#09090B`, text-body `#27272A`, text-muted `#71717A` (WCAG AA compliant), text-faint `#A1A1AA`, accent `#09090B` with `#FFFFFF` foreground.
   - Dark mode: background `#09090B`, surface `#111113`, surface-2 `#18181B`, border `#27272A`, border-strong `#3F3F46`, ink `#FAFAFA`, text-body `#D4D4D8`, text-muted `#A1A1AA`, text-faint `#71717A`, accent `#FAFAFA` with `#09090B` foreground.

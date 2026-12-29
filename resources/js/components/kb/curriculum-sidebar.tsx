@@ -13,14 +13,16 @@ function SidebarModuleList({
     currentSlug?: string;
     onNavigate?: () => void;
 }) {
-    const { t, formatNumber } = useLocale();
+    const { t } = useLocale();
 
     const initialOpen = new Set<string>();
     for (const mod of track.modules) {
-        const hasActive = mod.lessons.some((l) => l.slug === currentSlug);
-        if (hasActive || mod.verified_count > 0) {
+        if (mod.lessons.some((l) => l.slug === currentSlug)) {
             initialOpen.add(mod.module_key);
         }
+    }
+    if (initialOpen.size === 0 && track.modules[0]) {
+        initialOpen.add(track.modules[0].module_key);
     }
 
     const [openModules, setOpenModules] = useState<Set<string>>(initialOpen);
@@ -40,22 +42,8 @@ function SidebarModuleList({
     const trackTitle = track.title ?? track.title_bn;
 
     return (
-        <nav aria-label={t('sidebar.curriculum_aria', { track: trackTitle })} className="space-y-6">
-            <div className="flex items-center justify-between border-b border-zinc-200/80 pb-3 dark:border-zinc-800">
-                <Link
-                    href={track.url}
-                    onClick={onNavigate}
-                    className="text-sm font-semibold text-zinc-950 hover:text-primary dark:text-white"
-                >
-                    {trackTitle}
-                </Link>
-                <span className="font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                    {formatNumber(track.verified_count)}/
-                    {formatNumber(track.total_count)}
-                </span>
-            </div>
-
-            <div className="space-y-6">
+        <nav aria-label={t('sidebar.curriculum_aria', { track: trackTitle })}>
+            <div className="space-y-1.5">
                 {track.modules.map((mod) => {
                     const isOpen = openModules.has(mod.module_key);
                     const verifiedLessons = mod.lessons.filter(
@@ -72,24 +60,18 @@ function SidebarModuleList({
                                 type="button"
                                 onClick={() => toggleModule(mod.module_key)}
                                 aria-expanded={isOpen}
-                                className="flex w-full items-center justify-between gap-2 py-1 text-left text-[13px] font-semibold text-zinc-900 hover:text-zinc-950 dark:text-zinc-100 dark:hover:text-white"
+                                className="flex w-full items-center justify-between gap-2 rounded-md py-1.5 text-left text-[13px] font-medium text-zinc-900 transition-colors hover:text-zinc-950 dark:text-zinc-100 dark:hover:text-white"
                             >
-                                <span className="flex items-center gap-1.5">
-                                    {isOpen ? (
-                                        <ChevronDown className="size-3.5 shrink-0 text-zinc-400" />
-                                    ) : (
-                                        <ChevronRight className="size-3.5 shrink-0 text-zinc-400" />
-                                    )}
-                                    <span>{modTitle}</span>
-                                </span>
-                                <span className="shrink-0 font-mono text-[11px] font-normal text-zinc-400 tabular-nums dark:text-zinc-500">
-                                    {formatNumber(mod.verified_count)}/
-                                    {formatNumber(mod.total_count)}
-                                </span>
+                                <span className="truncate">{modTitle}</span>
+                                {isOpen ? (
+                                    <ChevronDown className="size-3.5 shrink-0 text-zinc-400" />
+                                ) : (
+                                    <ChevronRight className="size-3.5 shrink-0 text-zinc-400" />
+                                )}
                             </button>
 
                             {isOpen && (
-                                <ul className="mt-2 space-y-1">
+                                <ul className="mt-1 mb-3 space-y-0.5 pl-2.5">
                                     {verifiedLessons.map((lesson) => {
                                         const isActive =
                                             currentSlug === lesson.slug;
@@ -106,13 +88,14 @@ function SidebarModuleList({
                                                             ? 'page'
                                                             : undefined
                                                     }
-                                                    className={`flex items-baseline justify-between gap-2 rounded-md px-2.5 py-1.5 text-[13.5px] leading-snug transition-colors ${
+                                                    title={lessonTitle}
+                                                    className={`flex items-baseline justify-between gap-2 rounded-md px-2 py-1 text-[13px] leading-snug transition-colors ${
                                                         isActive
-                                                            ? 'bg-zinc-100 font-medium text-zinc-950 dark:bg-zinc-800/80 dark:text-white'
-                                                            : 'text-zinc-600 hover:bg-zinc-100/70 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+                                                            ? 'font-medium text-zinc-950 dark:text-white'
+                                                            : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
                                                     }`}
                                                 >
-                                                    <span className="line-clamp-2">
+                                                    <span className="line-clamp-1">
                                                         {lessonTitle}
                                                     </span>
                                                     {lesson.is_fallback && (
@@ -135,16 +118,14 @@ function SidebarModuleList({
                                             <li key={lesson.lesson_key}>
                                                 <span
                                                     aria-disabled="true"
-                                                    title={t(
-                                                        'lesson.coming_soon',
-                                                    )}
-                                                    className="flex items-start gap-2 rounded-md px-2.5 py-1.5 text-[13px] leading-snug text-zinc-400 dark:text-zinc-500"
+                                                    title={`${lessonTitle} (${t('lesson.coming_soon')})`}
+                                                    className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[12.5px] leading-snug text-zinc-400 dark:text-zinc-600"
                                                 >
                                                     <Lock
-                                                        className="mt-0.5 size-3 shrink-0 text-zinc-400 dark:text-zinc-600"
+                                                        className="size-3 shrink-0"
                                                         aria-hidden="true"
                                                     />
-                                                    <span className="line-clamp-2">
+                                                    <span className="line-clamp-1">
                                                         {lessonTitle}
                                                     </span>
                                                 </span>
@@ -180,7 +161,7 @@ export function CurriculumSidebar({
     return (
         <>
             {/* Mobile curriculum drawer button */}
-            <div className="col-span-12 pt-5 lg:hidden">
+            <div className="pt-4 lg:hidden">
                 <button
                     type="button"
                     onClick={() => setMobileOpen(true)}
@@ -218,7 +199,7 @@ export function CurriculumSidebar({
                                 <X className="size-4" />
                             </button>
                         </div>
-                        <div className="flex-1 overflow-y-auto px-5 py-4">
+                        <div className="docs-scrollbar flex-1 overflow-y-auto px-5 py-4">
                             <SidebarModuleList
                                 track={track}
                                 currentSlug={currentSlug}
@@ -229,9 +210,9 @@ export function CurriculumSidebar({
                 </div>
             )}
 
-            {/* Desktop sticky sidebar (cols 1-3 of shared 12-col grid) */}
-            <aside className="hidden lg:col-span-3 lg:block lg:border-r lg:border-zinc-200/80 dark:lg:border-zinc-800">
-                <div className="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto py-8 pr-6">
+            {/* Desktop sticky sidebar */}
+            <aside className="hidden lg:block lg:w-[248px] lg:shrink-0 lg:border-r lg:border-zinc-200/80 dark:lg:border-zinc-800">
+                <div className="docs-scrollbar sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto py-8 pr-4">
                     <SidebarModuleList
                         track={track}
                         currentSlug={currentSlug}

@@ -77,6 +77,14 @@ export function AdminCommandDialog({
                 kind: 'section',
             },
             {
+                id: 'nav-subscribers',
+                group: 'অ্যাডমিন পেজ',
+                title: 'Newsletter Subscribers',
+                subtitle: '/admin/subscribers',
+                href: '/admin/subscribers',
+                kind: 'section',
+            },
+            {
                 id: 'nav-sync',
                 group: 'সিস্টেম ও অ্যাকশন',
                 title: 'KB Sync ম্যানেজার',

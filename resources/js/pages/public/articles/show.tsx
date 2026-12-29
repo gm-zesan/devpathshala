@@ -1,14 +1,12 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import {
     ArrowLeft,
     ArrowRight,
-    Check,
     ExternalLink,
     Info,
     Lock,
 } from 'lucide-react';
 import { ArticleContent } from '@/components/kb/article-content';
-import { Container } from '@/components/kb/container';
 import { CurriculumSidebar } from '@/components/kb/curriculum-sidebar';
 import { SeoHead } from '@/components/kb/seo-head';
 import { TableOfContents } from '@/components/kb/table-of-contents';
@@ -20,6 +18,7 @@ import type {
     SharedKbProps,
     TocItem,
 } from '@/types/kb';
+import { usePage } from '@inertiajs/react';
 
 export type ArticleDetail = {
     slug: string;
@@ -78,7 +77,6 @@ type RelatedTipItem = {
 
 export default function ArticleShow({
     article,
-    breadcrumbs = [],
     prerequisites = [],
     adjacent = { prev: null, next: null },
     relatedTips = [],
@@ -92,132 +90,47 @@ export default function ArticleShow({
     seo?: SeoProps;
 }) {
     const { props } = usePage<SharedKbProps>();
-    const { t, formatNumber, formatDate, localeUrl } = useLocale();
+    const { t, localeUrl } = useLocale();
     const currentTrack = props.navigation?.find(
         (tr) => tr.slug === article.track,
     );
 
     const displayTitle = article.title ?? article.title_bn;
-    const trackLabel = article.track_label ?? article.track_bn;
-    const difficultyLabel = article.difficulty_label ?? article.difficulty_bn;
 
     return (
         <>
             <SeoHead seo={seo} />
 
-            <Container>
-                <div className="grid grid-cols-12 gap-x-6 lg:gap-x-8">
-                    <CurriculumSidebar
-                        track={currentTrack}
-                        currentSlug={article.slug}
-                    />
+            <div className="mx-auto flex w-full max-w-[1440px] flex-col px-6 lg:flex-row lg:px-8">
+                <CurriculumSidebar
+                    track={currentTrack}
+                    currentSlug={article.slug}
+                />
 
-                    <main className="col-span-12 min-w-0 py-10 lg:col-span-9 xl:col-span-6">
-                        <div className="max-w-[700px]">
-                            {/* Minimal Breadcrumbs */}
-                            {breadcrumbs.length > 0 && (
-                                <nav
-                                    aria-label={t('article.breadcrumbs_aria')}
-                                    className="mb-3 flex min-w-0 flex-wrap items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400"
+                <main className="min-w-0 flex-1 py-8 lg:px-10 xl:px-14">
+                    <div className="mx-auto max-w-[840px]">
+                        {/* Quiet Bangla-only fallback notice on /en when not yet translated */}
+                        {article.isFallbackLocale && (
+                            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50/70 px-4 py-2.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
+                                <span className="inline-flex items-center gap-2">
+                                    <Info className="size-3.5 shrink-0 text-zinc-500" />
+                                    <span>{t('article.fallback_notice')}</span>
+                                </span>
+                                <Link
+                                    href={localeUrl(article.url, 'bn')}
+                                    className="font-medium text-primary hover:underline"
                                 >
-                                    {breadcrumbs.map((crumb, idx) => {
-                                        const isLast =
-                                            idx === breadcrumbs.length - 1;
+                                    {t('article.read_in_bangla')}
+                                </Link>
+                            </div>
+                        )}
 
-                                        return (
-                                            <span
-                                                key={`${crumb.url}-${idx}`}
-                                                className="flex min-w-0 max-w-full items-center gap-1.5"
-                                            >
-                                                {idx > 0 && (
-                                                    <span className="shrink-0">
-                                                        /
-                                                    </span>
-                                                )}
-                                                {isLast ? (
-                                                    <span className="min-w-0 truncate font-medium text-zinc-900 dark:text-zinc-100">
-                                                        {crumb.label}
-                                                    </span>
-                                                ) : (
-                                                    <Link
-                                                        href={crumb.url}
-                                                        className="shrink-0 hover:text-zinc-900 dark:hover:text-zinc-100"
-                                                    >
-                                                        {crumb.label}
-                                                    </Link>
-                                                )}
-                                            </span>
-                                        );
-                                    })}
-                                </nav>
-                            )}
-
-                            {/* Quiet Bangla-only fallback notice on /en when not yet translated */}
-                            {article.isFallbackLocale && (
-                                <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50/70 px-4 py-2.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
-                                    <span className="inline-flex items-center gap-2">
-                                        <Info className="size-3.5 shrink-0 text-zinc-500" />
-                                        <span>{t('article.fallback_notice')}</span>
-                                    </span>
-                                    <Link
-                                        href={localeUrl(article.url, 'bn')}
-                                        className="font-medium text-primary hover:underline"
-                                    >
-                                        {t('article.read_in_bangla')}
-                                    </Link>
-                                </div>
-                            )}
-
-                            {/* Clean, Airy Article Header */}
-                            <header lang={article.locale ?? 'bn'}>
-                                <h1 className="font-sans text-3xl leading-[1.2] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[40px] dark:text-white">
-                                    {displayTitle}
-                                </h1>
-
-                                <p className="mt-3 text-[16px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-                                    {article.summary_bn}
-                                </p>
-
-                                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-zinc-200/80 pb-6 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-                                    {article.frameworkVersion && (
-                                        <>
-                                            <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-                                                <Check
-                                                    className="size-3.5 text-zinc-950 dark:text-white"
-                                                    aria-hidden="true"
-                                                />
-                                                <span>
-                                                    {trackLabel} v
-                                                    {article.frameworkVersion}{' '}
-                                                    {t('article.verified_tag')}
-                                                </span>
-                                            </span>
-                                            <span aria-hidden="true">·</span>
-                                        </>
-                                    )}
-                                    <span>{difficultyLabel}</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>
-                                        {t('article.min_read', {
-                                            minutes: formatNumber(
-                                                article.readTimeMin,
-                                            ),
-                                        })}
-                                    </span>
-                                    {article.verifiedAt && (
-                                        <>
-                                            <span aria-hidden="true">·</span>
-                                            <span>
-                                                {t('article.verified_at', {
-                                                    date: formatDate(
-                                                        article.verifiedAt,
-                                                    ),
-                                                })}
-                                            </span>
-                                        </>
-                                    )}
-                                </div>
-                            </header>
+                        {/* Clean Laravel-Docs style Article Title */}
+                        <header lang={article.locale ?? 'bn'} className="mb-6">
+                            <h1 className="font-sans text-[28px] leading-[1.25] font-semibold tracking-[-0.025em] text-zinc-950 sm:text-[32px] dark:text-white">
+                                {displayTitle}
+                            </h1>
+                        </header>
 
                             {/* Prerequisites */}
                             {prerequisites.length > 0 && (
@@ -386,8 +299,7 @@ export default function ArticleShow({
                     </main>
 
                     <TableOfContents toc={article.toc} variant="desktop" />
-                </div>
-            </Container>
+            </div>
         </>
     );
 }

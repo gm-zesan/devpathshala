@@ -32,7 +32,7 @@ function buildFibonacciSphere(
         const idx = hashSlug(seedList[i]) % count;
         guideIndices.add(idx);
     }
-    // Guarantee ~40 guide points even if hashes collide
+
     let fallbackStep = 0;
     while (guideIndices.size < Math.min(40, count)) {
         guideIndices.add((fallbackStep * 137) % count);
@@ -88,7 +88,7 @@ export default function DotGlobe({
 
         let dpr = Math.min(1.5, window.devicePixelRatio || 1);
         let width = canvas.clientWidth || (isMobile ? 460 : 900);
-        let height = canvas.clientHeight || (isMobile ? 320 : 520);
+        let height = canvas.clientHeight || (isMobile ? 240 : 320);
 
         const resize = () => {
             if (!canvas) {
@@ -96,7 +96,7 @@ export default function DotGlobe({
             }
             dpr = Math.min(1.5, window.devicePixelRatio || 1);
             width = canvas.clientWidth || (isMobile ? 460 : 900);
-            height = canvas.clientHeight || (isMobile ? 320 : 520);
+            height = canvas.clientHeight || (isMobile ? 240 : 320);
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
         };
@@ -104,6 +104,7 @@ export default function DotGlobe({
 
         let isVisible = true;
         let isTabVisible = !document.hidden;
+        let isDark = document.documentElement.classList.contains('dark');
         let rafId: number | null = null;
         let lastTime = performance.now();
         let yaw = 0.4;
@@ -120,8 +121,12 @@ export default function DotGlobe({
                 return;
             }
             const rect = canvas.getBoundingClientRect();
-            const nx = ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-            const ny = ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+            const nx =
+                ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) *
+                2;
+            const ny =
+                ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) *
+                2;
             targetTiltY = Math.max(-1, Math.min(1, nx)) * maxTiltRad;
             targetTiltX = Math.max(-1, Math.min(1, ny)) * maxTiltRad;
         };
@@ -141,6 +146,14 @@ export default function DotGlobe({
             }
         };
 
+        const classObserver = new MutationObserver(() => {
+            isDark = document.documentElement.classList.contains('dark');
+        });
+        classObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class'],
+        });
+
         window.addEventListener('resize', resize, { passive: true });
         window.addEventListener('pointermove', onPointerMove, { passive: true });
         document.addEventListener('visibilitychange', onVisibilityChange);
@@ -155,7 +168,6 @@ export default function DotGlobe({
             }
 
             if (!reducedMotion) {
-                // Full rotation every ~60 seconds
                 yaw += ((Math.PI * 2) / 60) * dt;
                 currentTiltX += (targetTiltX - currentTiltX) * 0.06;
                 currentTiltY += (targetTiltY - currentTiltY) * 0.06;
@@ -164,10 +176,10 @@ export default function DotGlobe({
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, width, height);
 
-            const radius = isMobile ? width * 0.46 : width * 0.45;
             const cx = width * 0.5;
-            // Crop bottom ~40% of the globe so top ~60% rises cleanly from the hero bottom
-            const cy = radius * 1.06;
+            // Horizon style: ~60% of the globe visible rising cleanly from the bottom edge
+            const radius = Math.max(140, Math.min(width * 0.45, height * 1.18));
+            const cy = radius * 1.05;
 
             const cosY = Math.cos(yaw + currentTiltY);
             const sinY = Math.sin(yaw + currentTiltY);
@@ -179,16 +191,13 @@ export default function DotGlobe({
             for (let i = 0; i < points.length; i++) {
                 const p = points[i];
 
-                // Rotate around Y (spin)
                 const x1 = p.x * cosY - p.z * sinY;
                 const z1 = p.x * sinY + p.z * cosY;
 
-                // Rotate around X (tilt)
                 const y2 = p.y * cosX - z1 * sinX;
                 const z2 = p.y * sinX + z1 * cosX;
 
-                // Depth fade: back side dimmer, front side crisper
-                const depth = (z2 + 1) * 0.5; // 0 = back, 1 = front
+                const depth = (z2 + 1) * 0.5;
                 if (depth < 0.12) {
                     continue;
                 }
@@ -199,16 +208,23 @@ export default function DotGlobe({
                     continue;
                 }
 
+                const rgb = isDark ? '255, 255, 255' : '9, 9, 11';
+
                 if (p.isGuide) {
                     const pulse = reducedMotion
                         ? 0.9
                         : 0.7 + 0.3 * Math.sin(pulseTime + p.phase);
-                    const alpha = Math.min(0.95, (0.28 + depth * 0.67) * pulse);
-                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+                    const alpha = Math.min(
+                        0.95,
+                        ((isDark ? 0.28 : 0.24) + depth * (isDark ? 0.67 : 0.64)) *
+                            pulse,
+                    );
+                    ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
                     ctx.fillRect(screenX - 1.25, screenY - 2, 2.5, 4);
                 } else {
-                    const alpha = 0.06 + depth * 0.29; // up to ~0.35
-                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+                    const alpha =
+                        (isDark ? 0.06 : 0.05) + depth * (isDark ? 0.29 : 0.22);
+                    ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
                     ctx.fillRect(screenX, screenY - 1, 1.3, 2.2);
                 }
             }
@@ -225,6 +241,7 @@ export default function DotGlobe({
                 window.cancelAnimationFrame(rafId);
             }
             observer.disconnect();
+            classObserver.disconnect();
             window.removeEventListener('resize', resize);
             window.removeEventListener('pointermove', onPointerMove);
             document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -235,7 +252,7 @@ export default function DotGlobe({
         <canvas
             ref={canvasRef}
             aria-hidden="true"
-            className="h-[260px] w-[460px] max-w-full sm:h-[340px] sm:w-[680px] lg:h-[400px] lg:w-[900px]"
+            className="h-full w-full max-w-[900px]"
         />
     );
 }

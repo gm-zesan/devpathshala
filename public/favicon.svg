@@ -1,10 +1,8 @@
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
     <rect width="32" height="32" rx="8" fill="#09090B" />
+    <rect x="7.5" y="7.5" width="3.8" height="17" rx="1.1" fill="#FFFFFF" />
     <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
-        d="M7.75 7.5H15.25C20.2206 7.5 24.25 11.3056 24.25 16C24.25 20.6944 20.2206 24.5 15.25 24.5H7.75V7.5ZM11.25 11V21H15.25C18.2876 21 20.75 18.7614 20.75 16C20.75 13.2386 18.2876 11 15.25 11H11.25Z"
+        d="M13.7 7.5H16.6L24 16L16.6 24.5H13.7V20.6H15.5L19.5 16L15.5 11.4H13.7V7.5Z"
         fill="#FFFFFF"
     />
-    <path d="M13.5 12.6L18.2 16L13.5 19.4V17.4L15.55 16L13.5 14.6V12.6Z" fill="#FFFFFF" />
 </svg>

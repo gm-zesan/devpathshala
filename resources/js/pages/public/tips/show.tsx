@@ -31,10 +31,10 @@ export default function TipShow({
         <>
             <SeoHead seo={seo} />
 
-            <Container className="py-16">
-                <div className="grid grid-cols-12 gap-x-6 lg:gap-x-8">
-                    <main className="col-span-12 min-w-0 lg:col-span-9 xl:col-span-8">
-                        <div className="max-w-[700px]">
+            <Container className="max-w-[1440px] py-12">
+                <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">
+                    <main className="min-w-0 flex-1">
+                        <div className="max-w-[840px]">
                             {breadcrumbs.length > 0 && (
                                 <nav
                                     aria-label={t('article.breadcrumbs_aria')}
@@ -88,14 +88,14 @@ export default function TipShow({
                             )}
 
                             <header lang={article.locale ?? 'bn'}>
-                                <h1 className="font-sans text-3xl leading-[1.2] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[40px] dark:text-white">
+                                <h1 className="font-sans text-2xl leading-[1.25] font-semibold tracking-[-0.025em] text-zinc-950 sm:text-[30px] dark:text-white">
                                     {displayTitle}
                                 </h1>
-                                <p className="mt-3 text-[16px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                                <p className="mt-2.5 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
                                     {article.summary_bn}
                                 </p>
 
-                                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-zinc-200/80 pb-6 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                                <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-zinc-200/80 pb-5 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
                                     {article.frameworkVersion && (
                                         <>
                                             <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
@@ -199,9 +199,7 @@ export default function TipShow({
                         </div>
                     </main>
 
-                    <div className="hidden xl:col-span-3 xl:col-start-10 xl:block">
-                        <TableOfContents toc={article.toc} variant="desktop" />
-                    </div>
+                    <TableOfContents toc={article.toc} variant="desktop" />
                 </div>
             </Container>
         </>
