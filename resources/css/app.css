@@ -274,6 +274,31 @@
     }
 }
 
+/* Straight-line wipe Light/Dark theme transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+    will-change: clip-path;
+    transform: translateZ(0);
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 9999;
+}
+
+html.theme-transitioning,
+html.theme-transitioning * {
+    transition:
+        background-color 220ms ease-out,
+        border-color 220ms ease-out,
+        color 220ms ease-out !important;
+}
+
 /* Minimal docs sidebar & TOC scrollbar */
 .docs-scrollbar {
     scrollbar-width: thin;

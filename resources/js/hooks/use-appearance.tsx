@@ -107,8 +107,58 @@ export function useAppearance(): UseAppearanceReturn {
         // Store in cookie for SSR...
         setCookie('appearance', mode);
 
+        const reducedMotion =
+            typeof window !== 'undefined' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (typeof document === 'undefined' || reducedMotion) {
+            applyTheme(mode);
+            notify();
+            return;
+        }
+
+        const doc = document as Document & {
+            startViewTransition?: (callback: () => void) => {
+                ready: Promise<void>;
+                finished: Promise<void>;
+            };
+        };
+
+        if (typeof doc.startViewTransition === 'function') {
+            const goingDark = isDarkMode(mode);
+
+            const transition = doc.startViewTransition(() => {
+                applyTheme(mode);
+                notify();
+            });
+
+            transition.ready
+                .then(() => {
+                    const clipPath = goingDark
+                        ? ['inset(0 100% 0 0)', 'inset(0 0% 0 0)']
+                        : ['inset(0 0 0 100%)', 'inset(0 0 0 0%)'];
+
+                    document.documentElement.animate(
+                        { clipPath },
+                        {
+                            duration: 850,
+                            easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                            fill: 'both',
+                            pseudoElement: '::view-transition-new(root)',
+                        },
+                    );
+                })
+                .catch(() => {});
+
+            return;
+        }
+
+        document.documentElement.classList.add('theme-transitioning');
         applyTheme(mode);
         notify();
+        window.setTimeout(() => {
+            document.documentElement.classList.remove('theme-transitioning');
+        }, 250);
     };
 
     return { appearance, resolvedAppearance, updateAppearance } as const;
