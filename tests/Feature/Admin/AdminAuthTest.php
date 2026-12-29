@@ -48,5 +48,16 @@ it('protects admin routes for guests, non-admins, and allows admins', function (
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('settings/profile')
+            ->where('auth.user.is_admin', true)
         );
+});
+
+it('promotes an existing user via devpathshala:make-admin command', function (): void {
+    $user = User::factory()->create(['email' => 'zesan@example.com']);
+    expect($user->isAdmin())->toBeFalse();
+
+    $this->artisan('devpathshala:make-admin', ['email' => 'zesan@example.com'])
+        ->assertSuccessful();
+
+    expect($user->fresh()->isAdmin())->toBeTrue();
 });
