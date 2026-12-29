@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Actions\Kb\RewriteInternalLinks;
 use App\Models\Article;
+use App\Models\User;
 use DOMDocument;
 use DOMXPath;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -69,10 +70,12 @@ it('has zero broken internal links in synced kb markdown files', function (): vo
     $manifest = json_decode((string) file_get_contents($manifestPath), true);
     $validSlugs = collect($manifest['files'] ?? [])->pluck('slug')->flip()->all();
 
-    $files = array_merge(
-        glob(base_path('kb/bn/*/*.md')) ?: [],
-        glob(base_path('kb/en/*/*.md')) ?: [],
-    );
+    $files = collect($manifest['files'] ?? [])
+        ->pluck('path')
+        ->map(fn (string $p): string => file_exists(base_path($p)) ? base_path($p) : base_path("kb/{$p}"))
+        ->filter(fn (string $p): bool => file_exists($p))
+        ->values()
+        ->all();
 
     expect($files)->not->toBeEmpty();
 
@@ -108,4 +111,75 @@ it('has zero broken internal links in synced kb markdown files', function (): vo
         }
     }
     expect($dbBroken)->toBeEmpty();
+});
+
+it('serves robots.txt dynamically with Disallow /admin and Sitemap', function (): void {
+    $this->get('/robots.txt')
+        ->assertOk()
+        ->assertSee('User-agent: *', false)
+        ->assertSee('Disallow: /admin', false)
+        ->assertSee('Sitemap: ', false)
+        ->assertSee('/sitemap.xml', false);
+});
+
+it('returns localized bangla auth error on failed login', function (): void {
+    $this->from('/login')
+        ->post('/login', [
+            'email' => 'nobody@example.com',
+            'password' => 'wrong-password',
+        ])
+        ->assertRedirect('/login')
+        ->assertSessionHasErrors('email');
+
+    $errors = session('errors')->get('email');
+    expect($errors[0] ?? '')->toContain('আমাদের রেকর্ডের সাথে মেলেনি');
+});
+
+it('shows title_en for english rows in admin articles index', function (): void {
+    $admin = User::factory()->create(['is_admin' => true]);
+
+    Article::query()->forceCreate([
+        'locale' => 'en',
+        'translation_key' => 'en-test-guide',
+        'slug' => 'en-test-guide',
+        'track' => 'laravel-go',
+        'content_type' => 'guide',
+        'category' => 'routing',
+        'difficulty' => 'beginner',
+        'status' => 'verified',
+        'title_bn' => 'বাংলা শিরোনাম',
+        'title_en' => 'English Guide Title',
+        'summary_bn' => 'Summary',
+        'markdown_body' => '# Hello',
+        'html' => '<h1>Hello</h1>',
+        'plain_text' => 'Hello',
+        'headings_text' => '',
+        'toc' => [],
+        'prerequisites' => [],
+        'frontmatter' => [],
+        'source_path' => 'kb/en/guide/en-test-guide.md',
+        'content_hash' => sha1('en-test-guide'),
+        'read_time_min' => 3,
+        'sort_order' => 1,
+        'is_listed' => true,
+    ]);
+
+    $this->actingAs($admin)
+        ->get('/admin/articles?locale=en')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('admin/articles/index')
+            ->where('articles.data.0.title', 'English Guide Title'));
+});
+
+it('sets security headers and CSP report-only on public pages', function (): void {
+    $response = $this->get('/');
+
+    $response->assertOk()
+        ->assertHeader('X-Content-Type-Options', 'nosniff')
+        ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+        ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+        ->assertHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+        ->assertHeader('Cross-Origin-Opener-Policy', 'same-origin')
+        ->assertHeader('Content-Security-Policy-Report-Only');
 });

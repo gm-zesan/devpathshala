@@ -1,5 +1,5 @@
-import { Head, Link, router } from '@inertiajs/react';
-import { ArrowLeft, Pencil, Send, Trash2 } from 'lucide-react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import { ArrowLeft, Mail, Pencil, Send, Trash2 } from 'lucide-react';
 
 type CampaignDetail = {
     id: number;
@@ -7,9 +7,13 @@ type CampaignDetail = {
     locale: string;
     body_markdown: string;
     body_html: string;
+    rendered_email_html: string;
+    preview_locale: 'bn' | 'en';
     status: string;
     recipients_count: number;
     sent_count: number;
+    failed_count: number;
+    pending_count: number;
     sent_date: string | null;
     created_date: string | null;
 };
@@ -21,6 +25,10 @@ export default function AdminNewslettersShow({
     campaign: CampaignDetail;
     audience?: { all: number; bn: number; en: number };
 }) {
+    const testForm = useForm({
+        email: '',
+    });
+
     const targetCount =
         campaign.locale === 'bn'
             ? audience.bn
@@ -31,12 +39,19 @@ export default function AdminNewslettersShow({
     const sendCampaign = () => {
         if (
             !window.confirm(
-                `Send "${campaign.subject}" to ${targetCount} active subscribers?`,
+                `Send "${campaign.subject}" to ${targetCount} confirmed active subscribers?`,
             )
         ) {
             return;
         }
         router.post(`/admin/newsletters/${campaign.id}/send`);
+    };
+
+    const sendTestEmail = (event: React.FormEvent) => {
+        event.preventDefault();
+        testForm.post(`/admin/newsletters/${campaign.id}/test`, {
+            preserveScroll: true,
+        });
     };
 
     const deleteCampaign = () => {
@@ -50,17 +65,27 @@ export default function AdminNewslettersShow({
 
     const dotClass =
         campaign.status === 'sent'
-            ? 'bg-emerald-600'
-            : campaign.status === 'sending'
-              ? 'bg-amber-600'
-              : 'bg-zinc-400';
+            ? 'bg-[#16A34A]'
+            : campaign.status === 'sending' ||
+                campaign.status === 'sent_with_errors'
+              ? 'bg-[#D97706]'
+              : campaign.status === 'failed'
+                ? 'bg-[#DC2626]'
+                : 'bg-zinc-400';
 
     const statusLabel =
         campaign.status === 'sent'
             ? 'Sent'
-            : campaign.status === 'sending'
-              ? 'Sending'
-              : 'Draft';
+            : campaign.status === 'sent_with_errors'
+              ? 'Sent with errors'
+              : campaign.status === 'failed'
+                ? 'Failed'
+                : campaign.status === 'sending'
+                  ? 'Sending'
+                  : 'Draft';
+
+    const canEditOrSend =
+        campaign.status === 'draft' || campaign.status === 'failed';
 
     return (
         <>
@@ -89,10 +114,9 @@ export default function AdminNewslettersShow({
                                 audience: {campaign.locale}
                             </span>
                             <span className="font-mono tabular-nums">
-                                delivery:{' '}
                                 {campaign.status === 'draft'
-                                    ? `${targetCount} queued`
-                                    : `${campaign.sent_count}/${campaign.recipients_count}`}
+                                    ? `${targetCount} recipients`
+                                    : `${campaign.sent_count} sent · ${campaign.failed_count} failed · ${campaign.pending_count} pending`}
                             </span>
                             <span className="tabular-nums">
                                 {campaign.sent_date ??
@@ -102,8 +126,8 @@ export default function AdminNewslettersShow({
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        {campaign.status === 'draft' && (
+                    <div className="flex flex-wrap items-center gap-2">
+                        {canEditOrSend && (
                             <>
                                 <Link
                                     href={`/admin/newsletters/${campaign.id}/edit`}
@@ -123,46 +147,89 @@ export default function AdminNewslettersShow({
                                 </button>
                             </>
                         )}
-                        <button
-                            type="button"
-                            onClick={deleteCampaign}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-[13px] font-medium text-red-600 transition-colors hover:border-red-300 hover:bg-red-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-red-400 dark:hover:bg-red-950/30"
-                        >
-                            <Trash2 className="size-3.5" />
-                            Delete
-                        </button>
+                        {campaign.status !== 'sending' && (
+                            <button
+                                type="button"
+                                onClick={deleteCampaign}
+                                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-[13px] font-medium text-red-600 transition-colors hover:border-red-300 hover:bg-red-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-red-400 dark:hover:bg-red-950/30"
+                            >
+                                <Trash2 className="size-3.5" />
+                                Delete
+                            </button>
+                        )}
                     </div>
                 </div>
 
-                <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-6 sm:p-10 dark:border-zinc-800 dark:bg-zinc-950/60">
-                    <p className="mb-4 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
-                        Email Preview
-                    </p>
-                    <div className="mx-auto max-w-[560px] rounded-xl border border-zinc-200 bg-white p-8 text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
-                        <div className="border-b border-zinc-200 pb-5 dark:border-zinc-800">
-                            <span className="inline-flex items-center gap-2 text-sm font-semibold">
-                                <span className="inline-flex size-5 items-center justify-center rounded bg-zinc-950 text-[10px] font-semibold text-white dark:bg-white dark:text-zinc-950">
-                                    DP
-                                </span>
-                                DevPathshala
-                            </span>
-                        </div>
-                        <div className="py-6">
-                            <h2 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
-                                {campaign.subject}
-                            </h2>
-                            <div
-                                className="prose prose-zinc dark:prose-invert mt-4 max-w-none text-[15px] leading-relaxed"
-                                dangerouslySetInnerHTML={{
-                                    __html: campaign.body_html,
-                                }}
-                            />
-                        </div>
-                        <div className="border-t border-zinc-200 pt-4 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-                            Unsubscribe link is automatically included at the
-                            bottom of each delivered email.
+                {/* Send Test Email */}
+                <form
+                    onSubmit={sendTestEmail}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200/80 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-900/40"
+                >
+                    <div>
+                        <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
+                            Send test email
+                        </p>
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                            Delivers to a single address without changing
+                            campaign status or contacting subscribers.
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <input
+                            type="email"
+                            value={testForm.data.email}
+                            onChange={(e) =>
+                                testForm.setData('email', e.target.value)
+                            }
+                            placeholder="Optional email (default: you)"
+                            className="h-8 w-56 rounded-lg border border-zinc-200 bg-white px-3 text-xs text-zinc-950 outline-none focus:border-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:border-white"
+                        />
+                        <button
+                            type="submit"
+                            disabled={testForm.processing}
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-800 hover:border-zinc-300 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                        >
+                            <Mail className="size-3.5" />
+                            Send Test
+                        </button>
+                    </div>
+                </form>
+
+                {/* Rendered Email Template Preview */}
+                <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-950/60">
+                    <div className="mb-4 flex items-center justify-between gap-2">
+                        <p className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
+                            Email Template Preview
+                        </p>
+                        <div className="inline-flex items-center rounded-lg bg-zinc-200/70 p-0.5 text-xs dark:bg-zinc-800">
+                            <Link
+                                href={`/admin/newsletters/${campaign.id}?preview_locale=bn`}
+                                className={`rounded-md px-2.5 py-1 font-medium ${
+                                    campaign.preview_locale === 'bn'
+                                        ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-900 dark:text-white'
+                                        : 'text-zinc-500 dark:text-zinc-400'
+                                }`}
+                            >
+                                Bangla
+                            </Link>
+                            <Link
+                                href={`/admin/newsletters/${campaign.id}?preview_locale=en`}
+                                className={`rounded-md px-2.5 py-1 font-medium ${
+                                    campaign.preview_locale === 'en'
+                                        ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-900 dark:text-white'
+                                        : 'text-zinc-500 dark:text-zinc-400'
+                                }`}
+                            >
+                                English
+                            </Link>
                         </div>
                     </div>
+                    <iframe
+                        title="Rendered Email Preview"
+                        srcDoc={campaign.rendered_email_html}
+                        sandbox=""
+                        className="h-[520px] w-full rounded-xl border border-zinc-200 bg-white dark:border-zinc-800"
+                    />
                 </div>
             </div>
         </>

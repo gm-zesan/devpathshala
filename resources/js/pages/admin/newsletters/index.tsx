@@ -9,9 +9,10 @@ type CampaignRow = {
     id: number;
     subject: string;
     locale: string;
-    status: 'draft' | 'sending' | 'sent' | string;
+    status: string;
     recipients_count: number;
     sent_count: number;
+    failed_count?: number;
     sent_date: string | null;
     created_date: string | null;
 };
@@ -25,13 +26,17 @@ type PaginatedCampaigns = {
 };
 
 function statusDotClass(status: string): string {
-    if (status === 'sent') return 'bg-emerald-600';
-    if (status === 'sending') return 'bg-amber-600';
+    if (status === 'sent') return 'bg-[#16A34A]';
+    if (status === 'sending' || status === 'sent_with_errors')
+        return 'bg-[#D97706]';
+    if (status === 'failed') return 'bg-[#DC2626]';
     return 'bg-zinc-400';
 }
 
 function statusLabel(status: string): string {
     if (status === 'sent') return 'Sent';
+    if (status === 'sent_with_errors') return 'Sent with errors';
+    if (status === 'failed') return 'Failed';
     if (status === 'sending') return 'Sending';
     return 'Draft';
 }
@@ -193,7 +198,7 @@ export default function AdminNewslettersIndex({
                                             <td className="px-4 py-3.5 font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
                                                 {row.status === 'draft'
                                                     ? '—'
-                                                    : `${row.sent_count}/${row.recipients_count}`}
+                                                    : `${row.sent_count}/${row.recipients_count}${row.failed_count ? ` (${row.failed_count} failed)` : ''}`}
                                             </td>
                                             <td className="px-4 py-3.5 text-[13px] text-zinc-500 tabular-nums dark:text-zinc-400">
                                                 {row.sent_date ??
@@ -209,7 +214,9 @@ export default function AdminNewslettersIndex({
                                                     >
                                                         <Eye className="size-3.5" />
                                                     </Link>
-                                                    {row.status === 'draft' && (
+                                                    {(row.status === 'draft' ||
+                                                        row.status ===
+                                                            'failed') && (
                                                         <>
                                                             <Link
                                                                 href={`/admin/newsletters/${row.id}/edit`}
@@ -232,16 +239,21 @@ export default function AdminNewslettersIndex({
                                                             </button>
                                                         </>
                                                     )}
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            deleteCampaign(row)
-                                                        }
-                                                        aria-label={`Delete ${row.subject}`}
-                                                        className="inline-flex size-8 items-center justify-center rounded-md text-zinc-400 opacity-70 transition-colors group-hover:opacity-100 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 dark:hover:text-red-400"
-                                                    >
-                                                        <Trash2 className="size-3.5" />
-                                                    </button>
+                                                    {row.status !==
+                                                        'sending' && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                deleteCampaign(
+                                                                    row,
+                                                                )
+                                                            }
+                                                            aria-label={`Delete ${row.subject}`}
+                                                            className="inline-flex size-8 items-center justify-center rounded-md text-zinc-400 opacity-70 transition-colors group-hover:opacity-100 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                                                        >
+                                                            <Trash2 className="size-3.5" />
+                                                        </button>
+                                                    )}
                                                 </div>
                                             </td>
                                         </tr>

@@ -7,34 +7,43 @@ import type { SharedKbProps } from '@/types/kb';
 export function NewsletterSection() {
     const { props } = usePage<SharedKbProps>();
     const { t, localeUrl } = useLocale();
-    const [submittedState, setSubmittedState] = useState<
-        'subscribed' | 'already_subscribed' | null
-    >(null);
+    const [submittedState, setSubmittedState] = useState<string | null>(null);
+    const [rateLimitError, setRateLimitError] = useState<string | null>(null);
 
     const form = useForm({
         email: '',
         source: 'footer',
+        website: '',
     });
 
     const handleSubmit = (event: React.FormEvent) => {
         event.preventDefault();
         setSubmittedState(null);
+        setRateLimitError(null);
 
         form.post(localeUrl('/subscribe'), {
             preserveScroll: true,
             preserveState: true,
+            onHttpException: (response) => {
+                if (response.status === 429) {
+                    setRateLimitError(t('newsletter.rate_limited'));
+                    return false;
+                }
+            },
             onSuccess: (page) => {
                 const flash = page.props.flash as
                     | SharedKbProps['flash']
                     | undefined;
-                setSubmittedState(flash?.subscribeStatus ?? 'subscribed');
-                form.reset('email');
+                setSubmittedState(
+                    flash?.subscribeStatus ?? 'pending_confirmation',
+                );
+                form.reset('email', 'website');
             },
         });
     };
 
-    const activeStatus =
-        submittedState ?? props.flash?.subscribeStatus ?? null;
+    const activeStatus = submittedState ?? props.flash?.subscribeStatus ?? null;
+    const displayError = rateLimitError ?? form.errors.email;
 
     return (
         <div
@@ -64,13 +73,27 @@ export function NewsletterSection() {
                     noValidate
                     className="w-full lg:ml-auto lg:max-w-[440px]"
                 >
+                    {/* Honeypot field for bot filtering */}
+                    <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        value={form.data.website}
+                        onChange={(e) =>
+                            form.setData('website', e.target.value)
+                        }
+                        className="hidden"
+                    />
+
                     <label htmlFor="newsletter-email" className="sr-only">
                         {t('newsletter.email_label')}
                     </label>
 
                     <div
                         className={`flex items-center gap-2 rounded-xl border bg-zinc-50/70 p-1.5 transition-colors focus-within:bg-white dark:bg-zinc-900/60 dark:focus-within:bg-zinc-950 ${
-                            form.errors.email
+                            displayError
                                 ? 'border-[#DC2626] focus-within:border-[#DC2626]'
                                 : 'border-zinc-200 focus-within:border-zinc-950 dark:border-zinc-800 dark:focus-within:border-white'
                         }`}
@@ -87,9 +110,12 @@ export function NewsletterSection() {
                                 if (form.errors.email) {
                                     form.clearErrors('email');
                                 }
+                                if (rateLimitError) {
+                                    setRateLimitError(null);
+                                }
                             }}
                             placeholder={t('newsletter.placeholder')}
-                            aria-invalid={Boolean(form.errors.email)}
+                            aria-invalid={Boolean(displayError)}
                             className="h-9 min-w-0 flex-1 bg-transparent px-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 dark:text-white dark:placeholder:text-zinc-500"
                         />
 
@@ -107,16 +133,16 @@ export function NewsletterSection() {
                         </button>
                     </div>
 
-                    {form.errors.email && (
+                    {displayError && (
                         <p
                             role="alert"
                             className="mt-2.5 text-xs font-medium text-[#DC2626]"
                         >
-                            {form.errors.email}
+                            {displayError}
                         </p>
                     )}
 
-                    {!form.errors.email && activeStatus && (
+                    {!displayError && activeStatus && (
                         <p
                             role="status"
                             className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-zinc-900 dark:text-zinc-100"
@@ -133,7 +159,7 @@ export function NewsletterSection() {
                         </p>
                     )}
 
-                    {!form.errors.email && !activeStatus && (
+                    {!displayError && !activeStatus && (
                         <p className="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400">
                             {t('newsletter.privacy')}
                         </p>

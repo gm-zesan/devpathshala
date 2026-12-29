@@ -23,6 +23,7 @@ test('admin can view and filter newsletter subscribers', function (): void {
         'locale' => 'bn',
         'source' => 'footer',
         'subscribed_at' => now()->subDay(),
+        'confirmed_at' => now()->subDay(),
     ]);
 
     NewsletterSubscriber::query()->create([
@@ -30,6 +31,7 @@ test('admin can view and filter newsletter subscribers', function (): void {
         'locale' => 'en',
         'source' => 'footer',
         'subscribed_at' => now(),
+        'confirmed_at' => now(),
     ]);
 
     $this->actingAs($admin)
@@ -59,8 +61,9 @@ test('admin can export and delete newsletter subscribers', function (): void {
     $subscriber = NewsletterSubscriber::query()->create([
         'email' => 'export-me@example.com',
         'locale' => 'bn',
-        'source' => 'footer',
+        'source' => '=SUM(1,2)',
         'subscribed_at' => now(),
+        'confirmed_at' => now(),
     ]);
 
     $exportResponse = $this->actingAs($admin)
@@ -68,7 +71,11 @@ test('admin can export and delete newsletter subscribers', function (): void {
 
     $exportResponse->assertOk();
     expect((string) $exportResponse->headers->get('content-type'))->toContain('text/csv');
-    expect($exportResponse->streamedContent())->toContain('export-me@example.com');
+    $csv = $exportResponse->streamedContent();
+    expect($csv)->toContain('export-me@example.com')
+        ->and($csv)->toContain('Status')
+        ->and($csv)->toContain('Unsubscribed At')
+        ->and($csv)->toContain("'=SUM(1,2)");
 
     $this->actingAs($admin)
         ->delete("/admin/subscribers/{$subscriber->id}")

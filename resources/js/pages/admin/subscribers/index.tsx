@@ -1,12 +1,5 @@
 import { Head, router } from '@inertiajs/react';
-import {
-    Download,
-    Globe,
-    Mail,
-    Search,
-    Trash2,
-    Users,
-} from 'lucide-react';
+import { Download, Globe, Mail, Search, Trash2, Users } from 'lucide-react';
 import { useState } from 'react';
 import {
     AdminPagination,
@@ -18,6 +11,7 @@ type SubscriberRow = {
     email: string;
     locale: string;
     source: string;
+    status?: string;
     is_active: boolean;
     subscribed_at: string;
     subscribed_date: string;
@@ -37,14 +31,27 @@ const LOCALE_TABS: Array<{ value: string; label: string }> = [
     { value: 'en', label: 'English (en)' },
 ];
 
+const STATUS_TABS: Array<{ value: string; label: string }> = [
+    { value: '', label: 'All Statuses' },
+    { value: 'active', label: 'Active' },
+    { value: 'unsubscribed', label: 'Unsubscribed' },
+    { value: 'pending', label: 'Pending' },
+];
+
 export default function AdminSubscribersIndex({
     subscribers,
-    stats = { total: 0, bn: 0, en: 0 },
-    filters = { locale: '', q: '' },
+    stats = { total: 0, active: 0, unsubscribed: 0, bn: 0, en: 0 },
+    filters = { locale: '', status: '', q: '' },
 }: {
     subscribers: PaginatedSubscribers;
-    stats?: { total: number; bn: number; en: number };
-    filters?: { locale: string; q: string };
+    stats?: {
+        total: number;
+        active?: number;
+        unsubscribed?: number;
+        bn: number;
+        en: number;
+    };
+    filters?: { locale: string; status?: string; q: string };
 }) {
     const [q, setQ] = useState(filters.q);
     const [selectedIds, setSelectedIds] = useState<number[]>([]);
@@ -87,6 +94,7 @@ export default function AdminSubscribersIndex({
         const merged = { ...filters, ...next };
         const clean: Record<string, string> = {};
         if (merged.locale) clean.locale = merged.locale;
+        if (merged.status) clean.status = merged.status;
         if (merged.q) clean.q = merged.q;
         router.get('/admin/subscribers', clean, {
             preserveState: true,
@@ -122,7 +130,8 @@ export default function AdminSubscribersIndex({
                             Newsletter Subscribers ({stats.total})
                         </h1>
                         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                            Developers subscribed via the footer newsletter form.
+                            Developers subscribed via the footer newsletter
+                            form.
                         </p>
                     </div>
 
@@ -139,17 +148,20 @@ export default function AdminSubscribersIndex({
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                         <div className="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                            <span>Total Subscribers</span>
+                            <span>Active / Unsubscribed</span>
                             <Users className="size-4 text-zinc-400" />
                         </div>
                         <p className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
-                            {stats.total}
+                            {stats.active ?? stats.total}{' '}
+                            <span className="text-sm font-normal text-zinc-400">
+                                / {stats.unsubscribed ?? 0} unsub
+                            </span>
                         </p>
                     </div>
 
                     <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                         <div className="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                            <span>Bangla (bn)</span>
+                            <span>Bangla (bn) Active</span>
                             <Mail className="size-4 text-zinc-400" />
                         </div>
                         <p className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
@@ -159,7 +171,7 @@ export default function AdminSubscribersIndex({
 
                     <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                         <div className="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                            <span>English (en)</span>
+                            <span>English (en) Active</span>
                             <Globe className="size-4 text-zinc-400" />
                         </div>
                         <p className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
@@ -170,33 +182,65 @@ export default function AdminSubscribersIndex({
 
                 {/* Unified Linear Toolbar */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div
-                        role="tablist"
-                        aria-label="Filter by locale"
-                        className="inline-flex flex-wrap items-center rounded-lg bg-zinc-100/80 p-1 dark:bg-zinc-900"
-                    >
-                        {LOCALE_TABS.map((tab) => {
-                            const active = filters.locale === tab.value;
+                    <div className="flex flex-wrap items-center gap-2">
+                        <div
+                            role="tablist"
+                            aria-label="Filter by locale"
+                            className="inline-flex flex-wrap items-center rounded-lg bg-zinc-100/80 p-1 dark:bg-zinc-900"
+                        >
+                            {LOCALE_TABS.map((tab) => {
+                                const active = filters.locale === tab.value;
 
-                            return (
-                                <button
-                                    key={tab.value || 'all'}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={active}
-                                    onClick={() =>
-                                        applyFilter({ locale: tab.value })
-                                    }
-                                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150 ${
-                                        active
-                                            ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
-                                            : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
-                                    }`}
-                                >
-                                    {tab.label}
-                                </button>
-                            );
-                        })}
+                                return (
+                                    <button
+                                        key={tab.value || 'all'}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={active}
+                                        onClick={() =>
+                                            applyFilter({ locale: tab.value })
+                                        }
+                                        className={`rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150 ${
+                                            active
+                                                ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                                : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                                        }`}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        <div
+                            role="tablist"
+                            aria-label="Filter by status"
+                            className="inline-flex flex-wrap items-center rounded-lg bg-zinc-100/80 p-1 dark:bg-zinc-900"
+                        >
+                            {STATUS_TABS.map((tab) => {
+                                const active =
+                                    (filters.status ?? '') === tab.value;
+
+                                return (
+                                    <button
+                                        key={tab.value || 'all-status'}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={active}
+                                        onClick={() =>
+                                            applyFilter({ status: tab.value })
+                                        }
+                                        className={`rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150 ${
+                                            active
+                                                ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                                : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                                        }`}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </div>
 
                     <form
@@ -279,7 +323,9 @@ export default function AdminSubscribersIndex({
                                         <th className="px-4 py-3">Status</th>
                                         <th className="px-4 py-3">Locale</th>
                                         <th className="px-4 py-3">Source</th>
-                                        <th className="px-4 py-3">Subscribed</th>
+                                        <th className="px-4 py-3">
+                                            Subscribed
+                                        </th>
                                         <th className="px-4 py-3 text-right">
                                             Actions
                                         </th>
@@ -310,11 +356,20 @@ export default function AdminSubscribersIndex({
                                             <td className="px-4 py-3.5">
                                                 <span className="inline-flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300">
                                                     <span
-                                                        className={`size-1.5 rounded-full ${row.is_active ? 'bg-emerald-600' : 'bg-zinc-400'}`}
+                                                        className={`size-1.5 rounded-full ${
+                                                            row.status ===
+                                                            'pending'
+                                                                ? 'bg-[#D97706]'
+                                                                : row.is_active
+                                                                  ? 'bg-[#16A34A]'
+                                                                  : 'bg-zinc-400'
+                                                        }`}
                                                     />
-                                                    {row.is_active
-                                                        ? 'Active'
-                                                        : 'Unsubscribed'}
+                                                    {row.status === 'pending'
+                                                        ? 'Pending'
+                                                        : row.is_active
+                                                          ? 'Active'
+                                                          : 'Unsubscribed'}
                                                 </span>
                                             </td>
                                             <td className="px-4 py-3.5 font-mono text-xs text-zinc-600 dark:text-zinc-400">
