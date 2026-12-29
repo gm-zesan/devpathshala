@@ -1,11 +1,20 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CommandPalette } from '@/components/kb/command-palette';
+import { DevGridOverlay } from '@/components/kb/dev-grid-overlay';
 import { PublicFooter } from '@/components/kb/public-footer';
 import { PublicHeader } from '@/components/kb/public-header';
+import { useLocale } from '@/hooks/use-locale';
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
     const [searchOpen, setSearchOpen] = useState(false);
+    const { locale, t } = useLocale();
+
+    useEffect(() => {
+        if (typeof document !== 'undefined') {
+            document.documentElement.lang = locale;
+        }
+    }, [locale]);
 
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
@@ -15,7 +24,6 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             ) {
                 event.preventDefault();
                 setSearchOpen((prev) => !prev);
-
                 return;
             }
 
@@ -62,7 +70,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 href="#main-content"
                 className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
             >
-                মূল কনটেন্টে যাও
+                {t('nav.skip_to_content')}
             </a>
 
             <PublicHeader onOpenSearch={() => setSearchOpen(true)} />
@@ -77,6 +85,8 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 open={searchOpen}
                 onClose={() => setSearchOpen(false)}
             />
+
+            <DevGridOverlay />
         </div>
     );
 }

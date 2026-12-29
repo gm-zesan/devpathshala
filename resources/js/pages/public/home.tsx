@@ -1,21 +1,33 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRight, Cpu, GitCompare, Search, Terminal } from 'lucide-react';
-import { HeroCodePreview } from '@/components/kb/hero-code-preview';
+import { ArrowRight } from 'lucide-react';
+import { Container } from '@/components/kb/container';
+import { CurvedTopicCarousel } from '@/components/kb/curved-topic-carousel';
+import {
+    HeroEditorial,
+    type HeroStats,
+    type HeroTopicItem,
+} from '@/components/kb/hero-editorial';
 import { SeoHead } from '@/components/kb/seo-head';
-import { toBanglaDigits } from '@/components/kb/track-accent';
+import { useLocale } from '@/hooks/use-locale';
 import type { SeoProps, TrackSummary } from '@/types/kb';
 
 type LatestArticleItem = {
     slug: string;
+    locale?: 'bn' | 'en';
+    is_fallback?: boolean;
     track: string;
     track_bn: string;
+    track_label?: string;
     content_type: string;
     content_type_bn: string;
+    content_type_label?: string;
     category: string;
+    title?: string;
     title_bn: string;
     summary_bn: string;
     difficulty: string;
     difficulty_bn: string;
+    difficulty_label?: string;
     framework_version: string | null;
     read_time_min: number;
     url: string;
@@ -23,7 +35,10 @@ type LatestArticleItem = {
 
 type FeaturedTipItem = {
     slug: string;
+    locale?: 'bn' | 'en';
+    is_fallback?: boolean;
     category: string;
+    title?: string;
     title_bn: string;
     summary_bn: string;
     difficulty_bn: string;
@@ -32,324 +47,263 @@ type FeaturedTipItem = {
     url: string;
 };
 
-function TrackIcon({ slug }: { slug: string }) {
-    if (slug === 'laravel-rust') {
-        return <Terminal className="size-4" />;
-    }
-    if (slug === 'laravel-go') {
-        return <Cpu className="size-4" />;
-    }
-
-    return <GitCompare className="size-4" />;
-}
-
-function trackVersionLabel(slug: string): string {
-    if (slug === 'laravel-rust') {
-        return 'v0.7.0 ভেরিফায়েড';
-    }
-    if (slug === 'laravel-go') {
-        return 'Go 1.24 · Gin/GORM';
-    }
-
-    return 'ক্রস-স্ট্যাক তুলনা';
-}
-
 export default function Home({
     tracks = [],
     latestArticles = [],
     featuredTips = [],
     publicCount = 0,
+    heroStats,
+    heroTopics = [],
+    globeSeeds = [],
     seo,
 }: {
     tracks?: TrackSummary[];
     latestArticles?: LatestArticleItem[];
     featuredTips?: FeaturedTipItem[];
     publicCount?: number;
+    heroStats?: HeroStats;
+    heroTopics?: HeroTopicItem[];
+    globeSeeds?: string[];
     seo?: SeoProps;
 }) {
-    const openSearchModal = () => {
-        if (typeof window !== 'undefined') {
-            window.dispatchEvent(new CustomEvent('devpathshala:open-search'));
-        }
+    const { t, formatNumber, localeUrl } = useLocale();
+    const displayedArticles = latestArticles.slice(0, 6);
+    const resolvedStats: HeroStats = heroStats ?? {
+        guidesCount: publicCount,
+        quickTipsCount: featuredTips.length,
+        frameworkVersion: '0.7.0',
     };
 
     return (
         <>
             <SeoHead seo={seo} />
 
-            {/* Editorial + Interactive Hero */}
-            <section className="relative overflow-hidden border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-                {/* Subtle architectural dot grid with radial fade mask */}
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_40%,transparent_100%)] opacity-[0.04] dark:opacity-[0.06]"
-                    style={{
-                        backgroundImage:
-                            'radial-gradient(currentColor 1px, transparent 1px)',
-                        backgroundSize: '20px 20px',
-                    }}
-                />
+            <HeroEditorial
+                topics={heroTopics}
+                stats={resolvedStats}
+                globeSeeds={globeSeeds}
+            />
 
-                <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-6 py-20 lg:grid-cols-12 lg:py-24">
-                    {/* Left 6 cols */}
-                    <div className="lg:col-span-6">
-                        <p className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                            <span
-                                className="inline-block size-1.5 rounded-full bg-teal-600 dark:bg-teal-400"
-                                aria-hidden="true"
-                            />
-                            <span>বাংলা ডেভেলপার নলেজবেস</span>
-                            <span className="text-zinc-300 dark:text-zinc-700">
-                                ·
-                            </span>
-                            <span className="font-mono tabular-nums">
-                                {toBanglaDigits(publicCount)}টি গাইড
-                            </span>
-                        </p>
+            <CurvedTopicCarousel topics={heroTopics} />
 
-                        <h1 className="mt-4 text-4xl leading-[1.18] font-bold tracking-[-0.025em] text-zinc-950 lg:text-[46px] dark:text-white">
-                            Laravel PHP-এর অভিজ্ঞতায়{' '}
-                            <span className="text-teal-700 dark:text-teal-400">
-                                Rust
-                            </span>{' '}
-                            ও{' '}
-                            <span className="text-teal-700 dark:text-teal-400">
-                                Go
-                            </span>{' '}
-                            ব্যাকএন্ড শেখো
-                        </h1>
-
-                        <p className="mt-5 max-w-[54ch] text-[17px] leading-[1.7] text-zinc-600 dark:text-zinc-400">
-                            তোমার চেনা রাউটিং, মডেল, মাইগ্রেশন আর অথেনটিকেশনের সাথে
-                            তুলনা করে বাংলায় সাজানো হ্যান্ডবুক। প্রতিটি কোড অফিসিয়াল ডকস
-                            থেকে যাচাই করা।
-                        </p>
-
-                        <div className="mt-8 flex flex-wrap items-center gap-3">
+            {/* Tracks Overview */}
+            <section className="border-t border-zinc-200 dark:border-zinc-800">
+                <Container className="py-16 lg:py-24">
+                    <div className="mb-10 grid grid-cols-12 items-end gap-x-6 gap-y-4 lg:gap-x-8">
+                        <div className="col-span-12 sm:col-span-8">
+                            <h2 className="font-sans text-[28px] leading-[1.25] font-semibold tracking-[-0.03em] text-foreground">
+                                {t('tracks.section_title')}
+                            </h2>
+                            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                                {t('tracks.section_subtitle')}
+                            </p>
+                        </div>
+                        <div className="col-span-12 sm:col-span-4 sm:text-right">
                             <Link
-                                href="/laravel-rust/getting-started-with-laravel-rust"
-                                className="inline-flex h-11 items-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-medium text-white shadow-xs transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-90 dark:bg-white dark:text-zinc-950"
+                                href={localeUrl('/search')}
+                                className="text-sm font-medium text-primary hover:underline"
                             >
-                                <span>শেখা শুরু করো</span>
-                                <ArrowRight className="size-4" />
+                                {t('tracks.search_all')} →
                             </Link>
-                            <a
-                                href="#tracks-showcase"
-                                className="inline-flex h-11 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-700 transition-colors duration-150 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
-                            >
-                                সব ট্র্যাক দেখো
-                            </a>
-                            <button
-                                type="button"
-                                onClick={openSearchModal}
-                                aria-label="কুইক সার্চ খুলুন"
-                                className="inline-flex h-11 items-center gap-2 rounded-lg border border-zinc-200/80 bg-zinc-50 px-3.5 text-sm text-zinc-500 transition-colors duration-150 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
-                            >
-                                <Search className="size-3.5" />
-                                <kbd className="font-mono text-xs text-zinc-600 dark:text-zinc-300">
-                                    ⌘K
-                                </kbd>
-                            </button>
                         </div>
                     </div>
 
-                    {/* Right 6 cols: Interactive DeshCourier Code Preview Card */}
-                    <div className="min-w-0 lg:col-span-6">
-                        <HeroCodePreview />
-                    </div>
-                </div>
-            </section>
+                    <div className="grid grid-cols-12 gap-6 lg:gap-8">
+                        {tracks.map((track) => {
+                            const percent =
+                                track.total_count > 0
+                                    ? Math.round(
+                                          (track.verified_count /
+                                              track.total_count) *
+                                              100,
+                                      )
+                                    : 0;
+                            const trackTitle = track.title ?? track.title_bn;
+                            const trackDesc =
+                                track.description ?? track.description_bn;
 
-            {/* Tracks Showcase (2-Column Bento with Double-Bezel Framing) */}
-            <section
-                id="tracks-showcase"
-                className="mx-auto max-w-[1280px] px-6 pt-16 pb-20 lg:pt-20"
-            >
-                <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                    <div>
-                        <h2 className="text-2xl leading-[1.25] font-semibold tracking-tight text-zinc-950 dark:text-white">
-                            লার্নিং ট্র্যাকসমূহ
-                        </h2>
-                        <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-                            ধাপে ধাপে সাজানো কারিকুলাম, প্রতিটি মডিউলের অগ্রগতি ও তুলনামূলক
-                            উদাহরণসহ।
-                        </p>
-                    </div>
-                    <Link
-                        href="/search"
-                        className="group inline-flex items-center gap-1 text-sm font-medium text-teal-700 transition-colors hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
-                    >
-                        <span>সব কনটেন্ট খুঁজুন</span>
-                        <ArrowRight className="size-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5" />
-                    </Link>
-                </div>
-
-                <div className="grid gap-6 md:grid-cols-2">
-                    {tracks.map((track, idx) => {
-                        const percent =
-                            track.total_count > 0
-                                ? Math.round(
-                                      (track.verified_count /
-                                          track.total_count) *
-                                          100,
-                                  )
-                                : 0;
-                        const spanWide =
-                            tracks.length === 3 && idx === tracks.length - 1;
-
-                        return (
-                            <Link
-                                key={track.slug}
-                                href={track.url}
-                                className={`group block rounded-2xl border border-zinc-200/80 bg-zinc-50/80 p-1.5 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700 ${
-                                    spanWide ? 'md:col-span-2' : ''
-                                }`}
-                            >
-                                <div className="flex h-full flex-col justify-between rounded-xl border border-zinc-200/90 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+                            return (
+                                <Link
+                                    key={track.slug}
+                                    href={track.url}
+                                    className="group col-span-12 flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-6 shadow-none transition-colors hover:border-zinc-300 md:col-span-4 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                                >
                                     <div>
-                                        <div className="flex items-start justify-between gap-4">
-                                            <div className="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100">
-                                                <TrackIcon slug={track.slug} />
-                                            </div>
-
-                                            <div className="text-right font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                                                <span>
-                                                    {trackVersionLabel(
-                                                        track.slug,
-                                                    )}
-                                                </span>
-                                                <span className="mx-1.5 text-zinc-300 dark:text-zinc-700">
-                                                    ·
-                                                </span>
-                                                <span>
-                                                    {toBanglaDigits(
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+                                                {t('tracks.modules_count', {
+                                                    count: formatNumber(
                                                         track.module_count,
-                                                    )}{' '}
-                                                    মডিউল
-                                                </span>
-                                            </div>
+                                                    ),
+                                                })}
+                                            </span>
+                                            <span className="font-mono text-xs font-medium text-foreground tabular-nums">
+                                                {t('tracks.ready_ratio', {
+                                                    verified: formatNumber(
+                                                        track.verified_count,
+                                                    ),
+                                                    total: formatNumber(
+                                                        track.total_count,
+                                                    ),
+                                                })}
+                                            </span>
                                         </div>
-
-                                        <h3 className="mt-4 text-xl font-semibold tracking-tight text-zinc-950 transition-colors group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-400">
-                                            {track.title_bn}
+                                        <h3 className="mt-4 text-xl font-semibold text-foreground group-hover:text-primary">
+                                            {trackTitle}
                                         </h3>
-                                        <p className="mt-2 max-w-[60ch] text-sm leading-[1.7] text-zinc-600 dark:text-zinc-400">
-                                            {track.description_bn}
-                                        </p>
+                                        {trackDesc && (
+                                            <p className="mt-2 text-sm leading-[1.7] text-muted-foreground">
+                                                {trackDesc}
+                                            </p>
+                                        )}
                                     </div>
 
                                     <div className="mt-6">
-                                        <div className="mb-2 flex items-center justify-between text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                                            <span>অগ্রগতি</span>
-                                            <span className="font-mono font-medium text-zinc-800 dark:text-zinc-200">
-                                                {toBanglaDigits(
-                                                    track.verified_count,
-                                                )}
-                                                /
-                                                {toBanglaDigits(
-                                                    track.total_count,
-                                                )}{' '}
-                                                গাইড
-                                            </span>
-                                        </div>
                                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                             <div
-                                                className="h-full rounded-full bg-teal-600 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] dark:bg-teal-400"
-                                                style={{
-                                                    width: `${percent}%`,
-                                                }}
+                                                className="h-full rounded-full bg-zinc-950 transition-all dark:bg-white"
+                                                style={{ width: `${percent}%` }}
                                             />
                                         </div>
-                                        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 dark:text-teal-400">
-                                            <span>কারিকুলাম দেখো</span>
-                                            <ArrowRight className="size-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5" />
+                                        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                                            <span>
+                                                {t('tracks.view_curriculum')}
+                                            </span>
+                                            <ArrowRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                                         </span>
                                     </div>
-                                </div>
-                            </Link>
-                        );
-                    })}
-                </div>
+                                </Link>
+                            );
+                        })}
+                    </div>
+                </Container>
             </section>
 
-            {/* Latest Verified Guides (Editorial Index List) */}
-            <section className="border-t border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-                <div className="mx-auto max-w-[1280px] px-6 py-16 lg:py-20">
-                    <div className="mb-6 flex items-end justify-between gap-4">
-                        <div>
-                            <h2 className="text-2xl leading-[1.25] font-semibold tracking-tight text-zinc-950 dark:text-white">
-                                নতুন ভেরিফায়েড গাইড
+            {/* Latest Verified Guides */}
+            <section className="border-t border-border bg-white dark:bg-zinc-950">
+                <Container className="py-16 lg:py-24">
+                    <div className="mb-10 grid grid-cols-12 items-end gap-x-6 gap-y-4 lg:gap-x-8">
+                        <div className="col-span-12 sm:col-span-8">
+                            <h2 className="font-sans text-[28px] leading-[1.25] font-semibold tracking-[-0.03em] text-foreground">
+                                {t('guides.section_title')}
                             </h2>
-                            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                                PHP, Rust ও Go তুলনামূলক কোড এবং প্রোডাকশন নোটসহ
-                                পূর্ণাঙ্গ গাইড।
+                            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                                {t('guides.section_subtitle')}
                             </p>
                         </div>
-                        <Link
-                            href="/tracks/laravel-rust"
-                            className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
-                        >
-                            <span>সব গাইড</span>
-                            <ArrowRight className="size-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5" />
-                        </Link>
+                        <div className="col-span-12 sm:col-span-4 sm:text-right">
+                            <Link
+                                href={localeUrl('/tracks/laravel-rust')}
+                                className="shrink-0 text-sm font-medium text-primary hover:underline"
+                            >
+                                {t('guides.all_guides')} →
+                            </Link>
+                        </div>
                     </div>
 
                     <div className="divide-y divide-zinc-200/70 border-y border-zinc-200/70 dark:divide-zinc-800 dark:border-zinc-800">
-                        {latestArticles.map((article) => (
+                        {displayedArticles.map((article) => (
                             <Link
                                 key={article.slug}
                                 href={article.url}
-                                className="group -mx-3 flex flex-col gap-2 rounded-lg px-3 py-4 transition-colors duration-150 hover:bg-zinc-50/90 sm:flex-row sm:items-center sm:justify-between sm:gap-6 dark:hover:bg-zinc-900/50"
+                                className="group flex flex-col gap-2 py-4 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                             >
                                 <div className="min-w-0 flex-1">
-                                    <h3 className="text-base leading-snug font-semibold text-zinc-950 transition-colors group-hover:text-teal-700 dark:text-zinc-100 dark:group-hover:text-teal-400">
-                                        {article.title_bn}
-                                    </h3>
+                                    <div className="flex items-baseline gap-2">
+                                        <h3 className="text-base leading-snug font-semibold text-zinc-950 transition-colors group-hover:text-primary dark:text-zinc-100">
+                                            {article.title ?? article.title_bn}
+                                        </h3>
+                                        {article.is_fallback && (
+                                            <span className="shrink-0 font-mono text-[10px] text-zinc-400">
+                                                {t('sidebar.bangla_badge')}
+                                            </span>
+                                        )}
+                                    </div>
                                     <p className="mt-1 line-clamp-1 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                                         {article.summary_bn}
                                     </p>
                                 </div>
 
                                 <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                                    <span>{article.content_type_bn}</span>
+                                    <span>
+                                        {article.track_label ??
+                                            article.track_bn}
+                                    </span>
+                                    <span>
+                                        {article.content_type_label ??
+                                            article.content_type_bn}
+                                    </span>
                                     {article.framework_version && (
                                         <span className="font-mono">
                                             v{article.framework_version}
                                         </span>
                                     )}
-                                    <span>{article.difficulty_bn}</span>
-                                    <span className="font-mono">
-                                        {toBanglaDigits(article.read_time_min)}{' '}
-                                        মিনিট
+                                    <span>
+                                        {article.difficulty_label ??
+                                            article.difficulty_bn}
                                     </span>
-                                    <ArrowRight className="hidden size-3.5 text-zinc-400 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:text-teal-700 sm:inline dark:group-hover:text-teal-400" />
+                                    <span className="font-mono">
+                                        {t('article.min_short', {
+                                            minutes: formatNumber(
+                                                article.read_time_min,
+                                            ),
+                                        })}
+                                    </span>
                                 </div>
                             </Link>
                         ))}
                     </div>
-                </div>
+                </Container>
             </section>
 
-            {/* Quick Tips Preview (Editorial Index List) */}
-            <section className="border-t border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-                <div className="mx-auto max-w-[1280px] px-6 py-16 lg:py-20">
-                    <div className="mb-6 flex items-end justify-between gap-4">
-                        <div>
-                            <h2 className="text-2xl leading-[1.25] font-semibold tracking-tight text-zinc-950 dark:text-white">
-                                Quick Tips: ২ মিনিটে কার্যকর সমাধান
+            {/* Single Quiet Mono Contrast Feature Block */}
+            <section className="border-t border-zinc-200 bg-zinc-950 text-white dark:border-zinc-800 dark:bg-zinc-900">
+                <Container className="py-16 lg:py-24">
+                    <div className="grid grid-cols-12 items-center gap-x-6 gap-y-8 lg:gap-x-8">
+                        <div className="col-span-12 lg:col-span-8">
+                            <p className="font-mono text-xs tracking-wider text-zinc-400 uppercase">
+                                {t('feature.eyebrow')}
+                            </p>
+                            <h2 className="mt-3 font-sans text-3xl leading-[1.2] font-semibold tracking-[-0.03em] text-white sm:text-4xl">
+                                {t('feature.title')}
                             </h2>
-                            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                                দৈনন্দিন কোডিং, মাইগ্রেশন, রাউটিং ও টেস্টিংয়ের সাধারণ
-                                ভুল এড়ানোর শর্ট নোট।
+                            <p className="mt-3 max-w-2xl text-[15.5px] leading-[1.75] text-zinc-300">
+                                {t('feature.body')}
                             </p>
                         </div>
-                        <Link
-                            href="/tips"
-                            className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
-                        >
-                            <span>সব টিপস দেখো</span>
-                            <ArrowRight className="size-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5" />
-                        </Link>
+                        <div className="col-span-12 lg:col-span-4 lg:flex lg:justify-end">
+                            <Link
+                                href={localeUrl('/tracks/laravel-rust')}
+                                className="group inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-medium text-zinc-950 transition-opacity hover:opacity-90"
+                            >
+                                <span>{t('feature.cta')}</span>
+                                <ArrowRight className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5" />
+                            </Link>
+                        </div>
+                    </div>
+                </Container>
+            </section>
+
+            {/* Quick Tips Preview */}
+            <section className="border-t border-border bg-white dark:bg-zinc-950">
+                <Container className="py-16 lg:py-24">
+                    <div className="mb-10 grid grid-cols-12 items-end gap-x-6 gap-y-4 lg:gap-x-8">
+                        <div className="col-span-12 sm:col-span-8">
+                            <h2 className="font-sans text-[28px] leading-[1.25] font-semibold tracking-[-0.03em] text-foreground">
+                                {t('tips.section_title')}
+                            </h2>
+                            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                                {t('tips.section_subtitle')}
+                            </p>
+                        </div>
+                        <div className="col-span-12 sm:col-span-4 sm:text-right">
+                            <Link
+                                href={localeUrl('/tips')}
+                                className="shrink-0 text-sm font-medium text-primary hover:underline"
+                            >
+                                {t('tips.all_tips')} →
+                            </Link>
+                        </div>
                     </div>
 
                     <div className="divide-y divide-zinc-200/70 border-y border-zinc-200/70 dark:divide-zinc-800 dark:border-zinc-800">
@@ -357,12 +311,19 @@ export default function Home({
                             <Link
                                 key={tip.slug}
                                 href={tip.url}
-                                className="group -mx-3 flex flex-col gap-1.5 rounded-lg px-3 py-4 transition-colors duration-150 hover:bg-zinc-50/90 sm:flex-row sm:items-center sm:justify-between sm:gap-6 dark:hover:bg-zinc-900/50"
+                                className="group flex flex-col gap-1.5 py-4 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                             >
                                 <div className="min-w-0 flex-1">
-                                    <h3 className="text-base leading-snug font-semibold text-zinc-950 transition-colors group-hover:text-teal-700 dark:text-zinc-100 dark:group-hover:text-teal-400">
-                                        {tip.title_bn}
-                                    </h3>
+                                    <div className="flex items-baseline gap-2">
+                                        <h3 className="text-base leading-snug font-semibold text-zinc-950 transition-colors group-hover:text-primary dark:text-zinc-100">
+                                            {tip.title ?? tip.title_bn}
+                                        </h3>
+                                        {tip.is_fallback && (
+                                            <span className="shrink-0 font-mono text-[10px] text-zinc-400">
+                                                {t('sidebar.bangla_badge')}
+                                            </span>
+                                        )}
+                                    </div>
                                     <p className="mt-1 line-clamp-1 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                                         {tip.summary_bn}
                                     </p>
@@ -373,14 +334,17 @@ export default function Home({
                                         {tip.category}
                                     </span>
                                     <span className="font-mono">
-                                        {toBanglaDigits(tip.read_time_min)} মি.
+                                        {t('article.min_short', {
+                                            minutes: formatNumber(
+                                                tip.read_time_min,
+                                            ),
+                                        })}
                                     </span>
-                                    <ArrowRight className="hidden size-3.5 text-zinc-400 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:text-teal-700 sm:inline dark:group-hover:text-teal-400" />
                                 </div>
                             </Link>
                         ))}
                     </div>
-                </div>
+                </Container>
             </section>
         </>
     );

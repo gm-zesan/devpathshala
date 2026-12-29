@@ -103,18 +103,24 @@ class SyncKnowledgeBase
             }
         }
 
-        /** @var array<string, Article> $existingBySlug */
-        $existingBySlug = Article::query()->get()->keyBy('slug')->all();
+        /** @var array<string, Article> $existingByLocaleSlug */
+        $existingByLocaleSlug = Article::query()
+            ->get()
+            ->keyBy(fn (Article $a): string => ($a->locale ?: 'bn').':'.$a->slug)
+            ->all();
 
         $articleLookup = [];
         foreach ($parsedArticles as $parsed) {
-            $existing = $existingBySlug[$parsed->slug] ?? null;
+            $compositeKey = "{$parsed->locale}:{$parsed->slug}";
+            $existing = $existingByLocaleSlug[$compositeKey] ?? null;
             $effectiveStatus = ($existing !== null ? $existing->admin_status_override : null) ?? $parsed->status;
-            $articleLookup[$parsed->slug] = [
-                'track' => $parsed->track->value,
-                'content_type' => $parsed->contentType->value,
-                'is_public' => $effectiveStatus->isPublic(),
-            ];
+            if (! isset($articleLookup[$parsed->slug]) || $parsed->locale === 'bn') {
+                $articleLookup[$parsed->slug] = [
+                    'track' => $parsed->track->value,
+                    'content_type' => $parsed->contentType->value,
+                    'is_public' => $effectiveStatus->isPublic(),
+                ];
+            }
         }
 
         $createdCount = 0;
@@ -124,7 +130,8 @@ class SyncKnowledgeBase
 
         if ($dryRun) {
             foreach ($parsedArticles as $parsed) {
-                $existing = $existingBySlug[$parsed->slug] ?? null;
+                $compositeKey = "{$parsed->locale}:{$parsed->slug}";
+                $existing = $existingByLocaleSlug[$compositeKey] ?? null;
                 if ($existing === null) {
                     $createdCount++;
                 } elseif ($force || $existing->content_hash !== $parsed->contentHash) {
@@ -154,7 +161,7 @@ class SyncKnowledgeBase
         /** @var SyncRun $syncRun */
         $syncRun = DB::transaction(function () use (
             $parsedArticles,
-            $existingBySlug,
+            $existingByLocaleSlug,
             $articleLookup,
             $quickTipOrderMap,
             $tracksData,
@@ -177,11 +184,14 @@ class SyncKnowledgeBase
 
             foreach ($parsedArticles as $parsed) {
                 $syncedPaths[$parsed->sourcePath] = true;
-                $existing = $existingBySlug[$parsed->slug] ?? null;
+                $compositeKey = "{$parsed->locale}:{$parsed->slug}";
+                $existing = $existingByLocaleSlug[$compositeKey] ?? null;
 
                 if ($existing !== null && ! $force && $existing->content_hash === $parsed->contentHash) {
                     $unchangedCount++;
-                    $syncedArticlesBySlug[$parsed->slug] = $existing;
+                    if (! isset($syncedArticlesBySlug[$parsed->slug]) || $parsed->locale === 'bn') {
+                        $syncedArticlesBySlug[$parsed->slug] = $existing;
+                    }
 
                     continue;
                 }
@@ -190,6 +200,7 @@ class SyncKnowledgeBase
                     markdownBody: $parsed->markdownBody,
                     articleLookup: $articleLookup,
                     sourcePath: $parsed->sourcePath,
+                    locale: $parsed->locale,
                 );
 
                 foreach ($rendered->warnings as $renderWarning) {
@@ -198,6 +209,8 @@ class SyncKnowledgeBase
 
                 $attributes = [
                     'slug' => $parsed->slug,
+                    'locale' => $parsed->locale,
+                    'translation_key' => $parsed->translationKey,
                     'source_path' => $parsed->sourcePath,
                     'track' => $parsed->track,
                     'content_type' => $parsed->contentType,
@@ -238,7 +251,9 @@ class SyncKnowledgeBase
                 $this->syncArticleSources($article, $parsed->sources);
                 $this->syncArticleTags($article, $parsed->tags);
 
-                $syncedArticlesBySlug[$parsed->slug] = $article;
+                if (! isset($syncedArticlesBySlug[$parsed->slug]) || $parsed->locale === 'bn') {
+                    $syncedArticlesBySlug[$parsed->slug] = $article;
+                }
             }
 
             // Handle removed files
@@ -347,10 +362,12 @@ class SyncKnowledgeBase
     private function syncCurriculum(array $tracksData, array $navigationData, array $articlesBySlug): void
     {
         $trackDescriptions = [];
+        $trackDescriptionsEn = [];
         foreach ($tracksData['tracks'] ?? [] as $trackMeta) {
             $slug = (string) ($trackMeta['slug'] ?? '');
             if ($slug !== '') {
                 $trackDescriptions[$slug] = $trackMeta['description_bn'] ?? null;
+                $trackDescriptionsEn[$slug] = $trackMeta['description_en'] ?? null;
             }
         }
 
@@ -363,6 +380,7 @@ class SyncKnowledgeBase
                 'title_en' => (string) $trackEntry['title_en'],
                 'title_bn' => (string) $trackEntry['title_bn'],
                 'description_bn' => $trackDescriptions[$trackSlug] ?? $trackModel->description_bn,
+                'description_en' => $trackDescriptionsEn[$trackSlug] ?? $trackModel->description_en,
                 'sort_order' => $isNewTrack ? (int) ($trackEntry['order'] ?? 0) : $trackModel->sort_order,
                 'is_visible' => $isNewTrack ? true : $trackModel->is_visible,
             ]);

@@ -17,6 +17,8 @@ use Illuminate\Support\Carbon;
 /**
  * @property int $id
  * @property string $slug
+ * @property string $locale
+ * @property string $translation_key
  * @property string $source_path
  * @property TrackEnum $track
  * @property ContentType $content_type
@@ -52,6 +54,8 @@ class Article extends Model
 {
     protected $fillable = [
         'slug',
+        'locale',
+        'translation_key',
         'source_path',
         'track',
         'content_type',
@@ -169,6 +173,15 @@ class Article extends Model
         return $query->where('content_type', ContentType::QuickTip->value);
     }
 
+    /**
+     * @param  Builder<Article>  $query
+     * @return Builder<Article>
+     */
+    public function scopeForLocale(Builder $query, string $locale): Builder
+    {
+        return $query->where('locale', $locale);
+    }
+
     public function effectiveStatus(): ArticleStatus
     {
         return $this->admin_status_override ?? $this->status;
@@ -179,12 +192,15 @@ class Article extends Model
         return $this->effectiveStatus()->isPublic();
     }
 
-    public function publicUrl(): string
+    public function publicUrl(?string $locale = null): string
     {
+        $resolvedLocale = $locale ?? $this->locale ?? 'bn';
+        $prefix = $resolvedLocale === 'en' ? '/en' : '';
+
         if ($this->content_type->isQuickTip()) {
-            return '/tips/'.$this->slug;
+            return $prefix.'/tips/'.$this->slug;
         }
 
-        return '/'.$this->track->value.'/'.$this->slug;
+        return $prefix.'/'.$this->track->value.'/'.$this->slug;
     }
 }

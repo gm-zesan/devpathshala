@@ -13,6 +13,7 @@ import {
     Settings,
     Sun,
 } from 'lucide-react';
+import AppLogoIcon from '@/components/app-logo-icon';
 import { NavUser } from '@/components/nav-user';
 import {
     Sidebar,
@@ -163,8 +164,8 @@ export function AppSidebar() {
                                 tooltip={{ children: 'DevPathshala Admin' }}
                             >
                                 <Link href={homeHref} prefetch>
-                                    <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-teal-700 font-mono text-[11px] font-semibold text-white dark:bg-teal-400 dark:text-zinc-950">
-                                        DP
+                                    <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">
+                                        <AppLogoIcon className="size-4" />
                                     </div>
                                     <div className="ml-1 flex min-w-0 flex-1 items-center gap-1.5 text-left group-data-[collapsible=icon]:hidden">
                                         <span className="truncate text-[13.5px] font-semibold tracking-tight text-zinc-950 dark:text-white">

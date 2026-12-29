@@ -192,7 +192,7 @@ export function AdminCommandDialog({
         }
         if (item.id === 'nav-sync') {
             return (
-                <RefreshCw className="size-4 text-teal-600 dark:text-teal-400" />
+                <RefreshCw className="size-4 text-zinc-500 dark:text-zinc-400" />
             );
         }
         if (item.id === 'nav-preview') {
@@ -209,7 +209,7 @@ export function AdminCommandDialog({
         }
         if (item.kind === 'track') {
             return (
-                <Compass className="size-4 text-teal-600 dark:text-teal-400" />
+                <Compass className="size-4 text-zinc-500 dark:text-zinc-400" />
             );
         }
 

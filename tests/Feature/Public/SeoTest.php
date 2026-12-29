@@ -19,9 +19,10 @@ it('generates sitemap with public urls only and serves robots.txt', function ():
         ->toContain('/laravel-go/laravel-go-vs-laravel-php')
         ->toContain('/tips/tip-which-laravel');
 
-    // Draft override excludes URL from sitemap after cache invalidation
-    $article = Article::query()->where('slug', 'routing-for-laravel-developers')->firstOrFail();
-    $article->update(['admin_status_override' => ArticleStatus::Draft]);
+    // Draft override excludes URLs from sitemap after cache invalidation
+    Article::query()
+        ->where('slug', 'routing-for-laravel-developers')
+        ->update(['admin_status_override' => ArticleStatus::Draft]);
     app(InvalidateKbCache::class)->execute();
 
     $updatedSitemap = $this->get(route('sitemap'))->assertOk()->getContent();

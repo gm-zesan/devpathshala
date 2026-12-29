@@ -21,6 +21,8 @@ final readonly class ParsedArticle
     public function __construct(
         public string $id,
         public string $slug,
+        public string $locale,
+        public string $translationKey,
         public string $sourcePath,
         public string $folderType,
         public string $filenameSlug,

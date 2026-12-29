@@ -18,6 +18,7 @@ class SearchController extends Controller
 {
     public function index(SearchRequest $request, SearchService $search, SeoService $seo): Response
     {
+        $locale = app()->getLocale() === 'en' ? 'en' : 'bn';
         $validated = $request->validated();
         $query = trim((string) ($validated['q'] ?? ''));
 
@@ -26,6 +27,7 @@ class SearchController extends Controller
             'track' => $validated['track'] ?? null,
             'content_type' => $validated['content_type'] ?? null,
             'difficulty' => $validated['difficulty'] ?? null,
+            'locale' => $locale,
         ]);
 
         return Inertia::render('public/search', [
@@ -39,7 +41,7 @@ class SearchController extends Controller
             'filterOptions' => [
                 'tracks' => collect(Track::cases())->map(fn (Track $t): array => [
                     'value' => $t->value,
-                    'label' => $t->labelBn(),
+                    'label' => $t->labelFor($locale),
                 ])->all(),
                 'contentTypes' => collect([
                     ContentType::StartHere,
@@ -51,19 +53,20 @@ class SearchController extends Controller
                     ContentType::QuickTip,
                 ])->map(fn (ContentType $c): array => [
                     'value' => $c->value,
-                    'label' => $c->labelBn(),
+                    'label' => $c->labelFor($locale),
                 ])->all(),
                 'difficulties' => collect(Difficulty::cases())->map(fn (Difficulty $d): array => [
                     'value' => $d->value,
-                    'label' => $d->labelBn(),
+                    'label' => $d->labelFor($locale),
                 ])->all(),
             ],
-            'seo' => $seo->forSearch($query)->toArray(),
+            'seo' => $seo->forSearch($query, $locale)->toArray(),
         ]);
     }
 
     public function suggest(SearchRequest $request, SearchService $search): JsonResponse
     {
+        $locale = app()->getLocale() === 'en' ? 'en' : 'bn';
         $validated = $request->validated();
         $query = trim((string) ($validated['q'] ?? ''));
 
@@ -72,7 +75,7 @@ class SearchController extends Controller
         }
 
         return response()->json([
-            'results' => $search->suggestions($query, 8),
+            'results' => $search->suggestions($query, $locale, 8),
         ]);
     }
 }

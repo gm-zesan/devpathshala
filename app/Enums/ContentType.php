@@ -51,4 +51,32 @@ enum ContentType: string
             self::Troubleshooting => 'সমস্যা সমাধান',
         };
     }
+
+    public function labelEn(): string
+    {
+        return match ($this) {
+            self::StartHere => 'Start Here',
+            self::Guide => 'Guide',
+            self::ProjectTutorial => 'Project Tutorial',
+            self::ProjectIdeas => 'Project Ideas',
+            self::Comparison => 'Comparison',
+            self::QuickTip => 'Quick Tip',
+            self::Benchmark => 'Benchmark',
+            self::CheatSheet => 'Cheat Sheet',
+            self::CliReference => 'CLI Reference',
+            self::DocsMap => 'Docs Map',
+            self::Faq => 'FAQ',
+            self::UpgradeGuide => 'Upgrade Guide',
+            self::MigrationGuide => 'Migration Guide',
+            self::Explainer => 'Explainer',
+            self::Reference => 'Reference',
+            self::NewsRelease => 'News & Releases',
+            self::Troubleshooting => 'Troubleshooting',
+        };
+    }
+
+    public function labelFor(string $locale): string
+    {
+        return $locale === 'en' ? $this->labelEn() : $this->labelBn();
+    }
 }

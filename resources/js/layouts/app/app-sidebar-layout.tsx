@@ -50,7 +50,7 @@ export default function AppSidebarLayout({
                         <div className="mx-auto w-full max-w-6xl px-4 pt-5 sm:px-6 lg:px-8">
                             <div
                                 role="status"
-                                className="rounded-lg border border-teal-200 bg-teal-50/70 px-4 py-3 text-sm font-medium text-teal-800 dark:border-teal-900/60 dark:bg-teal-950/40 dark:text-teal-300"
+                                className="rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
                             >
                                 {props.flash.success}
                             </div>

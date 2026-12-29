@@ -1,16 +1,21 @@
 import { Link, router } from '@inertiajs/react';
 import { Clock, Lock, Search, X } from 'lucide-react';
 import { useState } from 'react';
+import { Container } from '@/components/kb/container';
 import { SeoHead } from '@/components/kb/seo-head';
-import { toBanglaDigits } from '@/components/kb/track-accent';
+import { useLocale } from '@/hooks/use-locale';
 import type { SeoProps } from '@/types/kb';
 
 type TipCardItem = {
     slug: string;
+    locale?: 'bn' | 'en';
+    is_fallback?: boolean;
     category: string;
     category_label: string;
     difficulty: string;
     difficulty_bn: string;
+    difficulty_label?: string;
+    title?: string;
     title_bn: string;
     title_en: string;
     summary_bn: string;
@@ -28,6 +33,7 @@ type CategoryOption = {
 
 type DifficultyOption = {
     value: string;
+    label?: string;
     label_bn: string;
 };
 
@@ -66,7 +72,9 @@ export default function TipsIndex({
     };
     seo?: SeoProps;
 }) {
+    const { t, formatNumber, localeUrl } = useLocale();
     const [searchText, setSearchText] = useState(filters.q);
+    const tipsBaseUrl = localeUrl('/tips');
 
     const applyFilters = (next: Partial<typeof filters>) => {
         const merged = { ...filters, ...next };
@@ -84,7 +92,7 @@ export default function TipsIndex({
             clean.q = merged.q;
         }
 
-        router.get('/tips', clean, {
+        router.get(tipsBaseUrl, clean, {
             preserveState: true,
             preserveScroll: true,
             replace: true,
@@ -99,224 +107,255 @@ export default function TipsIndex({
         <>
             <SeoHead seo={seo} />
 
-            <main className="mx-auto max-w-[1280px] px-6 py-10 lg:py-14">
-                <header className="max-w-3xl border-b border-border pb-6">
-                    <p className="font-mono text-xs text-primary">
-                        {toBanglaDigits(totalVerifiedCount)}টি ভেরিফায়েড Quick
-                        Tips
-                    </p>
-                    <h1 className="mt-2 text-3xl leading-[1.25] font-semibold text-foreground">
-                        Quick Tips হাব
-                    </h1>
-                    <p className="mt-2 text-base leading-[1.75] text-muted-foreground">
-                        Laravel Rust ডেভেলপমেন্টের বাস্তব সমস্যার দ্রুত সমাধান, কমান্ড ও
-                        গটচা নোট। ক্যাটাগরি, স্তর বা ট্যাগ দিয়ে ফিল্টার করো।
-                    </p>
-                </header>
+            <main>
+                <Container className="py-16 lg:py-24">
+                    <header className="max-w-3xl border-b border-border pb-6">
+                        <p className="font-mono text-xs text-primary">
+                            {t('tips.verified_count', {
+                                count: formatNumber(totalVerifiedCount),
+                            })}
+                        </p>
+                        <h1 className="mt-2 font-sans text-[36px] leading-[1.2] font-semibold tracking-[-0.03em] text-foreground sm:text-[40px]">
+                            {t('tips.hub_title')}
+                        </h1>
+                        <p className="mt-3 text-base leading-[1.75] text-muted-foreground">
+                            {t('tips.hub_subtitle')}
+                        </p>
+                    </header>
 
-                {/* Filters */}
-                <section
-                    aria-label="Quick Tips ফিল্টার"
-                    className="mt-6 space-y-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-none sm:p-5 dark:border-zinc-800 dark:bg-zinc-900"
-                >
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                        <form
-                            onSubmit={(e) => {
-                                e.preventDefault();
-                                applyFilters({ q: searchText.trim() });
-                            }}
-                            className="relative flex-1"
-                        >
-                            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                            <input
-                                type="search"
-                                value={searchText}
-                                onChange={(e) => setSearchText(e.target.value)}
-                                placeholder="টিপসের শিরোনাম বা বিষয় লিখে ফিল্টার করো..."
-                                className="min-h-[44px] w-full rounded-md border border-input bg-background py-2 pr-20 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
-                            />
-                            <button
-                                type="submit"
-                                className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-primary hover:text-primary-foreground"
+                    {/* Filters */}
+                    <section
+                        aria-label={t('tips.filter_aria')}
+                        className="mt-8 space-y-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-none sm:p-5 dark:border-zinc-800 dark:bg-zinc-900"
+                    >
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    applyFilters({ q: searchText.trim() });
+                                }}
+                                className="relative flex-1"
                             >
-                                খুঁজুন
-                            </button>
-                        </form>
+                                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                                <input
+                                    type="search"
+                                    value={searchText}
+                                    onChange={(e) =>
+                                        setSearchText(e.target.value)
+                                    }
+                                    placeholder={t('tips.search_placeholder')}
+                                    className="min-h-[44px] w-full rounded-md border border-input bg-background py-2 pr-24 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+                                />
+                                <button
+                                    type="submit"
+                                    className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-primary hover:text-primary-foreground"
+                                >
+                                    {t('search.button')}
+                                </button>
+                            </form>
 
-                        <select
-                            aria-label="কঠিনতার স্তর"
-                            value={filters.difficulty}
-                            onChange={(e) =>
-                                applyFilters({ difficulty: e.target.value })
-                            }
-                            className="min-h-[44px] rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-                        >
-                            <option value="">সব স্তর</option>
-                            {difficulties.map((d) => (
-                                <option key={d.value} value={d.value}>
-                                    {d.label_bn}
-                                </option>
-                            ))}
-                        </select>
-
-                        <select
-                            aria-label="ট্যাগ ফিল্টার"
-                            value={filters.tag}
-                            onChange={(e) =>
-                                applyFilters({ tag: e.target.value })
-                            }
-                            className="min-h-[44px] rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-                        >
-                            <option value="">সব ট্যাগ</option>
-                            {tags.map((tag) => (
-                                <option key={tag.slug} value={tag.slug}>
-                                    #{tag.name}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
-
-                    {/* Category chips */}
-                    <div className="flex flex-wrap items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={() => applyFilters({ category: '' })}
-                            className={`min-h-[36px] rounded-md border px-3 py-1 text-xs font-semibold transition-colors ${
-                                filters.category === ''
-                                    ? 'border-primary bg-primary text-primary-foreground'
-                                    : 'border-border bg-background text-foreground hover:border-primary'
-                            }`}
-                        >
-                            সব ({toBanglaDigits(totalVerifiedCount)})
-                        </button>
-                        {categories.map((cat) => (
-                            <button
-                                key={cat.key}
-                                type="button"
-                                onClick={() =>
-                                    applyFilters({
-                                        category:
-                                            filters.category === cat.key
-                                                ? ''
-                                                : cat.key,
-                                    })
+                            <select
+                                aria-label={t('tips.difficulty_aria')}
+                                value={filters.difficulty}
+                                onChange={(e) =>
+                                    applyFilters({ difficulty: e.target.value })
                                 }
+                                className="min-h-[44px] rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+                            >
+                                <option value="">
+                                    {t('tips.all_difficulties')}
+                                </option>
+                                {difficulties.map((d) => (
+                                    <option key={d.value} value={d.value}>
+                                        {d.label ?? d.label_bn}
+                                    </option>
+                                ))}
+                            </select>
+
+                            <select
+                                aria-label={t('tips.tag_aria')}
+                                value={filters.tag}
+                                onChange={(e) =>
+                                    applyFilters({ tag: e.target.value })
+                                }
+                                className="min-h-[44px] rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+                            >
+                                <option value="">{t('tips.all_tags')}</option>
+                                {tags.map((tag) => (
+                                    <option key={tag.slug} value={tag.slug}>
+                                        #{tag.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        {/* Category chips */}
+                        <div className="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() => applyFilters({ category: '' })}
                                 className={`min-h-[36px] rounded-md border px-3 py-1 text-xs font-semibold transition-colors ${
-                                    filters.category === cat.key
+                                    filters.category === ''
                                         ? 'border-primary bg-primary text-primary-foreground'
                                         : 'border-border bg-background text-foreground hover:border-primary'
                                 }`}
                             >
-                                {cat.label} ({toBanglaDigits(cat.count)})
+                                {t('tips.all_categories', {
+                                    count: formatNumber(totalVerifiedCount),
+                                })}
                             </button>
-                        ))}
-
-                        {hasActiveFilters && (
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setSearchText('');
-                                    router.get('/tips', {}, { replace: true });
-                                }}
-                                className="inline-flex min-h-[36px] items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
-                            >
-                                <X className="size-3.5" />
-                                ফিল্টার মুছো
-                            </button>
-                        )}
-                    </div>
-                </section>
-
-                {/* Results grid */}
-                <section className="mt-8">
-                    {tips.length === 0 ? (
-                        <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center shadow-none dark:border-zinc-800 dark:bg-zinc-900">
-                            <p className="text-base font-medium text-foreground">
-                                এই ফিল্টারে কোনো Quick Tip পাওয়া যায়নি।
-                            </p>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setSearchText('');
-                                    router.get('/tips');
-                                }}
-                                className="mt-4 inline-flex min-h-[40px] items-center rounded-md border border-border px-4 py-2 text-sm font-semibold text-primary hover:border-primary"
-                            >
-                                সব টিপস দেখাও
-                            </button>
-                        </div>
-                    ) : (
-                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                            {tips.map((tip) => (
-                                <Link
-                                    key={tip.slug}
-                                    href={tip.url}
-                                    className="group flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                            {categories.map((cat) => (
+                                <button
+                                    key={cat.key}
+                                    type="button"
+                                    onClick={() =>
+                                        applyFilters({
+                                            category:
+                                                filters.category === cat.key
+                                                    ? ''
+                                                    : cat.key,
+                                        })
+                                    }
+                                    className={`min-h-[36px] rounded-md border px-3 py-1 text-xs font-semibold transition-colors ${
+                                        filters.category === cat.key
+                                            ? 'border-primary bg-primary text-primary-foreground'
+                                            : 'border-border bg-background text-foreground hover:border-primary'
+                                    }`}
                                 >
-                                    <div>
-                                        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                                            <span className="rounded border border-border bg-secondary px-2 py-0.5 font-mono font-medium text-foreground">
-                                                {tip.category_label}
-                                            </span>
-                                            {tip.framework_version && (
-                                                <span className="font-mono">
-                                                    v{tip.framework_version}
-                                                </span>
-                                            )}
-                                        </div>
-                                        <h2 className="mt-3 text-base leading-snug font-semibold text-foreground group-hover:text-primary">
-                                            {tip.title_bn}
-                                        </h2>
-                                        <p className="mt-2 line-clamp-2 text-sm leading-[1.7] text-muted-foreground">
-                                            {tip.summary_bn}
-                                        </p>
-                                    </div>
-
-                                    <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs text-muted-foreground">
-                                        <span>{tip.difficulty_bn}</span>
-                                        <span className="inline-flex items-center gap-1">
-                                            <Clock className="size-3.5" />
-                                            {toBanglaDigits(
-                                                tip.read_time_min,
-                                            )}{' '}
-                                            মিনিট
-                                        </span>
-                                    </div>
-                                </Link>
+                                    {cat.label} ({formatNumber(cat.count)})
+                                </button>
                             ))}
-                        </div>
-                    )}
-                </section>
 
-                {/* Planned tip groups */}
-                {plannedGroups.length > 0 && (
-                    <section className="mt-12 rounded-xl border border-zinc-200 bg-white p-6 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
-                        <h2 className="text-lg font-semibold text-foreground">
-                            আরও টিপস আসছে (পরিকল্পিত ক্যাটাগরি)
-                        </h2>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                            নিচের গ্রুপগুলোর টিপসগুলো যাচাইয়ের কাজ চলছে।
-                        </p>
-                        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                            {plannedGroups.map((group) => (
-                                <div
-                                    key={group.group_key}
-                                    aria-disabled="true"
-                                    className="flex items-center justify-between rounded-md border border-border bg-secondary/40 px-4 py-3 text-sm"
+                            {hasActiveFilters && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setSearchText('');
+                                        router.get(
+                                            tipsBaseUrl,
+                                            {},
+                                            { replace: true },
+                                        );
+                                    }}
+                                    className="inline-flex min-h-[36px] items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
                                 >
-                                    <span className="font-medium text-foreground">
-                                        {group.title_bn}
-                                    </span>
-                                    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                                        <Lock className="size-3" />
-                                        {toBanglaDigits(group.planned_count)}টি
-                                        আরও শীঘ্রই আসছে
-                                    </span>
-                                </div>
-                            ))}
+                                    <X className="size-3.5" />
+                                    {t('tips.clear_filters')}
+                                </button>
+                            )}
                         </div>
                     </section>
-                )}
+
+                    {/* Results grid */}
+                    <section className="mt-8">
+                        {tips.length === 0 ? (
+                            <div className="rounded-xl border border-zinc-200 bg-white p-8 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
+                                <p className="text-base font-medium text-foreground">
+                                    {t('tips.empty')}
+                                </p>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setSearchText('');
+                                        router.get(tipsBaseUrl);
+                                    }}
+                                    className="mt-4 inline-flex min-h-[40px] items-center rounded-md border border-border px-4 py-2 text-sm font-semibold text-primary hover:border-primary"
+                                >
+                                    {t('tips.show_all')}
+                                </button>
+                            </div>
+                        ) : (
+                            <div className="grid grid-cols-12 gap-4 lg:gap-6">
+                                {tips.map((tip) => (
+                                    <Link
+                                        key={tip.slug}
+                                        href={tip.url}
+                                        className="group col-span-12 flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-zinc-300 sm:col-span-6 lg:col-span-4 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                                    >
+                                        <div>
+                                            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                                                <span className="rounded border border-border bg-secondary px-2 py-0.5 font-mono font-medium text-foreground">
+                                                    {tip.category_label}
+                                                </span>
+                                                <div className="flex items-center gap-2">
+                                                    {tip.is_fallback && (
+                                                        <span className="font-mono text-[10px] text-zinc-400">
+                                                            {t(
+                                                                'sidebar.bangla_badge',
+                                                            )}
+                                                        </span>
+                                                    )}
+                                                    {tip.framework_version && (
+                                                        <span className="font-mono">
+                                                            v
+                                                            {
+                                                                tip.framework_version
+                                                            }
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <h2 className="mt-3 text-base leading-snug font-semibold text-foreground group-hover:text-primary">
+                                                {tip.title ?? tip.title_bn}
+                                            </h2>
+                                            <p className="mt-2 line-clamp-2 text-sm leading-[1.7] text-muted-foreground">
+                                                {tip.summary_bn}
+                                            </p>
+                                        </div>
+
+                                        <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs text-muted-foreground">
+                                            <span>
+                                                {tip.difficulty_label ??
+                                                    tip.difficulty_bn}
+                                            </span>
+                                            <span className="inline-flex items-center gap-1">
+                                                <Clock className="size-3.5" />
+                                                {t('article.min_only', {
+                                                    minutes: formatNumber(
+                                                        tip.read_time_min,
+                                                    ),
+                                                })}
+                                            </span>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
+                        )}
+                    </section>
+
+                    {/* Planned tip groups */}
+                    {plannedGroups.length > 0 && (
+                        <section className="mt-12 rounded-xl border border-zinc-200 bg-white p-6 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
+                            <h2 className="font-sans text-xl font-semibold tracking-[-0.03em] text-foreground">
+                                {t('tips.planned_heading')}
+                            </h2>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                                {t('tips.planned_subtitle')}
+                            </p>
+                            <div className="mt-4 grid grid-cols-12 gap-3">
+                                {plannedGroups.map((group) => (
+                                    <div
+                                        key={group.group_key}
+                                        aria-disabled="true"
+                                        className="col-span-12 flex items-center justify-between rounded-md border border-border bg-secondary/40 px-4 py-3 text-sm sm:col-span-6 lg:col-span-4"
+                                    >
+                                        <span className="font-medium text-foreground">
+                                            {group.title_bn}
+                                        </span>
+                                        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                                            <Lock className="size-3" />
+                                            {t('tips.planned_count', {
+                                                count: formatNumber(
+                                                    group.planned_count,
+                                                ),
+                                            })}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    )}
+                </Container>
             </main>
         </>
     );

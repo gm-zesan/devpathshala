@@ -21,18 +21,34 @@ class SitemapController extends Controller
                     'priority' => '1.0',
                 ],
                 [
+                    'loc' => url('/en'),
+                    'lastmod' => now()->toDateString(),
+                    'priority' => '0.95',
+                ],
+                [
                     'loc' => url('/tips'),
                     'lastmod' => now()->toDateString(),
                     'priority' => '0.9',
+                ],
+                [
+                    'loc' => url('/en/tips'),
+                    'lastmod' => now()->toDateString(),
+                    'priority' => '0.85',
                 ],
             ];
 
             $tracks = Track::query()->where('is_visible', true)->orderBy('sort_order')->get(['slug', 'updated_at']);
             foreach ($tracks as $track) {
+                $lastmod = $track->updated_at?->toDateString() ?? now()->toDateString();
                 $urls[] = [
                     'loc' => url("/tracks/{$track->slug}"),
-                    'lastmod' => $track->updated_at?->toDateString() ?? now()->toDateString(),
+                    'lastmod' => $lastmod,
                     'priority' => '0.8',
+                ];
+                $urls[] = [
+                    'loc' => url("/en/tracks/{$track->slug}"),
+                    'lastmod' => $lastmod,
+                    'priority' => '0.75',
                 ];
             }
 
@@ -40,17 +56,23 @@ class SitemapController extends Controller
                 ->public()
                 ->listed()
                 ->orderBy('id')
-                ->get(['slug', 'track', 'content_type', 'content_updated_at', 'verified_at', 'updated_at']);
+                ->get(['slug', 'locale', 'track', 'content_type', 'content_updated_at', 'verified_at', 'updated_at']);
 
+            $seenLocs = [];
             foreach ($articles as $article) {
                 $lastmod = ($article->content_updated_at ?? $article->verified_at ?? $article->updated_at)?->toDateString()
                     ?? now()->toDateString();
+                $priority = $article->content_type->isQuickTip() ? '0.7' : '0.85';
+                $loc = url($article->publicUrl($article->locale ?: 'bn'));
 
-                $urls[] = [
-                    'loc' => url($article->publicUrl()),
-                    'lastmod' => $lastmod,
-                    'priority' => $article->content_type->isQuickTip() ? '0.7' : '0.85',
-                ];
+                if (! isset($seenLocs[$loc])) {
+                    $seenLocs[$loc] = true;
+                    $urls[] = [
+                        'loc' => $loc,
+                        'lastmod' => $lastmod,
+                        'priority' => $priority,
+                    ];
+                }
             }
 
             $lines = [

@@ -19,24 +19,41 @@ class ContentRepository
     }
 
     /**
-     * @return list<string> Relative paths like content/guide/routing-for-laravel-developers.md
+     * @return list<string> Relative paths like bn/guide/routing-for-laravel-developers.md or en/...
      */
     public function listMarkdownFiles(): array
     {
-        $contentDir = $this->basePath().'/content';
-
-        if (! File::isDirectory($contentDir)) {
-            return [];
-        }
-
         $files = [];
-        foreach (File::allFiles($contentDir) as $file) {
-            if ($file->getExtension() !== 'md') {
+        $hasLocaleDirs = false;
+
+        foreach (['bn', 'en'] as $localeDir) {
+            $dir = $this->basePath().'/'.$localeDir;
+            if (! File::isDirectory($dir)) {
                 continue;
             }
+            $hasLocaleDirs = true;
+            foreach (File::allFiles($dir) as $file) {
+                if ($file->getExtension() !== 'md') {
+                    continue;
+                }
 
-            $relative = ltrim(str_replace($this->basePath(), '', $file->getPathname()), '/');
-            $files[] = str_replace('\\', '/', $relative);
+                $relative = ltrim(str_replace($this->basePath(), '', $file->getPathname()), '/');
+                $files[] = str_replace('\\', '/', $relative);
+            }
+        }
+
+        if (! $hasLocaleDirs) {
+            $contentDir = $this->basePath().'/content';
+            if (File::isDirectory($contentDir)) {
+                foreach (File::allFiles($contentDir) as $file) {
+                    if ($file->getExtension() !== 'md') {
+                        continue;
+                    }
+
+                    $relative = ltrim(str_replace($this->basePath(), '', $file->getPathname()), '/');
+                    $files[] = str_replace('\\', '/', $relative);
+                }
+            }
         }
 
         sort($files);

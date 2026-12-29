@@ -16,93 +16,129 @@ class ArticleController extends Controller
 {
     public function __invoke(
         string $track,
-        Article $article,
+        string $article,
         NavigationService $navigation,
         SeoService $seo,
     ): Response {
-        if (
-            $article->track->value !== $track
-            || $article->content_type->isQuickTip()
-            || ! $article->isPublic()
-        ) {
+        $locale = app()->getLocale() === 'en' ? 'en' : 'bn';
+
+        $candidates = Article::query()
+            ->where('slug', $article)
+            ->where('track', $track)
+            ->get();
+
+        $exact = $candidates->first(fn (Article $a): bool => ($a->locale ?: 'bn') === $locale);
+        $fallbackBn = $locale === 'en'
+            ? $candidates->first(fn (Article $a): bool => ($a->locale ?: 'bn') === 'bn')
+            : null;
+
+        $resolved = null;
+        if ($exact !== null && $exact->isPublic() && ! $exact->content_type->isQuickTip()) {
+            $resolved = $exact;
+        } elseif ($exact === null && $fallbackBn !== null && $fallbackBn->isPublic() && ! $fallbackBn->content_type->isQuickTip()) {
+            $resolved = $fallbackBn;
+        }
+
+        if ($resolved === null) {
             abort(404);
         }
 
-        $article->load(['sources', 'tags']);
+        $isFallbackLocale = $locale === 'en' && ($resolved->locale ?: 'bn') !== 'en';
+        $prefix = $locale === 'en' ? '/en' : '';
+
+        $resolved->load(['sources', 'tags']);
 
         $lesson = Lesson::query()
-            ->where('article_id', $article->id)
-            ->with('module:id,title_bn,slug')
+            ->where('lesson_key', $resolved->slug)
+            ->with('module:id,title_bn,title_en,slug')
             ->first();
 
         $breadcrumbs = [
-            ['label' => 'হোম', 'url' => '/'],
-            ['label' => $article->track->labelBn(), 'url' => "/tracks/{$article->track->value}"],
+            ['label' => $locale === 'en' ? 'Home' : 'হোম', 'url' => $prefix !== '' ? $prefix : '/'],
+            ['label' => $resolved->track->labelFor($locale), 'url' => "{$prefix}/tracks/{$resolved->track->value}"],
         ];
         if ($lesson?->module !== null) {
             $breadcrumbs[] = [
-                'label' => $lesson->module->title_bn,
-                'url' => "/tracks/{$article->track->value}#{$lesson->module->slug}",
+                'label' => $locale === 'en' ? $lesson->module->title_en : $lesson->module->title_bn,
+                'url' => "{$prefix}/tracks/{$resolved->track->value}#{$lesson->module->slug}",
             ];
         }
+
+        $displayTitle = $locale === 'en'
+            ? ($resolved->title_en ?: $resolved->title_bn)
+            : $resolved->title_bn;
+
         $breadcrumbs[] = [
-            'label' => $article->title_bn,
-            'url' => $article->publicUrl(),
+            'label' => $displayTitle,
+            'url' => $resolved->publicUrl($locale),
         ];
 
         $relatedTips = Article::query()
             ->public()
             ->listed()
             ->quickTips()
-            ->whereIn('track', [$article->track->value, Track::Shared->value])
-            ->where('category', $article->category)
+            ->whereIn('track', [$resolved->track->value, Track::Shared->value])
+            ->where('category', $resolved->category)
+            ->orderByRaw('CASE WHEN locale = ? THEN 0 ELSE 1 END', [$locale])
             ->orderBy('sort_order')
-            ->limit(4)
-            ->get(['id', 'slug', 'track', 'content_type', 'category', 'title_bn', 'summary_bn', 'difficulty', 'read_time_min'])
+            ->limit(8)
+            ->get(['id', 'slug', 'locale', 'translation_key', 'track', 'content_type', 'category', 'title_bn', 'title_en', 'summary_bn', 'difficulty', 'read_time_min'])
+            ->unique(fn (Article $tip): string => $tip->translation_key ?: $tip->slug)
+            ->take(4)
             ->map(fn (Article $tip): array => [
                 'slug' => $tip->slug,
                 'category' => $tip->category,
+                'title' => $locale === 'en' ? ($tip->title_en ?: $tip->title_bn) : $tip->title_bn,
                 'title_bn' => $tip->title_bn,
+                'title_en' => $tip->title_en,
                 'summary_bn' => $tip->summary_bn,
                 'difficulty_bn' => $tip->difficulty->labelBn(),
+                'difficulty_label' => $tip->difficulty->labelFor($locale),
                 'read_time_min' => $tip->read_time_min,
-                'url' => $tip->publicUrl(),
+                'is_fallback' => $locale === 'en' && ($tip->locale ?: 'bn') !== 'en',
+                'url' => $tip->publicUrl($locale),
             ])
             ->values();
 
         return Inertia::render('public/articles/show', [
             'article' => [
-                'slug' => $article->slug,
-                'track' => $article->track->value,
-                'track_bn' => $article->track->labelBn(),
-                'content_type' => $article->content_type->value,
-                'content_type_bn' => $article->content_type->labelBn(),
-                'category' => $article->category,
-                'title_bn' => $article->title_bn,
-                'title_en' => $article->title_en,
-                'summary_bn' => $article->summary_bn,
-                'html' => $article->html,
-                'toc' => $article->toc,
-                'sources' => $article->sources->map(fn ($source): array => [
+                'slug' => $resolved->slug,
+                'locale' => $resolved->locale ?: 'bn',
+                'isFallbackLocale' => $isFallbackLocale,
+                'track' => $resolved->track->value,
+                'track_bn' => $resolved->track->labelBn(),
+                'track_label' => $resolved->track->labelFor($locale),
+                'content_type' => $resolved->content_type->value,
+                'content_type_bn' => $resolved->content_type->labelBn(),
+                'content_type_label' => $resolved->content_type->labelFor($locale),
+                'category' => $resolved->category,
+                'title' => $displayTitle,
+                'title_bn' => $resolved->title_bn,
+                'title_en' => $resolved->title_en,
+                'summary_bn' => $resolved->summary_bn,
+                'html' => $resolved->html,
+                'toc' => $resolved->toc,
+                'sources' => $resolved->sources->map(fn ($source): array => [
                     'label' => $source->label,
                     'url' => $source->url,
                     'kind' => $source->kind,
                 ])->values()->all(),
-                'tags' => $article->tags->pluck('name')->values()->all(),
-                'frameworkVersion' => $article->framework_version,
-                'difficulty' => $article->difficulty->value,
-                'difficulty_bn' => $article->difficulty->labelBn(),
-                'status' => $article->effectiveStatus()->value,
-                'verifiedAt' => $article->verified_at?->toDateString(),
-                'updatedAt' => $article->content_updated_at?->toDateString(),
-                'readTimeMin' => $article->read_time_min,
-                'url' => $article->publicUrl(),
+                'tags' => $resolved->tags->pluck('name')->values()->all(),
+                'frameworkVersion' => $resolved->framework_version,
+                'difficulty' => $resolved->difficulty->value,
+                'difficulty_bn' => $resolved->difficulty->labelBn(),
+                'difficulty_label' => $resolved->difficulty->labelFor($locale),
+                'status' => $resolved->effectiveStatus()->value,
+                'verifiedAt' => $resolved->verified_at?->toDateString(),
+                'updatedAt' => $resolved->content_updated_at?->toDateString(),
+                'readTimeMin' => $resolved->read_time_min,
+                'url' => $resolved->publicUrl($locale),
             ],
             'breadcrumbs' => $breadcrumbs,
-            'prerequisites' => $navigation->prerequisitesFor($article),
-            'adjacent' => $navigation->adjacentLessons($article->track, $article),
+            'prerequisites' => $navigation->prerequisitesFor($resolved, $locale),
+            'adjacent' => $navigation->adjacentLessons($resolved->track, $resolved, $locale),
             'relatedTips' => $relatedTips,
-            'seo' => $seo->forArticle($article, $breadcrumbs)->toArray(),
+            'seo' => $seo->forArticle($resolved, $breadcrumbs, $locale)->toArray(),
         ]);
     }
 }

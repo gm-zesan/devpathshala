@@ -116,7 +116,7 @@ export default function AdminSyncShow({
                             কোনো সতর্কতা নেই।
                         </p>
                     ) : (
-                        <ul className="mt-3 space-y-1.5 font-mono text-xs text-amber-700 dark:text-amber-400">
+                        <ul className="mt-3 space-y-1.5 font-mono text-xs text-zinc-700 dark:text-zinc-300">
                             {run.warnings.map((warn, i) => (
                                 <li key={i}>{warn}</li>
                             ))}

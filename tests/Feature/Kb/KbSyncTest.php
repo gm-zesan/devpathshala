@@ -28,15 +28,17 @@ it('imports all verified bangla files from content-manifest, 3 tracks, and plann
         ->assertSuccessful();
 
     expect(Article::query()->count())->toBe($expectedCount)
-        ->and(Article::query()->articles()->count())->toBe(32)
-        ->and(Article::query()->articles()->where('track', 'laravel-rust')->count())->toBe(18)
-        ->and(Article::query()->articles()->where('track', 'laravel-go')->count())->toBe(14)
-        ->and(Article::query()->where('content_type', ContentType::ProjectTutorial)->count())->toBe(2)
-        ->and(Article::query()->where('content_type', ContentType::Comparison)->count())->toBe(1)
-        ->and(Article::query()->quickTips()->count())->toBe(39)
+        ->and(Article::query()->where('locale', 'bn')->count())->toBe(71)
+        ->and(Article::query()->where('locale', 'en')->count())->toBeGreaterThanOrEqual(1)
+        ->and(Article::query()->where('locale', 'bn')->articles()->count())->toBe(32)
+        ->and(Article::query()->where('locale', 'bn')->articles()->where('track', 'laravel-rust')->count())->toBe(18)
+        ->and(Article::query()->where('locale', 'bn')->articles()->where('track', 'laravel-go')->count())->toBe(14)
+        ->and(Article::query()->where('locale', 'bn')->where('content_type', ContentType::ProjectTutorial)->count())->toBe(2)
+        ->and(Article::query()->where('locale', 'bn')->where('content_type', ContentType::Comparison)->count())->toBe(1)
+        ->and(Article::query()->where('locale', 'bn')->quickTips()->count())->toBe(39)
         ->and(Track::query()->count())->toBe(3)
         ->and(Lesson::query()->where('curriculum_status', 'planned')->count())->toBeGreaterThan(0)
-        ->and(Lesson::query()->where('curriculum_status', 'verified')->count())->toBe($expectedCount);
+        ->and(Lesson::query()->where('curriculum_status', 'verified')->count())->toBe(71);
 
     $ftsCount = (int) DB::selectOne('SELECT COUNT(*) as total FROM article_search')->total;
     expect($ftsCount)->toBe($expectedCount);
@@ -91,7 +93,8 @@ it('updates only a modified file and aborts cleanly on invalid frontmatter', fun
     $expectedCount = manifestFileCount();
     $fixturePath = storage_path('framework/testing/kb-sync-'.uniqid('', true));
     File::ensureDirectoryExists($fixturePath);
-    File::copyDirectory(base_path('kb/content'), $fixturePath.'/content');
+    File::copyDirectory(base_path('kb/bn'), $fixturePath.'/bn');
+    File::copyDirectory(base_path('kb/en'), $fixturePath.'/en');
     File::copyDirectory(base_path('kb/data'), $fixturePath.'/data');
 
     try {
@@ -101,7 +104,7 @@ it('updates only a modified file and aborts cleanly on invalid frontmatter', fun
         expect(Article::query()->count())->toBe($expectedCount);
 
         // Modify one file
-        $targetFile = $fixturePath.'/content/quick-tip/tip-which-laravel.md';
+        $targetFile = $fixturePath.'/bn/quick-tip/tip-which-laravel.md';
         $originalContent = File::get($targetFile);
         File::put($targetFile, $originalContent."\n\nঅতিরিক্ত পরীক্ষা নোট।\n");
 
@@ -111,8 +114,8 @@ it('updates only a modified file and aborts cleanly on invalid frontmatter', fun
             ->and($updateRun->unchanged_count)->toBe($expectedCount - 1);
 
         // Corrupt frontmatter on one file and verify sync aborts and keeps previous state
-        $corruptFile = $fixturePath.'/content/guide/routing-for-laravel-developers.md';
-        $beforeHtml = Article::query()->where('slug', 'routing-for-laravel-developers')->value('html');
+        $corruptFile = $fixturePath.'/bn/guide/routing-for-laravel-developers.md';
+        $beforeHtml = Article::query()->where('locale', 'bn')->where('slug', 'routing-for-laravel-developers')->value('html');
         File::put($corruptFile, "---\nid: \"routing-for-laravel-developers\"\ntrack: \"invalid-track\"\n---\n# Broken\n");
 
         $this->artisan('kb:sync')->assertFailed();
@@ -121,7 +124,7 @@ it('updates only a modified file and aborts cleanly on invalid frontmatter', fun
         expect($failedRun->status)->toBe(SyncStatus::Failed)
             ->and($failedRun->error_count)->toBeGreaterThan(0)
             ->and(Article::query()->count())->toBe($expectedCount)
-            ->and(Article::query()->where('slug', 'routing-for-laravel-developers')->value('html'))->toBe($beforeHtml);
+            ->and(Article::query()->where('locale', 'bn')->where('slug', 'routing-for-laravel-developers')->value('html'))->toBe($beforeHtml);
     } finally {
         File::deleteDirectory($fixturePath);
     }

@@ -22,10 +22,10 @@ it('protects admin routes for guests, non-admins, and allows admins', function (
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('admin/dashboard')
-            ->where('stats.articlesCount', 32)
-            ->where('stats.quickTipsCount', 39)
-            ->where('stats.publicListedCount', 71)
-            ->where('stats.ftsCount', 71)
+            ->where('stats.articlesCount', 64)
+            ->where('stats.quickTipsCount', 78)
+            ->where('stats.publicListedCount', 142)
+            ->where('stats.ftsCount', 142)
             ->where('stats.searchHealthy', true)
         );
 
@@ -34,7 +34,7 @@ it('protects admin routes for guests, non-admins, and allows admins', function (
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('admin/quick-tips/index')
-            ->has('tips', 39)
+            ->has('tips', 78)
         );
 
     $this->actingAs($admin)

@@ -1,61 +1,249 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
+import { Moon, Sun } from 'lucide-react';
+import AppLogoIcon from '@/components/app-logo-icon';
+import { Container } from '@/components/kb/container';
+import { NewsletterSection } from '@/components/kb/newsletter-section';
+import { useAppearance } from '@/hooks/use-appearance';
+import { useLocale } from '@/hooks/use-locale';
 
 export function PublicFooter() {
+    const { url } = usePage();
+    const { locale, t, localeUrl, switchLocaleUrl } = useLocale();
+    const { resolvedAppearance, updateAppearance } = useAppearance();
+
+    const toggleTheme = () => {
+        updateAppearance(resolvedAppearance === 'dark' ? 'light' : 'dark');
+    };
+
     return (
-        <footer className="mt-16 border-t border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-                <div>
-                    <p className="font-semibold text-zinc-950 dark:text-white">
-                        DevPathshala
-                    </p>
-                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                        Laravel PHP অভিজ্ঞতা থেকে Laravel Rust ও Laravel Go শেখার
-                        যাচাইকৃত বাংলা হ্যান্ডবুক।
-                    </p>
+        <footer className="border-t border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+            <Container>
+                {/* Top Band: Integrated Newsletter Subscription */}
+                <NewsletterSection />
+
+                {/* Middle Band: Brand Identity & 3 Link Columns */}
+                <div className="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-zinc-200/70 py-14 lg:gap-x-8 lg:py-16 dark:border-zinc-800/80">
+                    {/* Col 1..5: Brand Identity */}
+                    <div className="col-span-12 lg:col-span-5">
+                        <Link
+                            href={localeUrl('/')}
+                            className="group inline-flex items-center gap-2.5 font-semibold tracking-tight text-zinc-950 dark:text-white"
+                        >
+                            <span className="inline-flex size-7 items-center justify-center rounded-lg bg-zinc-950 text-white transition-transform duration-150 group-hover:scale-[1.03] dark:bg-white dark:text-zinc-950">
+                                <AppLogoIcon className="size-4" />
+                            </span>
+                            <span className="text-[15.5px] font-semibold tracking-tight">
+                                DevPathshala
+                            </span>
+                        </Link>
+
+                        <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                            {t('footer.tagline')}
+                        </p>
+
+                        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-zinc-50/80 px-3 py-1 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+                            <span
+                                className="inline-block size-1.5 rounded-full bg-[#16A34A]"
+                                aria-hidden="true"
+                            />
+                            <span>{t('footer.status_verified')}</span>
+                        </div>
+                    </div>
+
+                    {/* Col 6..12: 3 Pure Link Columns */}
+                    <nav
+                        aria-label={t('footer.nav_aria')}
+                        className="col-span-12 grid grid-cols-12 gap-x-6 gap-y-8 lg:col-span-7 lg:gap-x-8"
+                    >
+                        <div className="col-span-6 sm:col-span-4">
+                            <h3 className="font-mono text-[11px] font-medium tracking-wider text-zinc-950 uppercase dark:text-white">
+                                {t('footer.tracks_col')}
+                            </h3>
+                            <ul className="mt-4 space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400">
+                                <li>
+                                    <Link
+                                        href={localeUrl('/tracks/laravel-rust')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.rust')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl('/tracks/laravel-go')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.go')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl('/tracks/shared')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.shared')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl('/tips')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.tips')}
+                                    </Link>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="col-span-6 sm:col-span-4">
+                            <h3 className="font-mono text-[11px] font-medium tracking-wider text-zinc-950 uppercase dark:text-white">
+                                {t('footer.docs_col')}
+                            </h3>
+                            <ul className="mt-4 space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400">
+                                <li>
+                                    <Link
+                                        href={localeUrl(
+                                            '/laravel-rust/getting-started-with-laravel-rust',
+                                        )}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('footer.rust_intro')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl(
+                                            '/laravel-go/getting-started-with-laravel-go',
+                                        )}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('footer.go_intro')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl(
+                                            '/laravel-go/laravel-go-vs-laravel-php',
+                                        )}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('footer.go_vs_php')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl(
+                                            '/laravel-go/build-a-url-shortener-with-laravel-go',
+                                        )}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('footer.shortener_project')}
+                                    </Link>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="col-span-12 sm:col-span-4">
+                            <h3 className="font-mono text-[11px] font-medium tracking-wider text-zinc-950 uppercase dark:text-white">
+                                {t('footer.resources_col')}
+                            </h3>
+                            <ul className="mt-4 space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400">
+                                <li>
+                                    <Link
+                                        href={localeUrl('/search')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.search')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl('/tips')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.tips_hub')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <a
+                                        href="/sitemap.xml"
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.sitemap')}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
                 </div>
 
-                <nav
-                    aria-label="ফুটার লিংক"
-                    className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-500 dark:text-zinc-400"
-                >
-                    <Link
-                        href="/tracks/laravel-rust"
-                        className="hover:text-zinc-950 dark:hover:text-white"
-                    >
-                        Laravel Rust
-                    </Link>
-                    <Link
-                        href="/tracks/laravel-go"
-                        className="hover:text-zinc-950 dark:hover:text-white"
-                    >
-                        Laravel Go
-                    </Link>
-                    <Link
-                        href="/tracks/shared"
-                        className="hover:text-zinc-950 dark:hover:text-white"
-                    >
-                        Shared
-                    </Link>
-                    <Link
-                        href="/tips"
-                        className="hover:text-zinc-950 dark:hover:text-white"
-                    >
-                        Quick Tips
-                    </Link>
-                    <Link
-                        href="/search"
-                        className="hover:text-zinc-950 dark:hover:text-white"
-                    >
-                        খুঁজুন
-                    </Link>
-                    <a
-                        href="/sitemap.xml"
-                        className="hover:text-zinc-950 dark:hover:text-white"
-                    >
-                        Sitemap
-                    </a>
-                </nav>
-            </div>
+                {/* Bottom Utility & Copyright Bar */}
+                <div className="flex flex-col gap-4 border-t border-zinc-200/70 py-7 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800/80 dark:text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <p>{t('footer.copyright')}</p>
+                        <span
+                            aria-hidden="true"
+                            className="hidden text-zinc-300 sm:inline dark:text-zinc-700"
+                        >
+                            ·
+                        </span>
+                        <p className="font-mono text-[11px]">
+                            {t('footer.built_note')}
+                        </p>
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-1.5">
+                            <Link
+                                href={switchLocaleUrl(url, 'bn')}
+                                className={
+                                    locale === 'bn'
+                                        ? 'font-medium text-zinc-950 dark:text-white'
+                                        : 'transition-colors hover:text-zinc-950 dark:hover:text-white'
+                                }
+                            >
+                                বাংলা
+                            </Link>
+                            <span
+                                aria-hidden="true"
+                                className="text-zinc-300 dark:text-zinc-700"
+                            >
+                                /
+                            </span>
+                            <Link
+                                href={switchLocaleUrl(url, 'en')}
+                                className={
+                                    locale === 'en'
+                                        ? 'font-medium text-zinc-950 dark:text-white'
+                                        : 'transition-colors hover:text-zinc-950 dark:hover:text-white'
+                                }
+                            >
+                                EN
+                            </Link>
+                        </div>
+
+                        <span
+                            aria-hidden="true"
+                            className="text-zinc-300 dark:text-zinc-700"
+                        >
+                            |
+                        </span>
+
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            className="inline-flex items-center gap-1.5 transition-colors hover:text-zinc-950 dark:hover:text-white"
+                        >
+                            {resolvedAppearance === 'dark' ? (
+                                <Sun className="size-3.5" />
+                            ) : (
+                                <Moon className="size-3.5" />
+                            )}
+                            <span>{t('footer.toggle_theme')}</span>
+                        </button>
+                    </div>
+                </div>
+            </Container>
         </footer>
     );
 }

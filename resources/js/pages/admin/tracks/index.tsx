@@ -138,7 +138,7 @@ export default function AdminTracksIndex({
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder="মডিউল বা লেসন খুঁজুন..."
-                            className="h-9 w-60 rounded-lg border border-zinc-200 bg-white pr-3 pl-8 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-teal-400"
+                            className="h-9 w-60 rounded-lg border border-zinc-200 bg-white pr-3 pl-8 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-white"
                         />
                     </div>
 
@@ -219,7 +219,7 @@ export default function AdminTracksIndex({
                                                                     : mod.id,
                                                             )
                                                         }
-                                                        className="flex items-center gap-2.5 text-left text-sm font-medium text-zinc-900 hover:text-teal-700 dark:text-zinc-100 dark:hover:text-teal-400"
+                                                        className="flex items-center gap-2.5 text-left text-sm font-medium text-zinc-900 hover:underline dark:text-zinc-100"
                                                     >
                                                         <ChevronDown
                                                             className={`size-4 text-zinc-400 transition-transform duration-150 ${
@@ -306,8 +306,8 @@ export default function AdminTracksIndex({
                                                                                 className={`inline-block size-1.5 shrink-0 rounded-full ${
                                                                                     lesson.curriculum_status ===
                                                                                     'planned'
-                                                                                        ? 'bg-zinc-400'
-                                                                                        : 'bg-emerald-500'
+                                                                                        ? 'bg-[#A1A1AA]'
+                                                                                        : 'bg-[#16A34A]'
                                                                                 }`}
                                                                             />
                                                                             <span className="font-mono text-zinc-400 tabular-nums">

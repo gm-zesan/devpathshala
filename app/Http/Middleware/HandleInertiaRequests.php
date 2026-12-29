@@ -6,6 +6,7 @@ namespace App\Http\Middleware;
 
 use App\Services\Kb\NavigationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -18,6 +19,11 @@ class HandleInertiaRequests extends Middleware
      * @var string
      */
     protected $rootView = 'app';
+
+    /**
+     * @var array<string, array<string, string>>
+     */
+    private static array $loadedTranslations = [];
 
     /**
      * Determines the current asset version.
@@ -39,11 +45,15 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
+        $locale = in_array(app()->getLocale(), ['bn', 'en'], true) ? app()->getLocale() : 'bn';
 
         return [
             ...parent::share($request),
             'appName' => config('app.name', 'DevPathshala'),
             'name' => config('app.name', 'DevPathshala'),
+            'locale' => $locale,
+            'availableLocales' => ['bn', 'en'],
+            'translations' => fn (): array => $this->loadTranslations($locale),
             'auth' => [
                 'user' => $user ? [
                     'id' => $user->id,
@@ -53,13 +63,39 @@ class HandleInertiaRequests extends Middleware
                     'email_verified_at' => $user->email_verified_at?->toIso8601String(),
                 ] : null,
             ],
-            'navigation' => fn (): array => app(NavigationService::class)->tree(),
-            'tracks' => fn (): array => app(NavigationService::class)->trackSummaries(),
+            'navigation' => fn (): array => app(NavigationService::class)->tree($locale),
+            'tracks' => fn (): array => app(NavigationService::class)->trackSummaries($locale),
             'flash' => [
                 'success' => fn (): mixed => $request->session()->get('success'),
                 'error' => fn (): mixed => $request->session()->get('error'),
+                'subscribeStatus' => fn (): mixed => $request->session()->get('subscribe_status'),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function loadTranslations(string $locale): array
+    {
+        if (isset(self::$loadedTranslations[$locale])) {
+            return self::$loadedTranslations[$locale];
+        }
+
+        $path = lang_path("{$locale}.json");
+        if (! File::exists($path)) {
+            return self::$loadedTranslations[$locale] = [];
+        }
+
+        $decoded = json_decode((string) File::get($path), true);
+        if (! is_array($decoded)) {
+            return self::$loadedTranslations[$locale] = [];
+        }
+
+        /** @var array<string, string> $strings */
+        $strings = array_filter($decoded, static fn (mixed $v): bool => is_string($v));
+
+        return self::$loadedTranslations[$locale] = $strings;
     }
 }

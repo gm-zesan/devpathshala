@@ -40,13 +40,13 @@ const STATUS_TABS: Array<{ value: string; label: string }> = [
 
 function statusDotClass(status: string): string {
     if (status === 'verified' || status === 'published') {
-        return 'bg-emerald-500';
+        return 'bg-[#16A34A]';
     }
     if (status === 'draft' || status === 'needs-update') {
-        return 'bg-amber-500';
+        return 'bg-[#D97706]';
     }
 
-    return 'bg-zinc-400';
+    return 'bg-[#A1A1AA]';
 }
 
 export default function AdminQuickTipsIndex({
@@ -161,7 +161,7 @@ export default function AdminQuickTipsIndex({
                                 value={q}
                                 onChange={(e) => setQ(e.target.value)}
                                 placeholder="টিপস খুঁজুন..."
-                                className="h-9 w-48 rounded-lg border border-zinc-200 bg-white pr-3 pl-8 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none sm:w-56 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-teal-400"
+                                className="h-9 w-48 rounded-lg border border-zinc-200 bg-white pr-3 pl-8 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none sm:w-56 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-white"
                             />
                         </form>
 
@@ -230,7 +230,7 @@ export default function AdminQuickTipsIndex({
                                             <td className="px-4 py-3.5">
                                                 <Link
                                                     href={`/admin/articles/${tip.id}`}
-                                                    className="font-medium text-zinc-950 hover:text-teal-700 dark:text-zinc-100 dark:hover:text-teal-400"
+                                                    className="font-medium text-zinc-950 hover:underline dark:text-zinc-100"
                                                 >
                                                     {tip.title_bn}
                                                 </Link>

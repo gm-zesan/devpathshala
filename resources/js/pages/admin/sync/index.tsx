@@ -21,13 +21,13 @@ type SyncRunRow = {
 
 function syncStatusDot(status: string): string {
     if (status === 'succeeded' || status === 'success') {
-        return 'bg-emerald-500';
+        return 'bg-[#16A34A]';
     }
     if (status === 'failed') {
-        return 'bg-red-500';
+        return 'bg-[#DC2626]';
     }
 
-    return 'bg-amber-500';
+    return 'bg-[#D97706]';
 }
 
 export default function AdminSyncIndex({
@@ -76,7 +76,7 @@ export default function AdminSyncIndex({
                                 onChange={(e) =>
                                     form.setData('strict', e.target.checked)
                                 }
-                                className="size-4 rounded border-zinc-300 text-teal-600 focus:ring-teal-600 dark:border-zinc-700"
+                                className="size-4 rounded border-zinc-300 text-zinc-950 focus:ring-zinc-950 dark:border-zinc-700"
                             />
                             <span>Strict চেক (em-dash/en-dash নিষিদ্ধ)</span>
                         </label>
@@ -87,7 +87,7 @@ export default function AdminSyncIndex({
                                 onChange={(e) =>
                                     form.setData('force', e.target.checked)
                                 }
-                                className="size-4 rounded border-zinc-300 text-teal-600 focus:ring-teal-600 dark:border-zinc-700"
+                                className="size-4 rounded border-zinc-300 text-zinc-950 focus:ring-zinc-950 dark:border-zinc-700"
                             />
                             <span>Force রি-রেন্ডার (সব ফাইল)</span>
                         </label>
@@ -166,7 +166,7 @@ export default function AdminSyncIndex({
                                         <td className="px-4 py-3.5 text-right text-xs">
                                             <Link
                                                 href={`/admin/sync/${run.id}`}
-                                                className="font-medium text-zinc-500 opacity-70 transition-opacity group-hover:opacity-100 hover:text-teal-700 dark:text-zinc-400 dark:hover:text-teal-400"
+                                                className="font-medium text-zinc-500 opacity-70 transition-opacity group-hover:opacity-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                                             >
                                                 দেখো
                                             </Link>

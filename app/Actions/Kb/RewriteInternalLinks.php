@@ -14,7 +14,7 @@ class RewriteInternalLinks
      * @param  array<string, array{track: string, content_type: string, is_public: bool}>  $articleLookup
      * @return list<string> Warnings generated for non-public or unresolvable internal links
      */
-    public function execute(DOMDocument $dom, DOMXPath $xpath, array $articleLookup, string $sourcePath = ''): array
+    public function execute(DOMDocument $dom, DOMXPath $xpath, array $articleLookup, string $sourcePath = '', string $locale = 'bn'): array
     {
         $warnings = [];
         $links = $xpath->query('//div[@id="__root__"]//a[@href]');
@@ -29,10 +29,12 @@ class RewriteInternalLinks
             }
         }
 
+        $prefix = $locale === 'en' ? '/en' : '';
+
         foreach ($linkNodes as $link) {
             $href = trim($link->getAttribute('href'));
 
-            if (preg_match('~^/content/([^/]+)/([a-z0-9-]+)\.md(#.*)?$~', $href, $matches) === 1) {
+            if (preg_match('~^/(?:content|bn|en)/([^/]+)/([a-z0-9-]+)\.md(#.*)?$~', $href, $matches) === 1) {
                 $type = $matches[1];
                 $slug = $matches[2];
                 $fragment = $matches[3] ?? '';
@@ -40,8 +42,8 @@ class RewriteInternalLinks
                 $target = $articleLookup[$slug] ?? null;
                 if ($target !== null && $target['is_public']) {
                     $resolvedUrl = ($type === 'quick-tip' || $target['content_type'] === 'quick-tip')
-                        ? "/tips/{$slug}{$fragment}"
-                        : "/{$target['track']}/{$slug}{$fragment}";
+                        ? "{$prefix}/tips/{$slug}{$fragment}"
+                        : "{$prefix}/{$target['track']}/{$slug}{$fragment}";
                     $link->setAttribute('href', $resolvedUrl);
                 } else {
                     $label = $sourcePath !== '' ? "{$sourcePath}: " : '';

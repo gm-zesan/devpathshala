@@ -33,6 +33,8 @@ class FrontmatterValidator
     ];
 
     private const OPTIONAL_KEYS = [
+        'locale',
+        'translation_key',
         'summary_en',
         'module',
         'keywords_bn',
@@ -62,6 +64,7 @@ class FrontmatterValidator
      *     frontmatter: array<string, mixed>,
      *     body: string,
      *     hash: string,
+     *     locale?: string,
      *     folderType: string,
      *     filenameSlug: string,
      *     sourcePath: string
@@ -94,6 +97,20 @@ class FrontmatterValidator
 
         $id = $this->requireNonEmptyString($fm, 'id', $path, $errors);
         $slug = $this->requireNonEmptyString($fm, 'slug', $path, $errors);
+        $pathLocale = ($raw['locale'] ?? 'bn') === 'en' ? 'en' : 'bn';
+        $locale = $pathLocale;
+        if (array_key_exists('locale', $fm)) {
+            if (! is_string($fm['locale']) || ! in_array($fm['locale'], ['bn', 'en'], true)) {
+                $errors[] = "{$path}: 'locale' must be 'bn' or 'en'.";
+            } elseif ($fm['locale'] !== $pathLocale) {
+                $errors[] = "{$path}: Frontmatter locale '{$fm['locale']}' does not match directory locale '{$pathLocale}'.";
+            } else {
+                $locale = $fm['locale'];
+            }
+        }
+        $translationKey = (is_string($fm['translation_key'] ?? null) && trim($fm['translation_key']) !== '')
+            ? trim($fm['translation_key'])
+            : (string) $slug;
         $titleBn = $this->requireNonEmptyString($fm, 'title_bn', $path, $errors);
         $titleEn = $this->requireNonEmptyString($fm, 'title_en', $path, $errors);
         $summaryBn = $this->requireNonEmptyString($fm, 'summary_bn', $path, $errors);
@@ -230,7 +247,7 @@ class FrontmatterValidator
 
         if ($strict) {
             $prose = $this->stripCodeFromMarkdown($body);
-            if (preg_match('/[\x{2013}\x{2014}]/u', $prose) === 1) {
+            if ($locale === 'bn' && preg_match('/[\x{2013}\x{2014}]/u', $prose) === 1) {
                 $errors[] = "{$path}: Found em-dash or en-dash in Bangla prose (--strict mode).";
             }
         }
@@ -250,6 +267,8 @@ class FrontmatterValidator
         $article = new ParsedArticle(
             id: (string) $id,
             slug: (string) $slug,
+            locale: $locale,
+            translationKey: $translationKey,
             sourcePath: $path,
             folderType: $raw['folderType'],
             filenameSlug: $raw['filenameSlug'],
@@ -293,12 +312,17 @@ class FrontmatterValidator
         $errors = [];
         $warnings = [];
 
+        $localeSlugs = [];
         $slugs = [];
         foreach ($articles as $article) {
-            if (isset($slugs[$article->slug])) {
-                $errors[] = "Duplicate slug '{$article->slug}' in {$article->sourcePath} and {$slugs[$article->slug]->sourcePath}.";
+            $compositeKey = "{$article->locale}:{$article->slug}";
+            if (isset($localeSlugs[$compositeKey])) {
+                $errors[] = "Duplicate slug '{$article->slug}' for locale '{$article->locale}' in {$article->sourcePath} and {$localeSlugs[$compositeKey]->sourcePath}.";
             }
-            $slugs[$article->slug] = $article;
+            $localeSlugs[$compositeKey] = $article;
+            if (! isset($slugs[$article->slug]) || $article->locale === 'bn') {
+                $slugs[$article->slug] = $article;
+            }
         }
 
         $navLessonIds = [];
@@ -342,7 +366,7 @@ class FrontmatterValidator
             }
 
             $prose = $this->stripCodeFromMarkdown($article->markdownBody);
-            if (preg_match_all('/\(\/content\/[^\/]+\/([a-z0-9-]+)\.md(?:#[^)]*)?\)/', $prose, $linkMatches)) {
+            if (preg_match_all('/\(\/(?:content|bn|en)\/[^\/]+\/([a-z0-9-]+)\.md(?:#[^)]*)?\)/', $prose, $linkMatches)) {
                 foreach ($linkMatches[1] as $targetSlug) {
                     if (! isset($slugs[$targetSlug]) && ! isset($navLessonIds[$targetSlug])) {
                         $errors[] = "{$article->sourcePath}: Unknown internal link target '{$targetSlug}'.";

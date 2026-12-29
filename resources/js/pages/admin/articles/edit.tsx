@@ -244,7 +244,7 @@ export default function AdminArticleEdit({
                                             )
                                         }
                                         placeholder={article.title_bn}
-                                        className="mt-1.5 h-10 w-full rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-950 focus:border-teal-600 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-teal-400"
+                                        className="mt-1.5 h-10 w-full rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-950 focus:border-zinc-950 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-white"
                                     />
                                     {form.errors.seo_title && (
                                         <p className="mt-1 text-xs text-red-600">
@@ -277,7 +277,7 @@ export default function AdminArticleEdit({
                                                 e.target.value,
                                             )
                                         }
-                                        className="mt-1.5 w-full rounded-lg border border-zinc-200 bg-white p-3 text-sm text-zinc-950 focus:border-teal-600 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-teal-400"
+                                        className="mt-1.5 w-full rounded-lg border border-zinc-200 bg-white p-3 text-sm text-zinc-950 focus:border-zinc-950 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-white"
                                     />
                                     {form.errors.seo_description && (
                                         <p className="mt-1 text-xs text-red-600">
@@ -393,7 +393,7 @@ export default function AdminArticleEdit({
                                                     Number(e.target.value),
                                                 )
                                             }
-                                            className="mt-1.5 h-9 w-full rounded-lg border border-zinc-200 bg-white px-3 font-mono text-xs text-zinc-950 tabular-nums focus:border-teal-600 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-teal-400"
+                                            className="mt-1.5 h-9 w-full rounded-lg border border-zinc-200 bg-white px-3 font-mono text-xs text-zinc-950 tabular-nums focus:border-zinc-950 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-white"
                                         />
                                     </div>
 
@@ -408,7 +408,7 @@ export default function AdminArticleEdit({
                                                     e.target.checked,
                                                 )
                                             }
-                                            className="size-4 rounded border-zinc-300 text-teal-600 focus:ring-teal-600 dark:border-zinc-700"
+                                            className="size-4 rounded border-zinc-300 text-zinc-950 focus:ring-zinc-950 dark:border-zinc-700"
                                         />
                                     </label>
                                 </div>
@@ -421,7 +421,7 @@ export default function AdminArticleEdit({
                 <div
                     className={`sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 backdrop-blur-md transition-all duration-200 ${
                         hasUnsavedChanges
-                            ? 'border-teal-500/40 bg-white/95 shadow-sm dark:border-teal-400/30 dark:bg-[#18181B]/95'
+                            ? 'border-zinc-400 bg-white/95 shadow-sm dark:border-zinc-600 dark:bg-[#18181B]/95'
                             : 'border-zinc-200/80 bg-white/90 dark:border-zinc-800 dark:bg-[#111113]/90'
                     }`}
                 >
@@ -429,7 +429,7 @@ export default function AdminArticleEdit({
                         <span
                             className={`inline-block size-2 rounded-full ${
                                 hasUnsavedChanges
-                                    ? 'bg-teal-600 dark:bg-teal-400'
+                                    ? 'bg-zinc-950 dark:bg-white'
                                     : 'bg-zinc-300 dark:bg-zinc-700'
                             }`}
                         />

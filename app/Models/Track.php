@@ -14,6 +14,7 @@ use Illuminate\Support\Carbon;
  * @property string $title_en
  * @property string $title_bn
  * @property string|null $description_bn
+ * @property string|null $description_en
  * @property int $sort_order
  * @property bool $is_visible
  * @property Carbon|null $created_at
@@ -26,6 +27,7 @@ class Track extends Model
         'title_en',
         'title_bn',
         'description_bn',
+        'description_en',
         'sort_order',
         'is_visible',
     ];

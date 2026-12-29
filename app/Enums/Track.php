@@ -27,4 +27,9 @@ enum Track: string
             self::Shared => 'Shared: Rust, Go and PHP',
         };
     }
+
+    public function labelFor(string $locale): string
+    {
+        return $locale === 'en' ? $this->labelEn() : $this->labelBn();
+    }
 }

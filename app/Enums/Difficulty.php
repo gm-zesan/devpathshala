@@ -18,4 +18,18 @@ enum Difficulty: string
             self::Advanced => 'অ্যাডভান্সড',
         };
     }
+
+    public function labelEn(): string
+    {
+        return match ($this) {
+            self::Beginner => 'Beginner',
+            self::Intermediate => 'Intermediate',
+            self::Advanced => 'Advanced',
+        };
+    }
+
+    public function labelFor(string $locale): string
+    {
+        return $locale === 'en' ? $this->labelEn() : $this->labelBn();
+    }
 }

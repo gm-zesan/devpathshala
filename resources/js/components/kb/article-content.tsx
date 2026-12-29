@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useLocale } from '@/hooks/use-locale';
 
 const COPY_ICON_SVG =
     '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
@@ -42,8 +43,20 @@ function writePreferredLang(lang: string): void {
     }
 }
 
-export function ArticleContent({ html }: { html: string }) {
+export function ArticleContent({
+    html,
+    contentLang,
+}: {
+    html: string;
+    contentLang?: string;
+}) {
     const containerRef = useRef<HTMLDivElement>(null);
+    const { t, locale } = useLocale();
+    const copyLabel = t('code.copy');
+    const copiedLabel = t('code.copied');
+    const copyFailedLabel = t('code.copy_failed');
+    const copyAria = t('code.copy_aria');
+    const compareAria = t('code.compare_aria');
 
     useEffect(() => {
         const root = containerRef.current;
@@ -91,7 +104,7 @@ export function ArticleContent({ html }: { html: string }) {
 
             const tablist = document.createElement('div');
             tablist.setAttribute('role', 'tablist');
-            tablist.setAttribute('aria-label', 'কোড ভাষা তুলনা');
+            tablist.setAttribute('aria-label', compareAria);
             tablist.className = 'code-compare-tablist';
 
             const tabs: HTMLButtonElement[] = [];
@@ -179,14 +192,15 @@ export function ArticleContent({ html }: { html: string }) {
             }
         }
 
-        // 2. Attach copy-to-clipboard behavior with icon + 1.5s teal checkmark morph
+        // 2. Attach copy-to-clipboard behavior with icon + 1.5s checkmark morph
         const copyButtons = Array.from(
             root.querySelectorAll<HTMLButtonElement>('[data-copy-code]'),
         );
 
         const setCopyIdle = (btn: HTMLButtonElement) => {
             btn.removeAttribute('data-copied');
-            btn.innerHTML = `${COPY_ICON_SVG}<span>কপি</span>`;
+            btn.setAttribute('aria-label', copyAria);
+            btn.innerHTML = `${COPY_ICON_SVG}<span>${copyLabel}</span>`;
         };
 
         for (const button of copyButtons) {
@@ -206,13 +220,13 @@ export function ArticleContent({ html }: { html: string }) {
                 try {
                     await navigator.clipboard.writeText(text);
                     button.setAttribute('data-copied', 'true');
-                    button.innerHTML = `${CHECK_ICON_SVG}<span>কপি হয়েছে</span>`;
+                    button.innerHTML = `${CHECK_ICON_SVG}<span>${copiedLabel}</span>`;
                     window.clearTimeout(timer);
                     timer = window.setTimeout(() => {
                         setCopyIdle(button);
                     }, 1500);
                 } catch {
-                    button.textContent = 'ব্যর্থ';
+                    button.textContent = copyFailedLabel;
                 }
             };
 
@@ -324,11 +338,12 @@ export function ArticleContent({ html }: { html: string }) {
                 cleanup();
             }
         };
-    }, [html]);
+    }, [html, copyLabel, copiedLabel, copyFailedLabel, copyAria, compareAria]);
 
     return (
         <div
             ref={containerRef}
+            lang={contentLang ?? locale}
             className="prose-devpathshala"
             dangerouslySetInnerHTML={{ __html: html }}
         />

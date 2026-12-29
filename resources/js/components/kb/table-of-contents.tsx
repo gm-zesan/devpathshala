@@ -1,8 +1,16 @@
 import { ChevronDown, List } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useLocale } from '@/hooks/use-locale';
 import type { TocItem } from '@/types/kb';
 
-export function TableOfContents({ toc }: { toc: TocItem[] }) {
+export function TableOfContents({
+    toc,
+    variant = 'desktop',
+}: {
+    toc: TocItem[];
+    variant?: 'mobile' | 'desktop';
+}) {
+    const { t } = useLocale();
     const [activeId, setActiveId] = useState<string>('');
     const [mobileExpanded, setMobileExpanded] = useState(false);
 
@@ -43,7 +51,7 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
                 }
             },
             {
-                rootMargin: '-80px 0px -65% 0px',
+                rootMargin: '-88px 0px -65% 0px',
                 threshold: [0, 1],
             },
         );
@@ -71,8 +79,8 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
                             onClick={onPick}
                             className={`block transition-colors duration-150 ${
                                 isActive
-                                    ? 'font-medium text-teal-700 dark:text-teal-400'
-                                    : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                                    ? 'font-medium text-zinc-950 dark:text-white'
+                                    : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                             }`}
                         >
                             {item.text}
@@ -89,8 +97,8 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
                                                 onClick={onPick}
                                                 className={`block text-[12.5px] leading-snug transition-colors duration-150 ${
                                                     childActive
-                                                        ? 'font-medium text-teal-700 dark:text-teal-400'
-                                                        : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                                                        ? 'font-medium text-zinc-950 dark:text-white'
+                                                        : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                                 }`}
                                             >
                                                 {child.text}
@@ -106,9 +114,8 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
         </ul>
     );
 
-    return (
-        <>
-            {/* Mobile / tablet collapsible TOC */}
+    if (variant === 'mobile') {
+        return (
             <div className="mb-6 rounded-xl border border-zinc-200 bg-white xl:hidden dark:border-zinc-800 dark:bg-zinc-900">
                 <button
                     type="button"
@@ -118,7 +125,7 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
                 >
                     <span className="flex items-center gap-2">
                         <List className="size-4 text-primary" />
-                        <span>এই পাতায়</span>
+                        <span>{t('toc.heading')}</span>
                     </span>
                     <ChevronDown
                         className={`size-4 text-zinc-400 transition-transform ${
@@ -132,16 +139,17 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
                     </div>
                 )}
             </div>
+        );
+    }
 
-            {/* Desktop sticky right TOC */}
-            <aside className="hidden xl:block xl:w-[228px] xl:shrink-0">
-                <div className="sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto px-4 py-10">
-                    <p className="mb-3 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                        এই পাতায়
-                    </p>
-                    {renderList()}
-                </div>
-            </aside>
-        </>
+    return (
+        <aside className="hidden xl:col-span-3 xl:block">
+            <div className="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto py-10 pl-4">
+                <p className="mb-3 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                    {t('toc.heading')}
+                </p>
+                {renderList()}
+            </div>
+        </aside>
     );
 }

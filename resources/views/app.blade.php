@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
+<html lang="{{ app()->getLocale() === 'en' ? 'en' : 'bn' }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,6 +33,21 @@
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+        @if (! app()->runningUnitTests() && ! file_exists(public_path('hot')) && file_exists(public_path('build/manifest.json')))
+            @php
+                $manifest = json_decode((string) file_get_contents(public_path('build/manifest.json')), true) ?: [];
+                $preloadBodyFonts = [
+                    'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
+                    'node_modules/@fontsource-variable/anek-bangla/files/anek-bangla-bengali-wght-normal.woff2',
+                ];
+            @endphp
+            @foreach ($preloadBodyFonts as $fontKey)
+                @if (isset($manifest[$fontKey]['file']))
+                    <link rel="preload" href="{{ asset('build/' . $manifest[$fontKey]['file']) }}" as="font" type="font/woff2" crossorigin>
+                @endif
+            @endforeach
+        @endif
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])

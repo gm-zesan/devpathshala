@@ -27,10 +27,10 @@ type RecentArticleRow = {
 
 function statusDotClass(status: string): string {
     if (status === 'verified' || status === 'published') {
-        return 'bg-emerald-500';
+        return 'bg-[#16A34A]';
     }
     if (status === 'draft' || status === 'needs-update') {
-        return 'bg-amber-500';
+        return 'bg-[#D97706]';
     }
 
     return 'bg-zinc-400';
@@ -144,7 +144,7 @@ export default function AdminDashboard({
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                 <div
-                                    className="h-full rounded-full bg-teal-600 dark:bg-teal-400"
+                                    className="h-full rounded-full bg-zinc-950 dark:bg-white"
                                     style={{ width: `${articlesPercent}%` }}
                                 />
                             </div>
@@ -166,7 +166,7 @@ export default function AdminDashboard({
                                 সবগুলো ক্যাটাগরিভুক্ত ও সক্রিয়
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                                <div className="h-full w-full rounded-full bg-teal-600 dark:bg-teal-400" />
+                                <div className="h-full w-full rounded-full bg-zinc-950 dark:bg-white" />
                             </div>
                         </div>
                     </div>
@@ -188,7 +188,7 @@ export default function AdminDashboard({
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                 <div
-                                    className="h-full rounded-full bg-teal-600 dark:bg-teal-400"
+                                    className="h-full rounded-full bg-zinc-950 dark:bg-white"
                                     style={{ width: `${curriculumPercent}%` }}
                                 />
                             </div>
@@ -211,8 +211,8 @@ export default function AdminDashboard({
                                 <span
                                     className={`inline-block size-1.5 rounded-full ${
                                         stats.searchHealthy
-                                            ? 'bg-emerald-500'
-                                            : 'bg-amber-500'
+                                            ? 'bg-[#16A34A]'
+                                            : 'bg-[#D97706]'
                                     }`}
                                 />
                                 <span>
@@ -223,7 +223,7 @@ export default function AdminDashboard({
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                 <div
-                                    className="h-full rounded-full bg-teal-600 dark:bg-teal-400"
+                                    className="h-full rounded-full bg-zinc-950 dark:bg-white"
                                     style={{ width: `${ftsPercent}%` }}
                                 />
                             </div>
@@ -247,7 +247,7 @@ export default function AdminDashboard({
                                 </div>
                                 <Link
                                     href="/admin/articles"
-                                    className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
+                                    className="inline-flex items-center gap-1 text-xs font-medium text-zinc-950 hover:underline dark:text-white"
                                 >
                                     <span>সব দেখো</span>
                                     <ArrowRight className="size-3.5" />
@@ -276,7 +276,7 @@ export default function AdminDashboard({
                                                 <td className="px-4 py-3.5">
                                                     <Link
                                                         href={`/admin/articles/${article.id}`}
-                                                        className="font-medium text-zinc-900 hover:text-teal-700 dark:text-zinc-100 dark:hover:text-teal-400"
+                                                        className="font-medium text-zinc-900 hover:underline dark:text-zinc-100"
                                                     >
                                                         {article.title_bn}
                                                     </Link>
@@ -305,7 +305,7 @@ export default function AdminDashboard({
                                                 <td className="px-4 py-3.5 text-right">
                                                     <Link
                                                         href={`/admin/articles/${article.id}/edit`}
-                                                        className="text-xs font-medium text-zinc-500 opacity-70 transition-opacity group-hover:opacity-100 hover:text-teal-700 dark:text-zinc-400 dark:hover:text-teal-400"
+                                                        className="text-xs font-medium text-zinc-500 opacity-70 transition-opacity group-hover:opacity-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                                                     >
                                                         এডিট
                                                     </Link>
@@ -354,7 +354,7 @@ export default function AdminDashboard({
                                             </div>
                                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                                 <div
-                                                    className="h-full rounded-full bg-teal-600 dark:bg-teal-400"
+                                                    className="h-full rounded-full bg-zinc-950 dark:bg-white"
                                                     style={{ width: `${pct}%` }}
                                                 />
                                             </div>
@@ -372,7 +372,7 @@ export default function AdminDashboard({
                                 {lastSync && (
                                     <Link
                                         href={`/admin/sync/${lastSync.id}`}
-                                        className="font-mono text-xs text-teal-700 hover:underline dark:text-teal-400"
+                                        className="font-mono text-xs text-zinc-950 hover:underline dark:text-white"
                                     >
                                         #{lastSync.id} লগ
                                     </Link>
@@ -393,7 +393,7 @@ export default function AdminDashboard({
                                     className="flex items-center justify-between rounded-lg border border-zinc-200/80 px-3.5 py-2.5 text-xs font-medium text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800/50"
                                 >
                                     <span className="flex items-center gap-2">
-                                        <RefreshCw className="size-3.5 text-teal-600 dark:text-teal-400" />
+                                        <RefreshCw className="size-3.5 text-zinc-500 dark:text-zinc-400" />
                                         kb:sync রান করো
                                     </span>
                                     <ArrowRight className="size-3.5 text-zinc-400" />

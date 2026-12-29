@@ -15,7 +15,7 @@ use stdClass;
 class SearchService
 {
     /**
-     * @param  array{q?: ?string, track?: ?string, content_type?: ?string, difficulty?: ?string}  $filters
+     * @param  array{q?: ?string, track?: ?string, content_type?: ?string, difficulty?: ?string, locale?: ?string}  $filters
      * @return list<array<string, mixed>>
      */
     public function search(array $filters, int $limit = 30): array
@@ -24,13 +24,14 @@ class SearchService
         $track = $filters['track'] ?? null;
         $contentType = $filters['content_type'] ?? null;
         $difficulty = $filters['difficulty'] ?? null;
+        $locale = ($filters['locale'] ?? 'bn') === 'en' ? 'en' : 'bn';
 
         if ($rawQuery === '') {
             if ($track === null && $contentType === null && $difficulty === null) {
                 return [];
             }
 
-            return $this->filterOnly($track, $contentType, $difficulty, $limit);
+            return $this->filterOnly($track, $contentType, $difficulty, $locale, $limit);
         }
 
         $ftsQuery = $this->buildFtsQuery($rawQuery);
@@ -54,7 +55,8 @@ class SearchService
             $bindings[] = $difficulty;
         }
 
-        $bindings[] = $limit;
+        $bindings[] = $locale;
+        $bindings[] = $limit * 2;
         $whereSql = implode(' AND ', $where);
 
         /** @var list<stdClass> $rows */
@@ -62,6 +64,8 @@ class SearchService
             "SELECT
                 a.id,
                 a.slug,
+                a.locale,
+                a.translation_key,
                 a.track,
                 a.content_type,
                 a.category,
@@ -78,33 +82,48 @@ class SearchService
             WHERE {$whereSql}
               AND a.is_listed = 1
               AND COALESCE(a.admin_status_override, a.status) IN ('verified', 'published')
-            ORDER BY rank_score ASC
+            ORDER BY (CASE WHEN a.locale = ? THEN 0 ELSE 1 END) ASC, rank_score ASC
             LIMIT ?",
             $bindings,
         );
 
-        return array_map(fn (stdClass $row): array => $this->formatRow($row), $rows);
+        $seenKeys = [];
+        $results = [];
+        foreach ($rows as $row) {
+            $dedupeKey = (string) ($row->translation_key ?: $row->slug);
+            if (isset($seenKeys[$dedupeKey])) {
+                continue;
+            }
+            $seenKeys[$dedupeKey] = true;
+            $results[] = $this->formatRow($row, $locale);
+            if (count($results) >= $limit) {
+                break;
+            }
+        }
+
+        return $results;
     }
 
     /**
      * @return list<array<string, mixed>>
      */
-    public function suggestions(string $query, int $limit = 8): array
+    public function suggestions(string $query, string $locale = 'bn', int $limit = 8): array
     {
-        return $this->search(['q' => $query], $limit);
+        return $this->search(['q' => $query, 'locale' => $locale], $limit);
     }
 
     /**
      * @return list<array<string, mixed>>
      */
-    private function filterOnly(?string $track, ?string $contentType, ?string $difficulty, int $limit): array
+    private function filterOnly(?string $track, ?string $contentType, ?string $difficulty, string $locale, int $limit): array
     {
         $query = Article::query()
             ->public()
             ->listed()
+            ->orderByRaw('CASE WHEN locale = ? THEN 0 ELSE 1 END', [$locale])
             ->orderByDesc('verified_at')
             ->orderBy('id')
-            ->limit($limit);
+            ->limit($limit * 2);
 
         if ($track !== null && $track !== '') {
             $query->where('track', $track);
@@ -116,26 +135,53 @@ class SearchService
             $query->where('difficulty', $difficulty);
         }
 
-        return array_values($query->get([
-            'id', 'slug', 'track', 'content_type', 'category', 'difficulty',
+        $articles = $query->get([
+            'id', 'slug', 'locale', 'translation_key', 'track', 'content_type', 'category', 'difficulty',
             'title_bn', 'title_en', 'summary_bn', 'framework_version', 'read_time_min',
-        ])->map(fn (Article $article): array => [
-            'slug' => $article->slug,
-            'track' => $article->track->value,
-            'track_bn' => $article->track->labelBn(),
-            'content_type' => $article->content_type->value,
-            'content_type_bn' => $article->content_type->labelBn(),
-            'category' => $article->category,
-            'difficulty' => $article->difficulty->value,
-            'difficulty_bn' => $article->difficulty->labelBn(),
-            'title_bn' => $article->title_bn,
-            'title_en' => $article->title_en,
-            'summary_bn' => $article->summary_bn,
-            'snippet' => $article->summary_bn,
-            'framework_version' => $article->framework_version,
-            'read_time_min' => $article->read_time_min,
-            'url' => $article->publicUrl(),
-        ])->all());
+        ]);
+
+        $seen = [];
+        $results = [];
+        foreach ($articles as $article) {
+            $dedupeKey = $article->translation_key ?: $article->slug;
+            if (isset($seen[$dedupeKey])) {
+                continue;
+            }
+            $seen[$dedupeKey] = true;
+
+            $isFallback = $locale === 'en' && $article->locale !== 'en';
+            $targetLocale = $locale === 'en' ? 'en' : ($article->locale ?: 'bn');
+
+            $results[] = [
+                'slug' => $article->slug,
+                'locale' => $article->locale ?: 'bn',
+                'is_fallback' => $isFallback,
+                'track' => $article->track->value,
+                'track_bn' => $article->track->labelBn(),
+                'track_label' => $article->track->labelFor($locale),
+                'content_type' => $article->content_type->value,
+                'content_type_bn' => $article->content_type->labelBn(),
+                'content_type_label' => $article->content_type->labelFor($locale),
+                'category' => $article->category,
+                'difficulty' => $article->difficulty->value,
+                'difficulty_bn' => $article->difficulty->labelBn(),
+                'difficulty_label' => $article->difficulty->labelFor($locale),
+                'title' => $locale === 'en' ? ($article->title_en ?: $article->title_bn) : $article->title_bn,
+                'title_bn' => $article->title_bn,
+                'title_en' => $article->title_en,
+                'summary_bn' => $article->summary_bn,
+                'snippet' => $article->summary_bn,
+                'framework_version' => $article->framework_version,
+                'read_time_min' => $article->read_time_min,
+                'url' => $article->publicUrl($targetLocale),
+            ];
+
+            if (count($results) >= $limit) {
+                break;
+            }
+        }
+
+        return $results;
     }
 
     private function buildFtsQuery(string $input): string
@@ -165,11 +211,14 @@ class SearchService
     /**
      * @return array<string, mixed>
      */
-    private function formatRow(stdClass $row): array
+    private function formatRow(stdClass $row, string $locale): array
     {
+        $rowLocale = is_string($row->locale ?? null) && $row->locale !== '' ? $row->locale : 'bn';
+        $isFallback = $locale === 'en' && $rowLocale !== 'en';
+        $prefix = $locale === 'en' || $rowLocale === 'en' ? '/en' : '';
         $url = $row->content_type === 'quick-tip'
-            ? "/tips/{$row->slug}"
-            : "/{$row->track}/{$row->slug}";
+            ? "{$prefix}/tips/{$row->slug}"
+            : "{$prefix}/{$row->track}/{$row->slug}";
 
         $rawSnippet = is_string($row->snippet_raw ?? null) ? $row->snippet_raw : '';
         $safeSnippet = htmlspecialchars($rawSnippet, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -179,17 +228,26 @@ class SearchService
         $typeEnum = ContentType::tryFrom((string) $row->content_type);
         $diffEnum = Difficulty::tryFrom((string) $row->difficulty);
 
+        $titleBn = (string) $row->title_bn;
+        $titleEn = (string) $row->title_en;
+
         return [
             'slug' => (string) $row->slug,
+            'locale' => $rowLocale,
+            'is_fallback' => $isFallback,
             'track' => (string) $row->track,
             'track_bn' => $trackEnum?->labelBn() ?? (string) $row->track,
+            'track_label' => $trackEnum?->labelFor($locale) ?? (string) $row->track,
             'content_type' => (string) $row->content_type,
             'content_type_bn' => $typeEnum?->labelBn() ?? (string) $row->content_type,
+            'content_type_label' => $typeEnum?->labelFor($locale) ?? (string) $row->content_type,
             'category' => (string) $row->category,
             'difficulty' => (string) $row->difficulty,
             'difficulty_bn' => $diffEnum?->labelBn() ?? (string) $row->difficulty,
-            'title_bn' => (string) $row->title_bn,
-            'title_en' => (string) $row->title_en,
+            'difficulty_label' => $diffEnum?->labelFor($locale) ?? (string) $row->difficulty,
+            'title' => $locale === 'en' ? ($titleEn !== '' ? $titleEn : $titleBn) : $titleBn,
+            'title_bn' => $titleBn,
+            'title_en' => $titleEn,
             'summary_bn' => (string) $row->summary_bn,
             'snippet' => $safeSnippet !== '' ? $safeSnippet : htmlspecialchars((string) $row->summary_bn, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
             'framework_version' => $row->framework_version,

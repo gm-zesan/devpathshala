@@ -21,14 +21,23 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 class RenderArticleHtml
 {
     /**
-     * @var array<string, string>
+     * @var array<string, array<string, string>>
      */
     private const CALLOUT_LABELS = [
-        'tip' => 'টিপস',
-        'warning' => 'সতর্কতা',
-        'note' => 'জেনে রাখো',
-        'important' => 'গুরুত্বপূর্ণ',
-        'caution' => 'সাবধান',
+        'bn' => [
+            'tip' => 'টিপস',
+            'warning' => 'সতর্কতা',
+            'note' => 'জেনে রাখো',
+            'important' => 'গুরুত্বপূর্ণ',
+            'caution' => 'সাবধান',
+        ],
+        'en' => [
+            'tip' => 'Tip',
+            'warning' => 'Warning',
+            'note' => 'Note',
+            'important' => 'Important',
+            'caution' => 'Caution',
+        ],
     ];
 
     /**
@@ -92,6 +101,7 @@ class RenderArticleHtml
         array $articleLookup = [],
         string $sourcePath = '',
         bool $stripLeadingH1 = true,
+        string $locale = 'bn',
     ): RenderedArticle {
         $body = str_replace(["\r\n", "\r"], "\n", $markdownBody);
         if ($stripLeadingH1) {
@@ -111,12 +121,12 @@ class RenderArticleHtml
 
         $xpath = new DOMXPath($dom);
 
-        $this->transformCallouts($dom, $xpath);
+        $this->transformCallouts($dom, $xpath, $locale);
         $this->transformCodeBlocks($dom, $xpath);
         $this->wrapTables($dom, $xpath);
 
         $tocResult = $this->tocBuilder->execute($dom, $xpath);
-        $linkWarnings = $this->linkRewriter->execute($dom, $xpath, $articleLookup, $sourcePath);
+        $linkWarnings = $this->linkRewriter->execute($dom, $xpath, $articleLookup, $sourcePath, $locale);
 
         $root = $dom->getElementById('__root__');
         $processedHtml = '';
@@ -142,7 +152,7 @@ class RenderArticleHtml
         );
     }
 
-    private function transformCallouts(DOMDocument $dom, DOMXPath $xpath): void
+    private function transformCallouts(DOMDocument $dom, DOMXPath $xpath, string $locale = 'bn'): void
     {
         $blockquotes = $xpath->query('//div[@id="__root__"]//blockquote');
         if ($blockquotes === false) {
@@ -176,7 +186,8 @@ class RenderArticleHtml
             }
 
             $type = strtolower($match[1]);
-            $label = self::CALLOUT_LABELS[$type] ?? 'নোট';
+            $resolvedLocale = $locale === 'en' ? 'en' : 'bn';
+            $label = self::CALLOUT_LABELS[$resolvedLocale][$type] ?? ($resolvedLocale === 'en' ? 'Note' : 'নোট');
 
             $this->stripCalloutMarkerFromParagraph($firstP);
             if (trim($firstP->textContent) === '' && $firstP->getElementsByTagName('*')->length === 0) {

@@ -16,6 +16,7 @@ class ParseMarkdownFile
      *     frontmatter: array<string, mixed>,
      *     body: string,
      *     hash: string,
+     *     locale: string,
      *     folderType: string,
      *     filenameSlug: string,
      *     sourcePath: string
@@ -45,6 +46,7 @@ class ParseMarkdownFile
 
         $frontmatter = $this->normalizeDates($parsedYaml);
         $parts = explode('/', ltrim($relativePath, '/'));
+        $locale = $parts[0] === 'en' ? 'en' : 'bn';
         $folderType = count($parts) >= 3 ? $parts[1] : '';
         $filenameSlug = pathinfo($relativePath, PATHINFO_FILENAME);
 
@@ -52,6 +54,7 @@ class ParseMarkdownFile
             'frontmatter' => $frontmatter,
             'body' => ltrim($matches[2], "\n"),
             'hash' => $hash,
+            'locale' => $locale,
             'folderType' => $folderType,
             'filenameSlug' => $filenameSlug,
             'sourcePath' => $relativePath,

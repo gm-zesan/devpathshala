@@ -11,9 +11,9 @@
         "types:check": "tsc --noEmit"
     },
     "dependencies": {
-        "@fontsource/hind-siliguri": "^6.0.0",
-        "@fontsource/jetbrains-mono": "^6.0.1",
-        "@fontsource/noto-sans-bengali": "^6.0.0",
+        "@fontsource-variable/anek-bangla": "^6.0.0",
+        "@fontsource-variable/geist": "^6.0.1",
+        "@fontsource-variable/geist-mono": "^6.0.1",
         "@inertiajs/react": "^3.0.0",
         "@inertiajs/vite": "^3.0.0",
         "@laravel/passkeys": "^0.2.0",

@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\SyncController as AdminSyncController;
 use App\Http\Controllers\Admin\TrackController as AdminTrackController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\QuickTipController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SitemapController;
@@ -22,20 +23,6 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
-
-Route::get('/', HomeController::class)->name('home');
-
-Route::get('/tracks/{track}', TrackController::class)
-    ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
-    ->name('tracks.show');
-
-Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
-Route::get('/tips/{article:slug}', [QuickTipController::class, 'show'])->name('tips.show');
-
-Route::get('/search', [SearchController::class, 'index'])->name('search');
-Route::get('/search/suggest', [SearchController::class, 'suggest'])
-    ->middleware('throttle:60,1')
-    ->name('search.suggest');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/robots.txt', function (): Response {
@@ -51,6 +38,42 @@ Route::get('/robots.txt', function (): Response {
     return response($content, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
 })->name('robots');
 
+// Bangla (default) public routes
+Route::get('/', HomeController::class)->name('home');
+Route::get('/tracks/{track}', TrackController::class)
+    ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
+    ->name('tracks.show');
+Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
+Route::get('/tips/{article}', [QuickTipController::class, 'show'])->name('tips.show');
+Route::get('/search', [SearchController::class, 'index'])->name('search');
+Route::get('/search/suggest', [SearchController::class, 'suggest'])
+    ->middleware('throttle:60,1')
+    ->name('search.suggest');
+Route::post('/subscribe', NewsletterController::class)
+    ->middleware('throttle:10,1')
+    ->name('newsletter.subscribe');
+
+// English public routes under /en
+Route::prefix('en')->name('en.')->group(function (): void {
+    Route::get('/', HomeController::class)->name('home');
+    Route::get('/tracks/{track}', TrackController::class)
+        ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
+        ->name('tracks.show');
+    Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
+    Route::get('/tips/{article}', [QuickTipController::class, 'show'])->name('tips.show');
+    Route::get('/search', [SearchController::class, 'index'])->name('search');
+    Route::get('/search/suggest', [SearchController::class, 'suggest'])
+        ->middleware('throttle:60,1')
+        ->name('search.suggest');
+    Route::post('/subscribe', NewsletterController::class)
+        ->middleware('throttle:10,1')
+        ->name('newsletter.subscribe');
+    Route::get('/{track}/{article}', ArticleController::class)
+        ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
+        ->name('articles.show');
+});
+
+// Admin Panel (untouched)
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
     Route::get('/articles', [AdminArticleController::class, 'index'])->name('articles.index');
@@ -89,6 +112,7 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
 
 require __DIR__.'/settings.php';
 
-Route::get('/{track}/{article:slug}', ArticleController::class)
+// Bangla article catch-all route
+Route::get('/{track}/{article}', ArticleController::class)
     ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
     ->name('articles.show');
