@@ -10,10 +10,15 @@ use App\Models\NewsletterSubscriber;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class SendNewsletterCampaignJob implements ShouldQueue
 {
     use Queueable;
+
+    public int $timeout = 600;
+
+    public int $tries = 1;
 
     public function __construct(
         public readonly int $campaignId,
@@ -47,8 +52,12 @@ class SendNewsletterCampaignJob implements ShouldQueue
 
         $query->chunkById(100, function ($subscribers) use ($campaign, &$sentCount): void {
             foreach ($subscribers as $subscriber) {
-                Mail::to($subscriber->email)->send(new NewsletterCampaignMail($campaign, $subscriber));
-                $sentCount++;
+                try {
+                    Mail::to($subscriber->email)->send(new NewsletterCampaignMail($campaign, $subscriber));
+                    $sentCount++;
+                } catch (Throwable $e) {
+                    report($e);
+                }
             }
 
             $campaign->update([
