@@ -34,6 +34,10 @@ class SearchService
             return $this->filterOnly($track, $contentType, $difficulty, $locale, $limit);
         }
 
+        if (DB::getDriverName() !== 'sqlite') {
+            return $this->searchRelational($rawQuery, $track, $contentType, $difficulty, $locale, $limit);
+        }
+
         $ftsQuery = $this->buildFtsQuery($rawQuery);
         if ($ftsQuery === '') {
             return [];
@@ -110,6 +114,87 @@ class SearchService
     public function suggestions(string $query, string $locale = 'bn', int $limit = 8): array
     {
         return $this->search(['q' => $query, 'locale' => $locale], $limit);
+    }
+
+    private function searchRelational(
+        string $rawQuery,
+        ?string $track,
+        ?string $contentType,
+        ?string $difficulty,
+        string $locale,
+        int $limit,
+    ): array {
+        $normalized = $this->nfc($rawQuery);
+        $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $normalized).'%';
+
+        $where = [
+            '(s.title_bn LIKE ? OR s.title_en LIKE ? OR s.summary_bn LIKE ? OR s.headings_text LIKE ? OR s.tags LIKE ? OR s.plain_text LIKE ?)',
+        ];
+        $bindings = [$like, $like, $like, $like, $like, $like];
+
+        if ($track !== null && $track !== '') {
+            $where[] = 'a.track = ?';
+            $bindings[] = $track;
+        }
+        if ($contentType !== null && $contentType !== '') {
+            $where[] = 'a.content_type = ?';
+            $bindings[] = $contentType;
+        }
+        if ($difficulty !== null && $difficulty !== '') {
+            $where[] = 'a.difficulty = ?';
+            $bindings[] = $difficulty;
+        }
+
+        $bindings[] = $locale;
+        $bindings[] = $like;
+        $bindings[] = $like;
+        $bindings[] = $limit * 2;
+        $whereSql = implode(' AND ', $where);
+
+        /** @var list<stdClass> $rows */
+        $rows = DB::select(
+            "SELECT
+                a.id,
+                a.slug,
+                a.locale,
+                a.translation_key,
+                a.track,
+                a.content_type,
+                a.category,
+                a.difficulty,
+                a.title_bn,
+                a.title_en,
+                a.summary_bn,
+                a.framework_version,
+                a.read_time_min,
+                a.summary_bn AS snippet_raw
+            FROM article_search AS s
+            INNER JOIN articles AS a ON a.id = s.rowid
+            WHERE {$whereSql}
+              AND a.is_listed = 1
+              AND COALESCE(a.admin_status_override, a.status) IN ('verified', 'published')
+            ORDER BY (CASE WHEN a.locale = ? THEN 0 ELSE 1 END) ASC,
+                     (CASE WHEN s.title_bn LIKE ? OR s.title_en LIKE ? THEN 0 ELSE 1 END) ASC,
+                     a.id ASC
+            LIMIT ?",
+            $bindings,
+        );
+
+        $seenKeys = [];
+        $results = [];
+        foreach ($rows as $row) {
+            $dedupeKey = (string) ($row->translation_key ?: $row->slug);
+            if (isset($seenKeys[$dedupeKey])) {
+                continue;
+            }
+            $seenKeys[$dedupeKey] = true;
+            $results[] = $this->formatRow($row, $locale);
+            if (count($results) >= $limit) {
+                break;
+            }
+        }
+
+        return $results;
     }
 
     /**

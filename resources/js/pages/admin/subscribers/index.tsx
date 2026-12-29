@@ -18,6 +18,7 @@ type SubscriberRow = {
     email: string;
     locale: string;
     source: string;
+    is_active: boolean;
     subscribed_at: string;
     subscribed_date: string;
 };
@@ -275,6 +276,7 @@ export default function AdminSubscribersIndex({
                                             />
                                         </th>
                                         <th className="px-4 py-3">Email</th>
+                                        <th className="px-4 py-3">Status</th>
                                         <th className="px-4 py-3">Locale</th>
                                         <th className="px-4 py-3">Source</th>
                                         <th className="px-4 py-3">Subscribed</th>
@@ -304,6 +306,16 @@ export default function AdminSubscribersIndex({
                                             </td>
                                             <td className="px-4 py-3.5 font-mono text-[13px] font-medium text-zinc-900 dark:text-zinc-100">
                                                 {row.email}
+                                            </td>
+                                            <td className="px-4 py-3.5">
+                                                <span className="inline-flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300">
+                                                    <span
+                                                        className={`size-1.5 rounded-full ${row.is_active ? 'bg-emerald-600' : 'bg-zinc-400'}`}
+                                                    />
+                                                    {row.is_active
+                                                        ? 'Active'
+                                                        : 'Unsubscribed'}
+                                                </span>
                                             </td>
                                             <td className="px-4 py-3.5 font-mono text-xs text-zinc-600 dark:text-zinc-400">
                                                 {row.locale}

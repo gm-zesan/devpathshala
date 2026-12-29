@@ -43,11 +43,13 @@ class SubscriberController extends Controller
             'locale',
             'source',
             'subscribed_at',
+            'unsubscribed_at',
         ])->onEachSide(1)->withQueryString()->through(fn (NewsletterSubscriber $subscriber): array => [
             'id' => $subscriber->id,
             'email' => $subscriber->email,
             'locale' => $subscriber->locale,
             'source' => $subscriber->source,
+            'is_active' => $subscriber->unsubscribed_at === null,
             'subscribed_at' => $subscriber->subscribed_at->toIso8601String(),
             'subscribed_date' => $subscriber->subscribed_at->toDateString(),
         ]);

@@ -10,6 +10,7 @@ import {
     Lightbulb,
     Mail,
     RefreshCw,
+    Send,
     Settings,
 } from 'lucide-react';
 import AppLogoIcon from '@/components/app-logo-icon';
@@ -65,6 +66,11 @@ const adminContentItems: SidebarNavItem[] = [
         title: 'Subscribers',
         href: '/admin/subscribers',
         icon: Mail,
+    },
+    {
+        title: 'Newsletters',
+        href: '/admin/newsletters',
+        icon: Send,
     },
 ];
 

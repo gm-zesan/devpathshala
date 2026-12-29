@@ -1,10 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
+use App\Models\NewsletterCampaign;
+use App\Models\NewsletterSubscriber;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +20,66 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $admin = User::query()->firstOrNew([
+            'email' => 'gmzesan7767@gmail.com',
         ]);
+
+        if (! $admin->exists) {
+            $admin->name = 'G.M Zesan';
+            $admin->username = 'gmzesan';
+            $admin->headline = 'Full-Stack Software Engineer';
+            $admin->email_verified_at = now();
+            $admin->password = Hash::make('password');
+        }
+
+        $admin->is_admin = true;
+        $admin->save();
+
+        $subscribers = [
+            ['email' => 'rahim.dev@example.com', 'locale' => 'bn', 'source' => 'footer', 'days_ago' => 6, 'unsubscribed' => false],
+            ['email' => 'karim.rust@example.com', 'locale' => 'bn', 'source' => 'footer', 'days_ago' => 5, 'unsubscribed' => false],
+            ['email' => 'nusrat.go@example.com', 'locale' => 'bn', 'source' => 'footer', 'days_ago' => 3, 'unsubscribed' => false],
+            ['email' => 'tanvir.php@example.com', 'locale' => 'bn', 'source' => 'footer', 'days_ago' => 2, 'unsubscribed' => true],
+            ['email' => 'alex.laravel@example.com', 'locale' => 'en', 'source' => 'footer', 'days_ago' => 4, 'unsubscribed' => false],
+            ['email' => 'sarah.backend@example.com', 'locale' => 'en', 'source' => 'footer', 'days_ago' => 1, 'unsubscribed' => false],
+        ];
+
+        foreach ($subscribers as $row) {
+            NewsletterSubscriber::query()->firstOrCreate(
+                ['email' => $row['email']],
+                [
+                    'locale' => $row['locale'],
+                    'source' => $row['source'],
+                    'subscribed_at' => now()->subDays($row['days_ago']),
+                    'unsubscribed_at' => $row['unsubscribed'] ? now()->subDay() : null,
+                ],
+            );
+        }
+
+        NewsletterCampaign::query()->firstOrCreate(
+            ['subject' => 'Laravel Rust Queue ও Validation গাইড প্রকাশিত হয়েছে'],
+            [
+                'locale' => 'bn',
+                'body_markdown' => "আসসালামু আলাইকুম,\n\nDevPathshala-তে নতুন **Laravel Rust Queue** এবং **Form Request Validation** গাইড যুক্ত হয়েছে।\n\n- রিয়েল-ওয়ার্ল্ড DeshCourier উদাহরণ\n- PHP বনাম Rust কোড তুলনা\n\nসবগুলো গাইড পড়তে সাইটে ভিজিট করো।",
+                'status' => 'sent',
+                'recipients_count' => 3,
+                'sent_count' => 3,
+                'sent_at' => now()->subDays(2),
+                'created_by' => $admin->id,
+            ],
+        );
+
+        NewsletterCampaign::query()->firstOrCreate(
+            ['subject' => 'Weekly Digest: Laravel Go Routing & Middleware'],
+            [
+                'locale' => 'all',
+                'body_markdown' => "Hello developers,\n\nThis week we added new **Laravel Go** guides covering typed routing, middleware pipelines, and benchmark tips.\n\nHappy building!",
+                'status' => 'draft',
+                'recipients_count' => 0,
+                'sent_count' => 0,
+                'sent_at' => null,
+                'created_by' => $admin->id,
+            ],
+        );
     }
 }

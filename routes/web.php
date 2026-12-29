@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ModuleController as AdminModuleController;
+use App\Http\Controllers\Admin\NewsletterCampaignController as AdminNewsletterCampaignController;
 use App\Http\Controllers\Admin\PreviewController as AdminPreviewController;
 use App\Http\Controllers\Admin\QuickTipController as AdminQuickTipController;
 use App\Http\Controllers\Admin\SearchHealthController as AdminSearchHealthController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Admin\TrackController as AdminTrackController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\NewsletterUnsubscribeController;
 use App\Http\Controllers\QuickTipController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SitemapController;
@@ -53,6 +55,9 @@ Route::get('/search/suggest', [SearchController::class, 'suggest'])
 Route::post('/subscribe', NewsletterController::class)
     ->middleware('throttle:10,1')
     ->name('newsletter.subscribe');
+Route::get('/unsubscribe/{token}', NewsletterUnsubscribeController::class)
+    ->where('token', '[A-Za-z0-9]+')
+    ->name('newsletter.unsubscribe');
 
 // English public routes under /en
 Route::prefix('en')->name('en.')->group(function (): void {
@@ -69,6 +74,9 @@ Route::prefix('en')->name('en.')->group(function (): void {
     Route::post('/subscribe', NewsletterController::class)
         ->middleware('throttle:10,1')
         ->name('newsletter.subscribe');
+    Route::get('/unsubscribe/{token}', NewsletterUnsubscribeController::class)
+        ->where('token', '[A-Za-z0-9]+')
+        ->name('newsletter.unsubscribe');
     Route::get('/{track}/{article}', ArticleController::class)
         ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
         ->name('articles.show');
@@ -92,6 +100,15 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/subscribers/export', [AdminSubscriberController::class, 'export'])->name('subscribers.export');
     Route::post('/subscribers/bulk-delete', [AdminSubscriberController::class, 'bulkDestroy'])->name('subscribers.bulk-delete');
     Route::delete('/subscribers/{subscriber}', [AdminSubscriberController::class, 'destroy'])->name('subscribers.destroy');
+
+    Route::get('/newsletters', [AdminNewsletterCampaignController::class, 'index'])->name('newsletters.index');
+    Route::get('/newsletters/create', [AdminNewsletterCampaignController::class, 'create'])->name('newsletters.create');
+    Route::post('/newsletters', [AdminNewsletterCampaignController::class, 'store'])->name('newsletters.store');
+    Route::get('/newsletters/{campaign}', [AdminNewsletterCampaignController::class, 'show'])->name('newsletters.show');
+    Route::get('/newsletters/{campaign}/edit', [AdminNewsletterCampaignController::class, 'edit'])->name('newsletters.edit');
+    Route::put('/newsletters/{campaign}', [AdminNewsletterCampaignController::class, 'update'])->name('newsletters.update');
+    Route::post('/newsletters/{campaign}/send', [AdminNewsletterCampaignController::class, 'send'])->name('newsletters.send');
+    Route::delete('/newsletters/{campaign}', [AdminNewsletterCampaignController::class, 'destroy'])->name('newsletters.destroy');
     Route::get('/tracks', AdminTrackController::class)->name('tracks.index');
     Route::patch('/tracks/{track}/visibility', [AdminTrackController::class, 'toggleVisibility'])->name('tracks.visibility');
     Route::patch('/modules/reorder', [AdminModuleController::class, 'reorder'])->name('modules.reorder');

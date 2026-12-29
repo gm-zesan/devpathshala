@@ -167,6 +167,9 @@
   "newsletter.success": "You're subscribed. We'll notify you when new guides publish.",
   "newsletter.already": "You're already subscribed — updates are on the way as new guides ship.",
   "newsletter.privacy": "Unsubscribe cleanly at any time.",
+  "newsletter.unsubscribed_title": "You're unsubscribed",
+  "newsletter.unsubscribed_body": "Your email address has been removed from our newsletter list. You can re-subscribe anytime from the footer.",
+  "newsletter.back_home": "Back to home",
 
   "not_found.title": "Page not found",
   "not_found.description": "The page you requested could not be found or has not been published yet. Search below or visit a learning track.",
