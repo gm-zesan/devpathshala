@@ -26,13 +26,13 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
+use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/robots.txt', function (): Response {
     $sitemapUrl = url('/sitemap.xml');
     $content = implode("\n", [
         'User-agent: *',
-        'Allow: /',
         'Disallow: /admin',
         '',
         "Sitemap: {$sitemapUrl}",
@@ -48,14 +48,17 @@ Route::get('/tracks/{track}', TrackController::class)
     ->name('tracks.show');
 Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
 Route::get('/tips/{article}', [QuickTipController::class, 'show'])->name('tips.show');
-Route::get('/search', [SearchController::class, 'index'])->name('search');
+Route::get('/search', [SearchController::class, 'index'])
+    ->middleware('throttle:60,1')
+    ->name('search');
 Route::get('/search/suggest', [SearchController::class, 'suggest'])
     ->middleware('throttle:60,1')
     ->name('search.suggest');
 Route::post('/subscribe', NewsletterController::class)
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:newsletter-subscribe')
     ->name('newsletter.subscribe');
 Route::get('/unsubscribe/{token}', NewsletterUnsubscribeController::class)
+    ->middleware('throttle:30,1')
     ->where('token', '[A-Za-z0-9]+')
     ->name('newsletter.unsubscribe');
 
@@ -67,20 +70,28 @@ Route::prefix('en')->name('en.')->group(function (): void {
         ->name('tracks.show');
     Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
     Route::get('/tips/{article}', [QuickTipController::class, 'show'])->name('tips.show');
-    Route::get('/search', [SearchController::class, 'index'])->name('search');
+    Route::get('/search', [SearchController::class, 'index'])
+        ->middleware('throttle:60,1')
+        ->name('search');
     Route::get('/search/suggest', [SearchController::class, 'suggest'])
         ->middleware('throttle:60,1')
         ->name('search.suggest');
     Route::post('/subscribe', NewsletterController::class)
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:newsletter-subscribe')
         ->name('newsletter.subscribe');
     Route::get('/unsubscribe/{token}', NewsletterUnsubscribeController::class)
+        ->middleware('throttle:30,1')
         ->where('token', '[A-Za-z0-9]+')
         ->name('newsletter.unsubscribe');
     Route::get('/{track}/{article}', ArticleController::class)
         ->whereIn('track', ['laravel-rust', 'laravel-go', 'shared'])
         ->name('articles.show');
 });
+
+// Rate limit password reset link requests
+Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+    ->middleware(['guest:'.config('fortify.guard'), 'throttle:6,1'])
+    ->name('password.email');
 
 // Admin Panel (untouched)
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (): void {
