@@ -61,6 +61,8 @@ class ProfileUpdateTest extends TestCase
 
         $this->post(route('logout'));
 
+        config()->set('app.admin_login_secret', '');
+
         $this->post(route('login.store'), [
             'email' => 'Test@Example.com',
             'password' => 'password',

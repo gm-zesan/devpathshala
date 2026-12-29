@@ -16,6 +16,7 @@ class TwoFactorChallengeTest extends TestCase
     {
         parent::setUp();
 
+        config()->set('app.admin_login_secret', '');
         $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
     }
 

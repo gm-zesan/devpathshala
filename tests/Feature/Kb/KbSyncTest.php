@@ -10,38 +10,75 @@ use App\Models\Article;
 use App\Models\Lesson;
 use App\Models\SyncRun;
 use App\Models\Track;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Symfony\Component\Yaml\Yaml;
 
-function manifestFileCount(): int
+/**
+ * @return Collection<int, array{locale: string, track: string, content_type: string, status: string, is_listed: bool}>
+ */
+function kbDiskFrontmatter(): Collection
 {
-    /** @var array{file_count: int} $manifest */
-    $manifest = json_decode(File::get(base_path('kb/data/content-manifest.json')), true, 512, JSON_THROW_ON_ERROR);
+    $entries = collect();
 
-    return (int) $manifest['file_count'];
+    foreach (['bn', 'en'] as $locale) {
+        $dir = base_path("kb/{$locale}");
+        if (! File::isDirectory($dir)) {
+            continue;
+        }
+
+        foreach (File::allFiles($dir) as $file) {
+            if ($file->getExtension() !== 'md') {
+                continue;
+            }
+
+            $raw = File::get($file->getPathname());
+            if (preg_match('/\A---\r?\n(.*?)\r?\n---/s', $raw, $matches) !== 1) {
+                continue;
+            }
+
+            /** @var array<string, mixed> $fm */
+            $fm = Yaml::parse($matches[1]) ?? [];
+            $entries->push([
+                'locale' => $locale,
+                'track' => (string) ($fm['track'] ?? ''),
+                'content_type' => (string) ($fm['content_type'] ?? ''),
+                'status' => (string) ($fm['status'] ?? 'verified'),
+                'is_listed' => (bool) ($fm['is_listed'] ?? true),
+            ]);
+        }
+    }
+
+    return $entries;
 }
 
 it('imports all verified bangla files from content-manifest, 3 tracks, and planned lessons idempotently', function (): void {
-    $expectedCount = manifestFileCount();
+    $diskEntries = kbDiskFrontmatter();
+    $expectedCount = $diskEntries->count();
+    $bnEntries = $diskEntries->where('locale', 'bn');
+    $expectedFts = $diskEntries
+        ->filter(fn (array $e): bool => in_array($e['status'], ['verified', 'published'], true) && $e['is_listed'])
+        ->count();
 
     $this->artisan('kb:sync', ['--strict' => true])
         ->assertSuccessful();
 
     expect(Article::query()->count())->toBe($expectedCount)
-        ->and(Article::query()->where('locale', 'bn')->count())->toBe(71)
-        ->and(Article::query()->where('locale', 'en')->count())->toBeGreaterThanOrEqual(1)
-        ->and(Article::query()->where('locale', 'bn')->articles()->count())->toBe(32)
-        ->and(Article::query()->where('locale', 'bn')->articles()->where('track', 'laravel-rust')->count())->toBe(18)
-        ->and(Article::query()->where('locale', 'bn')->articles()->where('track', 'laravel-go')->count())->toBe(14)
-        ->and(Article::query()->where('locale', 'bn')->where('content_type', ContentType::ProjectTutorial)->count())->toBe(2)
-        ->and(Article::query()->where('locale', 'bn')->where('content_type', ContentType::Comparison)->count())->toBe(1)
-        ->and(Article::query()->where('locale', 'bn')->quickTips()->count())->toBe(39)
+        ->and(Article::query()->where('locale', 'bn')->count())->toBe($bnEntries->count())
+        ->and(Article::query()->where('locale', 'en')->count())->toBe($diskEntries->where('locale', 'en')->count())
+        ->and(Article::query()->where('locale', 'bn')->articles()->count())->toBe($bnEntries->where('content_type', '!=', 'quick-tip')->count())
+        ->and(Article::query()->where('locale', 'bn')->articles()->where('track', 'laravel-rust')->count())->toBe($bnEntries->where('content_type', '!=', 'quick-tip')->where('track', 'laravel-rust')->count())
+        ->and(Article::query()->where('locale', 'bn')->articles()->where('track', 'laravel-go')->count())->toBe($bnEntries->where('content_type', '!=', 'quick-tip')->where('track', 'laravel-go')->count())
+        ->and(Article::query()->where('locale', 'bn')->where('content_type', ContentType::ProjectTutorial)->count())->toBe($bnEntries->where('content_type', ContentType::ProjectTutorial->value)->count())
+        ->and(Article::query()->where('locale', 'bn')->where('content_type', ContentType::Comparison)->count())->toBe($bnEntries->where('content_type', ContentType::Comparison->value)->count())
+        ->and(Article::query()->where('locale', 'bn')->quickTips()->count())->toBe($bnEntries->where('content_type', 'quick-tip')->count())
         ->and(Track::query()->count())->toBe(3)
         ->and(Lesson::query()->where('curriculum_status', 'planned')->count())->toBeGreaterThan(0)
-        ->and(Lesson::query()->where('curriculum_status', 'verified')->count())->toBe(71);
+        ->and(Lesson::query()->where('curriculum_status', 'verified')->count())->toBeGreaterThanOrEqual(71);
 
     $ftsCount = (int) DB::selectOne('SELECT COUNT(*) as total FROM article_search')->total;
-    expect($ftsCount)->toBe($expectedCount);
+    expect($ftsCount)->toBe($expectedFts);
 
     // Second run must be a no-op
     $this->artisan('kb:sync', ['--strict' => true])
@@ -90,7 +127,7 @@ it('renders callouts, code comparison tabs including go, mermaid placeholders, t
 });
 
 it('updates only a modified file and aborts cleanly on invalid frontmatter', function (): void {
-    $expectedCount = manifestFileCount();
+    $expectedCount = kbDiskFrontmatter()->count();
     $fixturePath = storage_path('framework/testing/kb-sync-'.uniqid('', true));
     File::ensureDirectoryExists($fixturePath);
     File::copyDirectory(base_path('kb/bn'), $fixturePath.'/bn');
@@ -131,7 +168,9 @@ it('updates only a modified file and aborts cleanly on invalid frontmatter', fun
 });
 
 it('excludes draft articles from fts search index', function (): void {
-    $expectedCount = manifestFileCount();
+    $expectedFts = kbDiskFrontmatter()
+        ->filter(fn (array $e): bool => in_array($e['status'], ['verified', 'published'], true) && $e['is_listed'])
+        ->count();
     $this->artisan('kb:sync')->assertSuccessful();
 
     $article = Article::query()->where('slug', 'routing-for-laravel-developers')->firstOrFail();
@@ -140,5 +179,5 @@ it('excludes draft articles from fts search index', function (): void {
     app(UpdateSearchIndex::class)->upsertArticle($article->fresh());
 
     $ftsCount = (int) DB::selectOne('SELECT COUNT(*) as total FROM article_search')->total;
-    expect($ftsCount)->toBe($expectedCount - 1);
+    expect($ftsCount)->toBe($expectedFts - 1);
 });

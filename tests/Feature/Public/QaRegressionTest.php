@@ -123,12 +123,16 @@ it('serves robots.txt dynamically with Disallow /admin and Sitemap', function ()
 });
 
 it('returns localized bangla auth error on failed login', function (): void {
-    $this->from('/login')
+    config()->set('app.admin_login_param', 'gate');
+    config()->set('app.admin_login_secret', 'test-gate-secret');
+    $this->get('/login?gate=test-gate-secret')->assertOk();
+
+    $this->from('/login?gate=test-gate-secret')
         ->post('/login', [
             'email' => 'nobody@example.com',
             'password' => 'wrong-password',
         ])
-        ->assertRedirect('/login')
+        ->assertRedirect('/login?gate=test-gate-secret')
         ->assertSessionHasErrors('email');
 
     $errors = session('errors')->get('email');

@@ -9,8 +9,10 @@ use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('allows admin to trigger sync and inspect sync run logs while blocking non-admins', function (): void {
-    /** @var array{file_count: int} $manifest */
-    $manifest = json_decode(File::get(base_path('kb/data/content-manifest.json')), true, 512, JSON_THROW_ON_ERROR);
+    $diskFileCount = collect(['bn', 'en'])
+        ->flatMap(fn (string $loc): array => File::isDirectory(base_path("kb/{$loc}")) ? File::allFiles(base_path("kb/{$loc}")) : [])
+        ->filter(fn ($file): bool => $file->getExtension() === 'md')
+        ->count();
 
     $regular = User::factory()->create();
     $this->actingAs($regular)
@@ -26,7 +28,7 @@ it('allows admin to trigger sync and inspect sync run logs while blocking non-ad
     expect($run->trigger)->toBe('admin')
         ->and($run->triggered_by)->toBe($admin->id)
         ->and($run->status)->toBe(SyncStatus::Success)
-        ->and($run->files_seen)->toBe((int) $manifest['file_count']);
+        ->and($run->files_seen)->toBe($diskFileCount);
 
     $this->actingAs($admin)
         ->get(route('admin.sync.show', $run))

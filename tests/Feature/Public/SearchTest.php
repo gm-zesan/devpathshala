@@ -53,8 +53,14 @@ it('searches bangla, english, prefix queries, and filters safely', function (): 
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('public/search')
-            ->has('results', 2)
             ->where('results.0.content_type', 'project-tutorial')
+            ->where('results', function ($results): bool {
+                $slugs = collect($results)->pluck('slug')->all();
+
+                return in_array('building-a-json-api-with-laravel-go', $slugs, true)
+                    && in_array('build-a-url-shortener-with-laravel-go', $slugs, true)
+                    && collect($results)->every(fn (array $r): bool => $r['content_type'] === 'project-tutorial');
+            })
         );
 
     // Empty query

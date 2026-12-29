@@ -2,17 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Models\Article;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('renders sanitized callouts in markdown preview and reports search health', function (): void {
-    /** @var array{file_count: int} $manifest */
-    $manifest = json_decode(File::get(base_path('kb/data/content-manifest.json')), true, 512, JSON_THROW_ON_ERROR);
-    $expectedCount = (int) $manifest['file_count'];
-
     $this->artisan('kb:sync')->assertSuccessful();
+    $expectedPublicCount = Article::query()->public()->listed()->count();
     $admin = User::factory()->admin()->create();
 
     $this->actingAs($admin)
@@ -35,8 +32,8 @@ it('renders sanitized callouts in markdown preview and reports search health', f
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('admin/search-health')
-            ->where('ftsCount', $expectedCount - 1)
-            ->where('publicCount', $expectedCount)
+            ->where('ftsCount', $expectedPublicCount - 1)
+            ->where('publicCount', $expectedPublicCount)
             ->has('missingFromIndex', 1)
             ->has('samples')
         );
@@ -46,5 +43,5 @@ it('renders sanitized callouts in markdown preview and reports search health', f
         ->assertRedirect(route('admin.search-health'));
 
     $ftsCount = (int) DB::selectOne('SELECT COUNT(*) AS total FROM article_search')->total;
-    expect($ftsCount)->toBe($expectedCount);
+    expect($ftsCount)->toBe($expectedPublicCount);
 });
