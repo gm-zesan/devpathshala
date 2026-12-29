@@ -17,6 +17,8 @@ class QuickTipController extends Controller
     {
         $validated = $request->validated();
         $status = (string) ($validated['status'] ?? '');
+        $category = (string) ($validated['category'] ?? '');
+        $locale = (string) ($validated['locale'] ?? '');
         $q = trim((string) ($validated['q'] ?? ''));
 
         $query = Article::query()
@@ -27,6 +29,12 @@ class QuickTipController extends Controller
         if ($status !== '') {
             $query->whereRaw('COALESCE(admin_status_override, status) = ?', [$status]);
         }
+        if ($category !== '') {
+            $query->where('category', $category);
+        }
+        if ($locale !== '') {
+            $query->where('locale', $locale);
+        }
         if ($q !== '') {
             $like = "%{$q}%";
             $query->where(function ($sub) use ($like): void {
@@ -36,8 +44,9 @@ class QuickTipController extends Controller
             });
         }
 
-        $tips = $query->get([
+        $tips = $query->paginate(15, [
             'id',
+            'locale',
             'slug',
             'category',
             'difficulty',
@@ -48,8 +57,9 @@ class QuickTipController extends Controller
             'verified_at',
             'sort_order',
             'is_listed',
-        ])->map(fn (Article $tip): array => [
+        ])->onEachSide(1)->withQueryString()->through(fn (Article $tip): array => [
             'id' => $tip->id,
+            'locale' => $tip->locale,
             'slug' => $tip->slug,
             'category' => $tip->category,
             'difficulty_bn' => $tip->difficulty->labelBn(),
@@ -60,12 +70,24 @@ class QuickTipController extends Controller
             'verified_at' => $tip->verified_at?->toDateString(),
             'sort_order' => $tip->sort_order,
             'is_listed' => $tip->is_listed,
-        ])->values();
+        ]);
+
+        $categories = Article::query()
+            ->quickTips()
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category')
+            ->filter(fn (?string $cat): bool => $cat !== null && $cat !== '')
+            ->values()
+            ->all();
 
         return Inertia::render('admin/quick-tips/index', [
             'tips' => $tips,
+            'categories' => $categories,
             'filters' => [
                 'status' => $status,
+                'category' => $category,
+                'locale' => $locale,
                 'q' => $q,
             ],
             'statuses' => collect(ArticleStatus::cases())->map(fn (ArticleStatus $s): array => [

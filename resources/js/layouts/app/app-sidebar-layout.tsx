@@ -47,7 +47,7 @@ export default function AppSidebarLayout({
                     />
 
                     {props.flash?.success && (
-                        <div className="mx-auto w-full max-w-6xl px-4 pt-5 sm:px-6 lg:px-8">
+                        <div className="w-full px-4 pt-5 sm:px-6 lg:px-8">
                             <div
                                 role="status"
                                 className="rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
@@ -58,7 +58,7 @@ export default function AppSidebarLayout({
                     )}
 
                     {props.flash?.error && (
-                        <div className="mx-auto w-full max-w-6xl px-4 pt-5 sm:px-6 lg:px-8">
+                        <div className="w-full px-4 pt-5 sm:px-6 lg:px-8">
                             <div
                                 role="alert"
                                 className="rounded-lg border border-red-200 bg-red-50/70 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300"
@@ -68,7 +68,7 @@ export default function AppSidebarLayout({
                         </div>
                     )}
 
-                    <div className="flex-1">{children}</div>
+                    <div className="flex-1 p-4 sm:p-6 lg:p-8">{children}</div>
                 </div>
             </AppContent>
 

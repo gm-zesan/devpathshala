@@ -6,10 +6,11 @@ import {
     Clock,
     Eye,
     FolderTree,
+    Languages,
     Lightbulb,
+    Mail,
     RefreshCw,
 } from 'lucide-react';
-import { toBanglaDigits } from '@/components/kb/track-accent';
 import type { TrackSummary } from '@/types/kb';
 
 type RecentArticleRow = {
@@ -38,6 +39,14 @@ function statusDotClass(status: string): string {
 
 export default function AdminDashboard({
     stats,
+    localeCoverage = {
+        bnTotal: 0,
+        enTotal: 0,
+        bnArticles: 0,
+        enArticles: 0,
+        bnTips: 0,
+        enTips: 0,
+    },
     trackProgress = [],
     recentArticles = [],
     lastSync = null,
@@ -47,8 +56,17 @@ export default function AdminDashboard({
         quickTipsCount: number;
         publicListedCount: number;
         plannedLessonsCount: number;
+        subscribersCount?: number;
         ftsCount: number;
         searchHealthy: boolean;
+    };
+    localeCoverage?: {
+        bnTotal: number;
+        enTotal: number;
+        bnArticles: number;
+        enArticles: number;
+        bnTips: number;
+        enTips: number;
     };
     statusCounts?: Record<string, { label_bn: string; count: number }>;
     trackCounts?: Record<string, { label_bn: string; count: number }>;
@@ -96,7 +114,7 @@ export default function AdminDashboard({
 
     return (
         <>
-            <Head title="Admin ড্যাশবোর্ড">
+            <Head title="Admin Dashboard">
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
 
@@ -105,11 +123,11 @@ export default function AdminDashboard({
                 <header className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h1 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
-                            ড্যাশবোর্ড ওভারভিউ
+                            Dashboard Overview
                         </h1>
                         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                            DevPathshala কনটেন্ট সিঙ্ক, ট্র্যাক অগ্রগতি এবং সার্চ
-                            ইনডেক্সের সারসংক্ষেপ।
+                            Summary of DevPathshala content sync, track
+                            progress, and search index health.
                         </p>
                     </div>
                     <Link
@@ -117,7 +135,7 @@ export default function AdminDashboard({
                         className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 text-[13px] font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
                     >
                         <RefreshCw className="size-3.5" />
-                        <span>Sync ম্যানেজার</span>
+                        <span>Sync Manager</span>
                     </Link>
                 </header>
 
@@ -126,21 +144,19 @@ export default function AdminDashboard({
                     <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                         <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                                গাইড ও আর্টিকেল
+                                Guides & Articles
                             </span>
                             <BookText className="size-4 text-zinc-400 dark:text-zinc-500" />
                         </div>
                         <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
-                            {toBanglaDigits(stats.articlesCount)}
+                            {stats.articlesCount}
                         </p>
                         <div className="mt-3 space-y-1.5">
                             <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                                {toBanglaDigits(stats.articlesCount)}/
-                                {toBanglaDigits(
-                                    stats.articlesCount +
-                                        stats.plannedLessonsCount,
-                                )}{' '}
-                                প্রকাশিত
+                                {stats.articlesCount}/
+                                {stats.articlesCount +
+                                    stats.plannedLessonsCount}{' '}
+                                published
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                 <div
@@ -159,11 +175,11 @@ export default function AdminDashboard({
                             <Lightbulb className="size-4 text-zinc-400 dark:text-zinc-500" />
                         </div>
                         <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
-                            {toBanglaDigits(stats.quickTipsCount)}
+                            {stats.quickTipsCount}
                         </p>
                         <div className="mt-3 space-y-1.5">
                             <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                                সবগুলো ক্যাটাগরিভুক্ত ও সক্রিয়
+                                All categorized and active
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                 <div className="h-full w-full rounded-full bg-zinc-950 dark:bg-white" />
@@ -174,17 +190,16 @@ export default function AdminDashboard({
                     <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                         <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                                কারিকুলাম অগ্রগতি
+                                Curriculum Progress
                             </span>
                             <Clock className="size-4 text-zinc-400 dark:text-zinc-500" />
                         </div>
                         <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
-                            {toBanglaDigits(curriculumPercent)}%
+                            {curriculumPercent}%
                         </p>
                         <div className="mt-3 space-y-1.5">
                             <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                                {toBanglaDigits(stats.plannedLessonsCount)}টি
-                                লেসন পরিকল্পিত
+                                {stats.plannedLessonsCount} planned lessons
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                 <div
@@ -198,13 +213,12 @@ export default function AdminDashboard({
                     <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                         <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                                সার্চ ইনডেক্স (FTS5)
+                                Search Index (FTS5)
                             </span>
                             <Activity className="size-4 text-zinc-400 dark:text-zinc-500" />
                         </div>
                         <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
-                            {toBanglaDigits(stats.ftsCount)} /{' '}
-                            {toBanglaDigits(stats.publicListedCount)}
+                            {stats.ftsCount} / {stats.publicListedCount}
                         </p>
                         <div className="mt-3 space-y-1.5">
                             <p className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
@@ -217,8 +231,8 @@ export default function AdminDashboard({
                                 />
                                 <span>
                                     {stats.searchHealthy
-                                        ? 'ইনডেক্স সিঙ্ক করা আছে'
-                                        : 'রিবিল্ড প্রয়োজন'}
+                                        ? 'Index is synced'
+                                        : 'Rebuild required'}
                                 </span>
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
@@ -239,17 +253,17 @@ export default function AdminDashboard({
                             <div className="flex items-center justify-between border-b border-zinc-200/80 px-5 py-4 dark:border-zinc-800">
                                 <div>
                                     <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
-                                        সাম্প্রতিক গাইডসমূহ
+                                        Recent Guides
                                     </h2>
                                     <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                                        সর্বশেষ যাচাইকৃত ও আপডেট করা গাইড তালিকা
+                                        Latest verified and updated guides
                                     </p>
                                 </div>
                                 <Link
                                     href="/admin/articles"
                                     className="inline-flex items-center gap-1 text-xs font-medium text-zinc-950 hover:underline dark:text-white"
                                 >
-                                    <span>সব দেখো</span>
+                                    <span>View all</span>
                                     <ArrowRight className="size-3.5" />
                                 </Link>
                             </div>
@@ -258,12 +272,14 @@ export default function AdminDashboard({
                                 <table className="w-full border-collapse text-left text-sm">
                                     <thead className="border-b border-zinc-200/80 bg-zinc-50/70 text-[11px] font-medium tracking-wider text-zinc-500 uppercase dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
                                         <tr>
-                                            <th className="px-4 py-3">গাইড</th>
-                                            <th className="px-4 py-3">ট্র্যাক</th>
-                                            <th className="px-4 py-3">স্ট্যাটাস</th>
-                                            <th className="px-4 py-3">যাচাই</th>
+                                            <th className="px-4 py-3">Guide</th>
+                                            <th className="px-4 py-3">Track</th>
+                                            <th className="px-4 py-3">Status</th>
+                                            <th className="px-4 py-3">
+                                                Verified
+                                            </th>
                                             <th className="px-4 py-3 text-right">
-                                                অ্যাকশন
+                                                Action
                                             </th>
                                         </tr>
                                     </thead>
@@ -292,9 +308,9 @@ export default function AdminDashboard({
                                                         <span
                                                             className={`inline-block size-1.5 rounded-full ${statusDotClass(article.effective_status)}`}
                                                         />
-                                                        <span>
+                                                        <span className="capitalize">
                                                             {
-                                                                article.effective_status_bn
+                                                                article.effective_status
                                                             }
                                                         </span>
                                                     </span>
@@ -307,7 +323,7 @@ export default function AdminDashboard({
                                                         href={`/admin/articles/${article.id}/edit`}
                                                         className="text-xs font-medium text-zinc-500 opacity-70 transition-opacity group-hover:opacity-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                                                     >
-                                                        এডিট
+                                                        Edit
                                                     </Link>
                                                 </td>
                                             </tr>
@@ -321,8 +337,49 @@ export default function AdminDashboard({
                     {/* Right 4 cols: Track Completion Progress + Quick Actions + Last Sync */}
                     <div className="space-y-6 xl:col-span-4">
                         <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                            <div className="flex items-center justify-between">
+                                <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
+                                    Bilingual & Subscribers
+                                </h2>
+                                <Languages className="size-4 text-zinc-400" />
+                            </div>
+                            <div className="mt-4 space-y-3 text-xs">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-zinc-500 dark:text-zinc-400">
+                                        Bangla (bn)
+                                    </span>
+                                    <span className="font-mono font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
+                                        {localeCoverage.bnArticles} guides ·{' '}
+                                        {localeCoverage.bnTips} tips
+                                    </span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-zinc-500 dark:text-zinc-400">
+                                        English (en)
+                                    </span>
+                                    <span className="font-mono font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
+                                        {localeCoverage.enArticles} guides ·{' '}
+                                        {localeCoverage.enTips} tips
+                                    </span>
+                                </div>
+                                <div className="flex items-center justify-between border-t border-zinc-200/70 pt-3 dark:border-zinc-800">
+                                    <Link
+                                        href="/admin/subscribers"
+                                        className="inline-flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                                    >
+                                        <Mail className="size-3.5" />
+                                        <span>Newsletter Subscribers</span>
+                                    </Link>
+                                    <span className="font-mono font-semibold text-zinc-950 tabular-nums dark:text-white">
+                                        {stats.subscribersCount ?? 0}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                             <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
-                                ট্র্যাক সম্পূর্ণতা
+                                Track Completion
                             </h2>
                             <div className="mt-4 space-y-4">
                                 {trackProgress.map((track) => {
@@ -342,14 +399,8 @@ export default function AdminDashboard({
                                                     {track.title_bn}
                                                 </span>
                                                 <span className="font-mono text-zinc-500 tabular-nums dark:text-zinc-400">
-                                                    {toBanglaDigits(
-                                                        track.verified_count,
-                                                    )}
-                                                    /
-                                                    {toBanglaDigits(
-                                                        track.total_count,
-                                                    )}{' '}
-                                                    ({toBanglaDigits(pct)}%)
+                                                    {track.verified_count}/
+                                                    {track.total_count} ({pct}%)
                                                 </span>
                                             </div>
                                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
@@ -367,21 +418,62 @@ export default function AdminDashboard({
                         <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                             <div className="flex items-center justify-between">
                                 <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
-                                    দ্রুত অ্যাকশন ও সর্বশেষ Sync
+                                    Bilingual & Subscribers
+                                </h2>
+                                <Languages className="size-4 text-zinc-400" />
+                            </div>
+                            <div className="mt-4 space-y-3 text-xs">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-zinc-500 dark:text-zinc-400">
+                                        Bangla (bn)
+                                    </span>
+                                    <span className="font-mono font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
+                                        {localeCoverage.bnArticles} guides ·{' '}
+                                        {localeCoverage.bnTips} tips
+                                    </span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-zinc-500 dark:text-zinc-400">
+                                        English (en)
+                                    </span>
+                                    <span className="font-mono font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
+                                        {localeCoverage.enArticles} guides ·{' '}
+                                        {localeCoverage.enTips} tips
+                                    </span>
+                                </div>
+                                <div className="flex items-center justify-between border-t border-zinc-200/70 pt-3 dark:border-zinc-800">
+                                    <Link
+                                        href="/admin/subscribers"
+                                        className="inline-flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                                    >
+                                        <Mail className="size-3.5" />
+                                        <span>Newsletter Subscribers</span>
+                                    </Link>
+                                    <span className="font-mono font-semibold text-zinc-950 tabular-nums dark:text-white">
+                                        {stats.subscribersCount ?? 0}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                            <div className="flex items-center justify-between">
+                                <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
+                                    Quick Actions & Last Sync
                                 </h2>
                                 {lastSync && (
                                     <Link
                                         href={`/admin/sync/${lastSync.id}`}
                                         className="font-mono text-xs text-zinc-950 hover:underline dark:text-white"
                                     >
-                                        #{lastSync.id} লগ
+                                        #{lastSync.id} log
                                     </Link>
                                 )}
                             </div>
 
                             {lastSync && (
                                 <p className="mt-2 font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                                    {lastSync.status_bn} ·{' '}
+                                    {lastSync.status} ·{' '}
                                     {lastSync.finished_at_dhaka ?? 'N/A'} ·{' '}
                                     {lastSync.duration_ms}ms
                                 </p>
@@ -394,7 +486,7 @@ export default function AdminDashboard({
                                 >
                                     <span className="flex items-center gap-2">
                                         <RefreshCw className="size-3.5 text-zinc-500 dark:text-zinc-400" />
-                                        kb:sync রান করো
+                                        Run kb:sync
                                     </span>
                                     <ArrowRight className="size-3.5 text-zinc-400" />
                                 </Link>
@@ -404,7 +496,7 @@ export default function AdminDashboard({
                                 >
                                     <span className="flex items-center gap-2">
                                         <Eye className="size-3.5 text-zinc-500" />
-                                        Markdown প্রিভিউ টেস্ট করো
+                                        Test Markdown Preview
                                     </span>
                                     <ArrowRight className="size-3.5 text-zinc-400" />
                                 </Link>
@@ -414,7 +506,7 @@ export default function AdminDashboard({
                                 >
                                     <span className="flex items-center gap-2">
                                         <FolderTree className="size-3.5 text-zinc-500" />
-                                        মডিউল অর্ডার সাজাও
+                                        Order Track Modules
                                     </span>
                                     <ArrowRight className="size-3.5 text-zinc-400" />
                                 </Link>
@@ -424,7 +516,7 @@ export default function AdminDashboard({
                                 >
                                     <span className="flex items-center gap-2">
                                         <Activity className="size-3.5 text-zinc-500" />
-                                        সার্চ ইনডেক্স হেলথ
+                                        Search Index Health
                                     </span>
                                     <ArrowRight className="size-3.5 text-zinc-400" />
                                 </Link>

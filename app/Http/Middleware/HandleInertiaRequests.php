@@ -55,13 +55,24 @@ class HandleInertiaRequests extends Middleware
             'availableLocales' => ['bn', 'en'],
             'translations' => fn (): array => $this->loadTranslations($locale),
             'auth' => [
-                'user' => $user ? [
-                    'id' => $user->id,
-                    'name' => $user->name,
-                    'email' => $user->email,
-                    'is_admin' => $user->isAdmin(),
-                    'email_verified_at' => $user->email_verified_at?->toIso8601String(),
-                ] : null,
+                'user' => $user ? (function () use ($user): array {
+                    $attrs = $user->getAttributes();
+
+                    return [
+                        'id' => $user->id,
+                        'name' => $user->name,
+                        'email' => $user->email,
+                        'avatar' => $user->avatarUrl(),
+                        'username' => $attrs['username'] ?? null,
+                        'headline' => $attrs['headline'] ?? null,
+                        'bio' => $attrs['bio'] ?? null,
+                        'github_url' => $attrs['github_url'] ?? null,
+                        'website_url' => $attrs['website_url'] ?? null,
+                        'is_admin' => $user->isAdmin(),
+                        'email_verified_at' => $user->email_verified_at?->toIso8601String(),
+                        'created_at' => $user->created_at?->toIso8601String(),
+                    ];
+                })() : null,
             ],
             'navigation' => fn (): array => app(NavigationService::class)->tree($locale),
             'tracks' => fn (): array => app(NavigationService::class)->trackSummaries($locale),

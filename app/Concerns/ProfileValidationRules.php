@@ -19,6 +19,22 @@ trait ProfileValidationRules
         return [
             'name' => $this->nameRules(),
             'email' => $this->emailRules($userId),
+            'username' => [
+                'nullable',
+                'string',
+                'alpha_dash:ascii',
+                'min:3',
+                'max:40',
+                $userId === null
+                    ? Rule::unique(User::class)
+                    : Rule::unique(User::class)->ignore($userId),
+            ],
+            'headline' => ['nullable', 'string', 'max:120'],
+            'bio' => ['nullable', 'string', 'max:500'],
+            'github_url' => ['nullable', 'url', 'max:255'],
+            'website_url' => ['nullable', 'url', 'max:255'],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_avatar' => ['nullable', 'boolean'],
         ];
     }
 

@@ -39,6 +39,13 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
     const bnSwitchUrl = switchLocaleUrl(url, 'bn');
     const enSwitchUrl = switchLocaleUrl(url, 'en');
 
+    const visibleTrackSlugs = new Set(
+        (props.tracks ?? props.navigation ?? []).map((tr) => tr.slug),
+    );
+    const showRust = visibleTrackSlugs.has('laravel-rust');
+    const showGo = visibleTrackSlugs.has('laravel-go');
+    const showShared = visibleTrackSlugs.has('shared');
+
     return (
         <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/85 text-zinc-950 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/85 dark:text-white">
             <Container
@@ -47,11 +54,9 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                 <div className="flex items-center gap-6">
                     <Link
                         href={homeHref}
-                        className="group flex items-center gap-2.5 font-semibold tracking-tight text-zinc-950 dark:text-white"
+                        className="group flex items-center gap-2 font-semibold tracking-tight text-zinc-950 dark:text-white"
                     >
-                        <span className="inline-flex size-7 items-center justify-center rounded-lg bg-zinc-950 text-white transition-transform duration-150 group-hover:scale-[1.03] dark:bg-white dark:text-zinc-950">
-                            <AppLogoIcon className="size-4" />
-                        </span>
+                        <AppLogoIcon className="size-5 shrink-0 text-zinc-950 transition-transform duration-150 group-hover:scale-[1.04] dark:text-white" />
                         <span className="text-[15.5px] font-semibold tracking-tight">
                             DevPathshala
                         </span>
@@ -61,28 +66,35 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                         aria-label={t('nav.menu')}
                         className="hidden items-center gap-1 md:flex"
                     >
-                        <Link
-                            href={rustHref}
-                            className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
-                                cleanPathname.startsWith('/tracks/laravel-rust') ||
-                                cleanPathname.startsWith('/laravel-rust')
-                                    ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
-                                    : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
-                            }`}
-                        >
-                            {t('nav.rust')}
-                        </Link>
-                        <Link
-                            href={goHref}
-                            className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
-                                cleanPathname.startsWith('/tracks/laravel-go') ||
-                                cleanPathname.startsWith('/laravel-go')
-                                    ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
-                                    : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
-                            }`}
-                        >
-                            {t('nav.go')}
-                        </Link>
+                        {showRust && (
+                            <Link
+                                href={rustHref}
+                                className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
+                                    cleanPathname.startsWith(
+                                        '/tracks/laravel-rust',
+                                    ) ||
+                                    cleanPathname.startsWith('/laravel-rust')
+                                        ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                                        : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
+                                }`}
+                            >
+                                {t('nav.rust')}
+                            </Link>
+                        )}
+                        {showGo && (
+                            <Link
+                                href={goHref}
+                                className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
+                                    cleanPathname.startsWith(
+                                        '/tracks/laravel-go',
+                                    ) || cleanPathname.startsWith('/laravel-go')
+                                        ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                                        : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
+                                }`}
+                            >
+                                {t('nav.go')}
+                            </Link>
+                        )}
                         <Link
                             href={tipsHref}
                             className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
@@ -193,27 +205,33 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                 <div className="border-t border-zinc-200/80 bg-white md:hidden dark:border-zinc-800 dark:bg-zinc-950">
                     <Container className="py-3">
                         <nav className="flex flex-col gap-1">
-                            <Link
-                                href={rustHref}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="rounded-md px-3 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
-                            >
-                                {t('nav.rust_track')}
-                            </Link>
-                            <Link
-                                href={goHref}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="rounded-md px-3 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
-                            >
-                                {t('nav.go_track')}
-                            </Link>
-                            <Link
-                                href={sharedHref}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="rounded-md px-3 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
-                            >
-                                {t('nav.shared_track')}
-                            </Link>
+                            {showRust && (
+                                <Link
+                                    href={rustHref}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="rounded-md px-3 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                                >
+                                    {t('nav.rust_track')}
+                                </Link>
+                            )}
+                            {showGo && (
+                                <Link
+                                    href={goHref}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="rounded-md px-3 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                                >
+                                    {t('nav.go_track')}
+                                </Link>
+                            )}
+                            {showShared && (
+                                <Link
+                                    href={sharedHref}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="rounded-md px-3 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                                >
+                                    {t('nav.shared_track')}
+                                </Link>
+                            )}
                             <Link
                                 href={tipsHref}
                                 onClick={() => setMobileMenuOpen(false)}

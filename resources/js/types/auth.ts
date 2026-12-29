@@ -2,6 +2,12 @@ export type User = {
     id: number;
     name: string;
     email: string;
+    username?: string | null;
+    headline?: string | null;
+    bio?: string | null;
+    github_url?: string | null;
+    website_url?: string | null;
+    is_admin?: boolean;
     avatar?: string;
     email_verified_at: string | null;
     two_factor_enabled?: boolean;

@@ -15,6 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('avatar_path')->nullable();
+            $table->string('username', 40)->nullable()->unique();
+            $table->string('headline', 120)->nullable();
+            $table->text('bio')->nullable();
+            $table->string('github_url')->nullable();
+            $table->string('website_url')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

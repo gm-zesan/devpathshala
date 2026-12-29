@@ -4,17 +4,25 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
+use App\Actions\Kb\InvalidateKbCache;
+use App\Actions\Kb\TriggerSyncFromAdmin;
 use App\Actions\Kb\UpdateArticleMetadata;
+use App\Actions\Kb\UpdateSearchIndex;
 use App\Enums\ArticleStatus;
 use App\Enums\ContentType;
 use App\Enums\Difficulty;
 use App\Enums\Track;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\ArticleBulkActionRequest;
 use App\Http\Requests\Admin\ArticleFilterRequest;
+use App\Http\Requests\Admin\StoreGuideRequest;
 use App\Http\Requests\Admin\UpdateArticleRequest;
 use App\Http\Requests\Admin\UpdateArticleStatusRequest;
 use App\Models\Article;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -30,6 +38,7 @@ class ArticleController extends Controller
         $contentType = (string) ($validated['content_type'] ?? '');
         $status = (string) ($validated['status'] ?? '');
         $difficulty = (string) ($validated['difficulty'] ?? '');
+        $locale = (string) ($validated['locale'] ?? '');
         $q = trim((string) ($validated['q'] ?? ''));
 
         $query = Article::query()
@@ -48,6 +57,9 @@ class ArticleController extends Controller
         if ($difficulty !== '') {
             $query->where('difficulty', $difficulty);
         }
+        if ($locale !== '') {
+            $query->where('locale', $locale);
+        }
         if ($q !== '') {
             $like = "%{$q}%";
             $query->where(function ($sub) use ($like): void {
@@ -59,6 +71,7 @@ class ArticleController extends Controller
 
         $articles = $query->paginate(15, [
             'id',
+            'locale',
             'slug',
             'track',
             'content_type',
@@ -71,8 +84,9 @@ class ArticleController extends Controller
             'verified_at',
             'content_updated_at',
             'is_listed',
-        ])->withQueryString()->through(fn (Article $article): array => [
+        ])->onEachSide(1)->withQueryString()->through(fn (Article $article): array => [
             'id' => $article->id,
+            'locale' => $article->locale,
             'slug' => $article->slug,
             'track' => $article->track->value,
             'track_bn' => $article->track->labelBn(),
@@ -100,6 +114,7 @@ class ArticleController extends Controller
                 'content_type' => $contentType,
                 'status' => $status,
                 'difficulty' => $difficulty,
+                'locale' => $locale,
                 'q' => $q,
             ],
             'options' => [
@@ -230,6 +245,185 @@ class ArticleController extends Controller
 
         return redirect()
             ->back()
-            ->with('success', 'স্ট্যাটাস ওভাররাইড আপডেট করা হয়েছে।');
+            ->with('success', 'Status override updated.');
+    }
+
+    public function bulk(
+        ArticleBulkActionRequest $request,
+        UpdateSearchIndex $searchIndex,
+        InvalidateKbCache $cacheInvalidator,
+    ): RedirectResponse {
+        $validated = $request->validated();
+        $ids = array_map('intval', $validated['ids']);
+        $action = (string) $validated['action'];
+
+        DB::transaction(function () use ($ids, $action, $searchIndex): void {
+            $articles = Article::query()->whereIn('id', $ids)->get();
+
+            foreach ($articles as $article) {
+                match ($action) {
+                    'verify' => $article->update(['admin_status_override' => ArticleStatus::Verified->value]),
+                    'draft' => $article->update(['admin_status_override' => ArticleStatus::Draft->value]),
+                    'clear_override' => $article->update(['admin_status_override' => null]),
+                    'list' => $article->update(['is_listed' => true]),
+                    'unlist' => $article->update(['is_listed' => false]),
+                };
+
+                $fresh = $article->fresh();
+                if ($fresh !== null) {
+                    $searchIndex->upsertArticle($fresh);
+                }
+            }
+        });
+
+        $cacheInvalidator->execute();
+
+        return redirect()
+            ->back()
+            ->with('success', count($ids).' items updated.');
+    }
+
+    public function saveMarkdown(
+        Request $request,
+        Article $article,
+        TriggerSyncFromAdmin $triggerSync,
+    ): RedirectResponse {
+        Gate::authorize('update', $article);
+
+        $validated = $request->validate([
+            'markdown' => ['required', 'string'],
+        ]);
+
+        $relativePath = ltrim($article->source_path, '/');
+        if (! str_starts_with($relativePath, 'kb/') || str_contains($relativePath, '..')) {
+            return redirect()
+                ->back()
+                ->with('error', 'Invalid source path for this article.');
+        }
+
+        $absolutePath = base_path($relativePath);
+        if (! File::exists($absolutePath)) {
+            return redirect()
+                ->back()
+                ->with('error', 'Source Markdown file does not exist on disk.');
+        }
+
+        $rawFile = File::get($absolutePath);
+        $newBody = rtrim((string) $validated['markdown'])."\n";
+
+        if (preg_match('/\A---\r?\n.*?\r?\n---\r?\n/s', $rawFile, $matches) === 1) {
+            $updatedFile = $matches[0]."\n".ltrim($newBody);
+        } else {
+            $updatedFile = $newBody;
+        }
+
+        File::put($absolutePath, $updatedFile);
+
+        $admin = $request->user();
+        if ($admin !== null) {
+            $triggerSync->execute($admin, force: false, strict: true);
+        }
+
+        return redirect()
+            ->back()
+            ->with('success', 'Markdown saved and synced.');
+    }
+
+    public function create(): Response
+    {
+        Gate::authorize('create', Article::class);
+
+        $categories = Article::query()
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category')
+            ->filter(fn (?string $c): bool => $c !== null && $c !== '')
+            ->values()
+            ->all();
+
+        return Inertia::render('admin/articles/create', [
+            'options' => [
+                'tracks' => collect(Track::cases())->map(fn (Track $t): array => ['value' => $t->value, 'label' => $t->labelEn()])->all(),
+                'contentTypes' => collect(ContentType::cases())->map(fn (ContentType $c): array => ['value' => $c->value, 'label' => $c->labelEn()])->all(),
+                'difficulties' => collect(Difficulty::cases())->map(fn (Difficulty $d): array => ['value' => $d->value, 'label' => $d->labelEn()])->all(),
+                'categories' => $categories,
+            ],
+        ]);
+    }
+
+    public function store(
+        StoreGuideRequest $request,
+        TriggerSyncFromAdmin $triggerSync,
+    ): RedirectResponse {
+        $validated = $request->validated();
+        $locale = (string) $validated['locale'];
+        $contentType = (string) $validated['content_type'];
+        $slug = (string) $validated['slug'];
+
+        $relativePath = "kb/{$locale}/{$contentType}/{$slug}.md";
+        $absolutePath = base_path($relativePath);
+
+        if (File::exists($absolutePath)) {
+            return redirect()
+                ->back()
+                ->withErrors(['slug' => "File already exists at {$relativePath}."]);
+        }
+
+        File::ensureDirectoryExists(dirname($absolutePath));
+
+        $today = now('Asia/Dhaka')->toDateString();
+        $version = trim((string) ($validated['framework_version'] ?? '')) ?: '1.0';
+        $titleBn = str_replace('"', '\\"', (string) $validated['title_bn']);
+        $titleEn = str_replace('"', '\\"', (string) $validated['title_en']);
+        $summaryBn = str_replace('"', '\\"', (string) $validated['summary_bn']);
+
+        $frontmatter = implode("\n", [
+            '---',
+            "slug: \"{$slug}\"",
+            "locale: \"{$locale}\"",
+            "translation_key: \"{$slug}\"",
+            "track: \"{$validated['track']}\"",
+            "content_type: \"{$contentType}\"",
+            "category: \"{$validated['category']}\"",
+            "difficulty: \"{$validated['difficulty']}\"",
+            'status: "draft"',
+            "title_bn: \"{$titleBn}\"",
+            "title_en: \"{$titleEn}\"",
+            "summary_bn: \"{$summaryBn}\"",
+            "framework_version: \"{$version}\"",
+            "verified_at: \"{$today}\"",
+            "updated_at: \"{$today}\"",
+            'read_time_min: 5',
+            'sort_order: 99',
+            'is_listed: true',
+            'sources:',
+            '  - label: "Official Documentation"',
+            '    url: "https://laravel.com/docs"',
+            '    kind: "official"',
+            '---',
+            '',
+        ]);
+
+        File::put($absolutePath, $frontmatter.rtrim((string) $validated['markdown_body'])."\n");
+
+        $admin = $request->user();
+        if ($admin !== null) {
+            $triggerSync->execute($admin, force: false, strict: true);
+        }
+
+        $article = Article::query()
+            ->where('locale', $locale)
+            ->where('slug', $slug)
+            ->first();
+
+        if ($article !== null) {
+            return redirect()
+                ->route('admin.articles.edit', $article)
+                ->with('success', "Created {$relativePath} and synced to database.");
+        }
+
+        return redirect()
+            ->route('admin.articles.index')
+            ->with('success', "Created {$relativePath}.");
     }
 }

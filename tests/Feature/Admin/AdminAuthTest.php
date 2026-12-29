@@ -34,7 +34,8 @@ it('protects admin routes for guests, non-admins, and allows admins', function (
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('admin/quick-tips/index')
-            ->has('tips', 78)
+            ->has('tips.data', 15)
+            ->where('tips.total', 78)
         );
 
     $this->actingAs($admin)

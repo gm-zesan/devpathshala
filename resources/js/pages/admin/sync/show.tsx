@@ -1,6 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
-import { toBanglaDigits } from '@/components/kb/track-accent';
 
 export default function AdminSyncShow({
     run,
@@ -35,18 +34,19 @@ export default function AdminSyncShow({
             <div className="space-y-6">
                 <Link
                     href="/admin/sync"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                 >
                     <ArrowLeft className="size-3.5" />
-                    <span>Sync তালিকায় ফিরে যাও</span>
+                    <span>Back to Sync History</span>
                 </Link>
 
                 <header className="border-b border-border pb-4">
-                    <h1 className="text-2xl font-semibold text-foreground">
-                        Sync রান #{run.id}: {run.status_bn}
+                    <h1 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
+                        Sync Run #{run.id}:{' '}
+                        <span className="capitalize">{run.status}</span>
                     </h1>
                     <p className="mt-1 font-mono text-xs text-muted-foreground">
-                        ট্রিগার: {run.trigger}
+                        Trigger: {run.trigger}
                         {run.triggered_by
                             ? ` (${run.triggered_by})`
                             : ''} ·{' '}
@@ -58,45 +58,45 @@ export default function AdminSyncShow({
                 <section className="grid gap-4 rounded-xl border border-zinc-200 bg-white p-5 font-mono text-sm shadow-none sm:grid-cols-5 dark:border-zinc-800 dark:bg-zinc-900">
                     <div>
                         <p className="text-xs text-muted-foreground">Seen</p>
-                        <p className="mt-1 font-semibold">
-                            {toBanglaDigits(run.files_seen)}
+                        <p className="mt-1 font-semibold tabular-nums">
+                            {run.files_seen}
                         </p>
                     </div>
                     <div>
                         <p className="text-xs text-muted-foreground">Created</p>
-                        <p className="mt-1 font-semibold">
-                            {toBanglaDigits(run.created_count)}
+                        <p className="mt-1 font-semibold tabular-nums">
+                            {run.created_count}
                         </p>
                     </div>
                     <div>
                         <p className="text-xs text-muted-foreground">Updated</p>
-                        <p className="mt-1 font-semibold">
-                            {toBanglaDigits(run.updated_count)}
+                        <p className="mt-1 font-semibold tabular-nums">
+                            {run.updated_count}
                         </p>
                     </div>
                     <div>
                         <p className="text-xs text-muted-foreground">
                             Unchanged
                         </p>
-                        <p className="mt-1 font-semibold">
-                            {toBanglaDigits(run.unchanged_count)}
+                        <p className="mt-1 font-semibold tabular-nums">
+                            {run.unchanged_count}
                         </p>
                     </div>
                     <div>
                         <p className="text-xs text-muted-foreground">Removed</p>
-                        <p className="mt-1 font-semibold">
-                            {toBanglaDigits(run.removed_count)}
+                        <p className="mt-1 font-semibold tabular-nums">
+                            {run.removed_count}
                         </p>
                     </div>
                 </section>
 
                 <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
                     <h2 className="text-sm font-semibold text-foreground">
-                        ত্রুটিসমূহ ({toBanglaDigits(run.error_count)})
+                        Errors ({run.error_count})
                     </h2>
                     {run.errors.length === 0 ? (
                         <p className="mt-2 text-xs text-muted-foreground">
-                            কোনো ত্রুটি পাওয়া যায়নি।
+                            No errors recorded.
                         </p>
                     ) : (
                         <ul className="mt-3 space-y-1.5 font-mono text-xs text-destructive">
@@ -109,11 +109,11 @@ export default function AdminSyncShow({
 
                 <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
                     <h2 className="text-sm font-semibold text-foreground">
-                        সতর্কতাসমূহ ({toBanglaDigits(run.warning_count)})
+                        Warnings ({run.warning_count})
                     </h2>
                     {run.warnings.length === 0 ? (
                         <p className="mt-2 text-xs text-muted-foreground">
-                            কোনো সতর্কতা নেই।
+                            No warnings recorded.
                         </p>
                     ) : (
                         <ul className="mt-3 space-y-1.5 font-mono text-xs text-zinc-700 dark:text-zinc-300">

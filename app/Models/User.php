@@ -20,6 +20,12 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property int $id
  * @property string $name
  * @property string $email
+ * @property string|null $avatar_path
+ * @property string|null $username
+ * @property string|null $headline
+ * @property string|null $bio
+ * @property string|null $github_url
+ * @property string|null $website_url
  * @property bool $is_admin
  * @property CarbonInterface|null $email_verified_at
  * @property string $password
@@ -30,7 +36,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property CarbonInterface|null $created_at
  * @property CarbonInterface|null $updated_at
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'avatar_path', 'username', 'headline', 'bio', 'github_url', 'website_url'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
@@ -59,5 +65,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         }
 
         return (bool) $this->is_admin;
+    }
+
+    public function avatarUrl(): ?string
+    {
+        if (! array_key_exists('avatar_path', $this->attributes) || ! $this->attributes['avatar_path']) {
+            return null;
+        }
+
+        return '/storage/'.ltrim((string) $this->attributes['avatar_path'], '/');
     }
 }

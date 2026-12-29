@@ -43,7 +43,7 @@ class SubscriberController extends Controller
             'locale',
             'source',
             'subscribed_at',
-        ])->withQueryString()->through(fn (NewsletterSubscriber $subscriber): array => [
+        ])->onEachSide(1)->withQueryString()->through(fn (NewsletterSubscriber $subscriber): array => [
             'id' => $subscriber->id,
             'email' => $subscriber->email,
             'locale' => $subscriber->locale,
@@ -127,6 +127,22 @@ class SubscriberController extends Controller
 
         return redirect()
             ->back()
-            ->with('success', 'সাবস্ক্রাইবার তালিকা থেকে মুছে ফেলা হয়েছে।');
+            ->with('success', 'Subscriber removed.');
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'ids' => ['required', 'array', 'min:1'],
+            'ids.*' => ['required', 'integer', 'exists:newsletter_subscribers,id'],
+        ]);
+
+        $count = NewsletterSubscriber::query()
+            ->whereIn('id', $validated['ids'])
+            ->delete();
+
+        return redirect()
+            ->back()
+            ->with('success', "{$count} subscribers removed.");
     }
 }

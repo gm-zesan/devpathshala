@@ -78,16 +78,22 @@ Route::prefix('en')->name('en.')->group(function (): void {
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
     Route::get('/articles', [AdminArticleController::class, 'index'])->name('articles.index');
+    Route::get('/guides/create', [AdminArticleController::class, 'create'])->name('guides.create');
+    Route::post('/guides', [AdminArticleController::class, 'store'])->name('guides.store');
+    Route::post('/articles/bulk', [AdminArticleController::class, 'bulk'])->name('articles.bulk');
     Route::get('/articles/{article}', [AdminArticleController::class, 'show'])->name('articles.show');
     Route::get('/articles/{article}/edit', [AdminArticleController::class, 'edit'])->name('articles.edit');
     Route::put('/articles/{article}', [AdminArticleController::class, 'update'])->name('articles.update');
+    Route::post('/articles/{article}/markdown', [AdminArticleController::class, 'saveMarkdown'])->name('articles.markdown');
     Route::patch('/articles/{article}/status', [AdminArticleController::class, 'updateStatus'])->name('articles.status');
 
     Route::get('/quick-tips', AdminQuickTipController::class)->name('quick-tips.index');
     Route::get('/subscribers', [AdminSubscriberController::class, 'index'])->name('subscribers.index');
     Route::get('/subscribers/export', [AdminSubscriberController::class, 'export'])->name('subscribers.export');
+    Route::post('/subscribers/bulk-delete', [AdminSubscriberController::class, 'bulkDestroy'])->name('subscribers.bulk-delete');
     Route::delete('/subscribers/{subscriber}', [AdminSubscriberController::class, 'destroy'])->name('subscribers.destroy');
     Route::get('/tracks', AdminTrackController::class)->name('tracks.index');
+    Route::patch('/tracks/{track}/visibility', [AdminTrackController::class, 'toggleVisibility'])->name('tracks.visibility');
     Route::patch('/modules/reorder', [AdminModuleController::class, 'reorder'])->name('modules.reorder');
     Route::patch('/lessons/reorder', [AdminModuleController::class, 'reorderLessons'])->name('lessons.reorder');
 

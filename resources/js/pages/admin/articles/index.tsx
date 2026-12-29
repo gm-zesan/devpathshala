@@ -9,6 +9,10 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import {
+    AdminPagination,
+    type PaginationLink,
+} from '@/components/admin-pagination';
+import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
@@ -25,6 +29,7 @@ import {
 
 type ArticleRow = {
     id: number;
+    locale: string;
     slug: string;
     track: string;
     track_bn: string;
@@ -47,11 +52,11 @@ type ArticleRow = {
 type Option = { value: string; label: string };
 
 const STATUS_TABS: Array<{ value: string; label: string }> = [
-    { value: '', label: 'সব' },
-    { value: 'verified', label: 'ভেরিফায়েড' },
-    { value: 'published', label: 'প্রকাশিত' },
-    { value: 'draft', label: 'ড্রাফট' },
-    { value: 'needs-update', label: 'আপডেট দরকার' },
+    { value: '', label: 'All' },
+    { value: 'verified', label: 'Verified' },
+    { value: 'published', label: 'Published' },
+    { value: 'draft', label: 'Draft' },
+    { value: 'needs-update', label: 'Needs Update' },
 ];
 
 function statusDotClass(status: string): string {
@@ -72,13 +77,14 @@ export default function AdminArticlesIndex({
 }: {
     articles: {
         data: ArticleRow[];
-        links: Array<{ url: string | null; label: string; active: boolean }>;
+        links: PaginationLink[];
     };
     filters: {
         track: string;
         content_type: string;
         status: string;
         difficulty: string;
+        locale?: string;
         q: string;
     };
     options: {
@@ -89,6 +95,36 @@ export default function AdminArticlesIndex({
     };
 }) {
     const [q, setQ] = useState(filters.q);
+    const [selectedIds, setSelectedIds] = useState<number[]>([]);
+
+    const allRowIds = articles.data.map((a) => a.id);
+    const allSelected =
+        allRowIds.length > 0 &&
+        allRowIds.every((id) => selectedIds.includes(id));
+
+    const toggleAll = () => {
+        setSelectedIds(allSelected ? [] : allRowIds);
+    };
+
+    const toggleOne = (id: number) => {
+        setSelectedIds((prev) =>
+            prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+        );
+    };
+
+    const runBulk = (
+        action: 'verify' | 'draft' | 'clear_override' | 'list' | 'unlist',
+    ) => {
+        if (selectedIds.length === 0) return;
+        router.post(
+            '/admin/articles/bulk',
+            { ids: selectedIds, action },
+            {
+                preserveScroll: true,
+                onSuccess: () => setSelectedIds([]),
+            },
+        );
+    };
 
     const applyFilter = (next: Partial<typeof filters>) => {
         const merged = { ...filters, ...next };
@@ -97,6 +133,7 @@ export default function AdminArticlesIndex({
         if (merged.content_type) clean.content_type = merged.content_type;
         if (merged.status) clean.status = merged.status;
         if (merged.difficulty) clean.difficulty = merged.difficulty;
+        if (merged.locale) clean.locale = merged.locale;
         if (merged.q) clean.q = merged.q;
 
         router.get('/admin/articles', clean, {
@@ -124,17 +161,18 @@ export default function AdminArticlesIndex({
 
     return (
         <>
-            <Head title="গাইড ও আর্টিকেল তালিকা | Admin">
+            <Head title="Guides & Articles | Admin">
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
 
             <div className="space-y-6">
                 <header>
                     <h1 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
-                        গাইড ও আর্টিকেল তালিকা
+                        Guides & Articles
                     </h1>
                     <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                        ফ্রন্টম্যাটার স্ট্যাটাস, অ্যাডমিন ওভাররাইড এবং যাচাইকৃত ভার্সন পরিচালনা করো।
+                        Manage frontmatter status, admin overrides, and verified
+                        framework versions.
                     </p>
                 </header>
 
@@ -142,7 +180,7 @@ export default function AdminArticlesIndex({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div
                         role="tablist"
-                        aria-label="স্ট্যাটাস ফিল্টার"
+                        aria-label="Filter by status"
                         className="inline-flex flex-wrap items-center rounded-lg bg-zinc-100/80 p-1 dark:bg-zinc-900"
                     >
                         {STATUS_TABS.map((tab) => {
@@ -182,10 +220,30 @@ export default function AdminArticlesIndex({
                                 type="search"
                                 value={q}
                                 onChange={(e) => setQ(e.target.value)}
-                                placeholder="শিরোনাম বা slug..."
+                                placeholder="Title or slug..."
                                 className="h-9 w-48 rounded-lg border border-zinc-200 bg-white pr-3 pl-8 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none sm:w-56 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-white"
                             />
                         </form>
+
+                        <Select
+                            value={filters.locale || '__all__'}
+                            onValueChange={(value) =>
+                                applyFilter({
+                                    locale: value === '__all__' ? '' : value,
+                                })
+                            }
+                        >
+                            <SelectTrigger className="h-9 w-28 rounded-lg border-zinc-200 bg-white text-xs dark:border-zinc-800 dark:bg-zinc-900">
+                                <SelectValue placeholder="All locales" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="__all__">
+                                    All locales
+                                </SelectItem>
+                                <SelectItem value="bn">Bangla (bn)</SelectItem>
+                                <SelectItem value="en">English (en)</SelectItem>
+                            </SelectContent>
+                        </Select>
 
                         <Select
                             value={filters.track || '__all__'}
@@ -196,10 +254,12 @@ export default function AdminArticlesIndex({
                             }
                         >
                             <SelectTrigger className="h-9 w-36 rounded-lg border-zinc-200 bg-white text-xs dark:border-zinc-800 dark:bg-zinc-900">
-                                <SelectValue placeholder="সব ট্র্যাক" />
+                                <SelectValue placeholder="All tracks" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="__all__">সব ট্র্যাক</SelectItem>
+                                <SelectItem value="__all__">
+                                    All tracks
+                                </SelectItem>
                                 {options.tracks.map((opt) => (
                                     <SelectItem
                                         key={opt.value}
@@ -221,10 +281,12 @@ export default function AdminArticlesIndex({
                             }
                         >
                             <SelectTrigger className="h-9 w-36 rounded-lg border-zinc-200 bg-white text-xs dark:border-zinc-800 dark:bg-zinc-900">
-                                <SelectValue placeholder="সব ধরন" />
+                                <SelectValue placeholder="All types" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="__all__">সব ধরন</SelectItem>
+                                <SelectItem value="__all__">
+                                    All types
+                                </SelectItem>
                                 {options.contentTypes.map((opt) => (
                                     <SelectItem
                                         key={opt.value}
@@ -238,12 +300,57 @@ export default function AdminArticlesIndex({
                     </div>
                 </div>
 
+                {selectedIds.length > 0 && (
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-2.5 dark:border-zinc-700 dark:bg-zinc-900">
+                        <span className="text-xs font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
+                            {selectedIds.length} selected
+                        </span>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() => runBulk('verify')}
+                                className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                            >
+                                Mark Verified
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => runBulk('draft')}
+                                className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                            >
+                                Move to Draft
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => runBulk('list')}
+                                className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                            >
+                                List
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => runBulk('unlist')}
+                                className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                            >
+                                Unlist
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setSelectedIds([])}
+                                className="px-2 py-1 text-xs text-zinc-500 hover:text-zinc-950 dark:hover:text-white"
+                            >
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                )}
+
                 {/* Data Table or Empty State */}
                 {articles.data.length === 0 ? (
                     <div className="rounded-xl border border-zinc-200/80 bg-white px-6 py-14 text-center dark:border-zinc-800 dark:bg-zinc-900/40">
                         <BookOpen className="mx-auto size-6 text-zinc-400" />
                         <p className="mt-3 text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                            এই ফিল্টারে কোনো গাইড বা আর্টিকেল পাওয়া যায়নি।
+                            No guides or articles found matching this filter.
                         </p>
                         <button
                             type="button"
@@ -253,7 +360,7 @@ export default function AdminArticlesIndex({
                             }}
                             className="mt-4 inline-flex h-9 items-center rounded-lg bg-zinc-950 px-4 text-xs font-medium text-white hover:opacity-90 dark:bg-white dark:text-zinc-950"
                         >
-                            ফিল্টার রিসেট করো
+                            Reset filters
                         </button>
                     </div>
                 ) : (
@@ -262,16 +369,25 @@ export default function AdminArticlesIndex({
                             <table className="w-full border-collapse text-left text-sm">
                                 <thead className="border-b border-zinc-200/80 bg-zinc-50/70 text-[11px] font-medium tracking-wider text-zinc-500 uppercase dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
                                     <tr>
-                                        <th className="px-4 py-3">শিরোনাম</th>
-                                        <th className="px-4 py-3">
-                                            ট্র্যাক ও ধরন
+                                        <th className="w-10 px-4 py-3">
+                                            <input
+                                                type="checkbox"
+                                                aria-label="Select all articles"
+                                                checked={allSelected}
+                                                onChange={toggleAll}
+                                                className="size-4 rounded border-zinc-300 dark:border-zinc-700"
+                                            />
                                         </th>
-                                        <th className="px-4 py-3">স্ট্যাটাস</th>
+                                        <th className="px-4 py-3">Title</th>
                                         <th className="px-4 py-3">
-                                            ভার্সন ও যাচাই
+                                            Track & Type
+                                        </th>
+                                        <th className="px-4 py-3">Status</th>
+                                        <th className="px-4 py-3">
+                                            Version & Verified
                                         </th>
                                         <th className="px-4 py-3 text-right">
-                                            অ্যাকশন
+                                            Actions
                                         </th>
                                     </tr>
                                 </thead>
@@ -281,13 +397,31 @@ export default function AdminArticlesIndex({
                                             key={article.id}
                                             className="group transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40"
                                         >
+                                            <td className="w-10 px-4 py-3.5">
+                                                <input
+                                                    type="checkbox"
+                                                    aria-label={`Select ${article.title_bn}`}
+                                                    checked={selectedIds.includes(
+                                                        article.id,
+                                                    )}
+                                                    onChange={() =>
+                                                        toggleOne(article.id)
+                                                    }
+                                                    className="size-4 rounded border-zinc-300 dark:border-zinc-700"
+                                                />
+                                            </td>
                                             <td className="px-4 py-3.5">
-                                                <Link
-                                                    href={`/admin/articles/${article.id}`}
-                                                    className="font-medium text-zinc-950 hover:underline dark:text-zinc-100"
-                                                >
-                                                    {article.title_bn}
-                                                </Link>
+                                                <div className="flex items-center gap-2">
+                                                    <Link
+                                                        href={`/admin/articles/${article.id}`}
+                                                        className="font-medium text-zinc-950 hover:underline dark:text-zinc-100"
+                                                    >
+                                                        {article.title_bn}
+                                                    </Link>
+                                                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-600 uppercase dark:bg-zinc-800 dark:text-zinc-400">
+                                                        {article.locale}
+                                                    </span>
+                                                </div>
                                                 <p className="mt-0.5 font-mono text-[11px] text-zinc-500">
                                                     {article.slug}
                                                     {!article.is_listed
@@ -309,9 +443,9 @@ export default function AdminArticlesIndex({
                                                     <span
                                                         className={`inline-block size-1.5 rounded-full ${statusDotClass(article.effective_status)}`}
                                                     />
-                                                    <span>
+                                                    <span className="capitalize">
                                                         {
-                                                            article.effective_status_bn
+                                                            article.effective_status
                                                         }
                                                     </span>
                                                 </span>
@@ -338,16 +472,16 @@ export default function AdminArticlesIndex({
                                                 <div className="inline-flex items-center gap-1 opacity-60 transition-opacity group-hover:opacity-100">
                                                     <Link
                                                         href={`/admin/articles/${article.id}`}
-                                                        aria-label="বিস্তারিত"
-                                                        title="বিস্তারিত"
+                                                        aria-label="Details"
+                                                        title="Details"
                                                         className="inline-flex size-7 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                                                     >
                                                         <Eye className="size-3.5" />
                                                     </Link>
                                                     <Link
                                                         href={`/admin/articles/${article.id}/edit`}
-                                                        aria-label="এডিট"
-                                                        title="এডিট"
+                                                        aria-label="Edit"
+                                                        title="Edit"
                                                         className="inline-flex size-7 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                                                     >
                                                         <Pencil className="size-3.5" />
@@ -359,7 +493,7 @@ export default function AdminArticlesIndex({
                                                         >
                                                             <button
                                                                 type="button"
-                                                                aria-label="আরও অ্যাকশন"
+                                                                aria-label="More actions"
                                                                 className="inline-flex size-7 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                                                             >
                                                                 <MoreHorizontal className="size-3.5" />
@@ -375,7 +509,7 @@ export default function AdminArticlesIndex({
                                                                     }
                                                                 >
                                                                     <ExternalLink className="mr-2 size-3.5" />
-                                                                    পাবলিক পেজ
+                                                                    Public Page
                                                                 </Link>
                                                             </DropdownMenuItem>
                                                             <DropdownMenuSeparator />
@@ -387,7 +521,7 @@ export default function AdminArticlesIndex({
                                                                     )
                                                                 }
                                                             >
-                                                                ভেরিফায়েড করো
+                                                                Mark Verified
                                                             </DropdownMenuItem>
                                                             <DropdownMenuItem
                                                                 onClick={() =>
@@ -397,7 +531,7 @@ export default function AdminArticlesIndex({
                                                                     )
                                                                 }
                                                             >
-                                                                ড্রাফটে রাখো
+                                                                Move to Draft
                                                             </DropdownMenuItem>
                                                             <DropdownMenuItem
                                                                 onClick={() =>
@@ -407,7 +541,7 @@ export default function AdminArticlesIndex({
                                                                     )
                                                                 }
                                                             >
-                                                                ওভাররাইড মুছো
+                                                                Clear Override
                                                             </DropdownMenuItem>
                                                         </DropdownMenuContent>
                                                     </DropdownMenu>
@@ -422,28 +556,7 @@ export default function AdminArticlesIndex({
                 )}
 
                 {/* Pagination */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                    {articles.links.map((link, idx) =>
-                        link.url ? (
-                            <Link
-                                key={idx}
-                                href={link.url}
-                                className={`rounded-lg border px-3 py-1.5 text-xs font-medium tabular-nums transition-colors ${
-                                    link.active
-                                        ? 'border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950'
-                                        : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700'
-                                }`}
-                                dangerouslySetInnerHTML={{ __html: link.label }}
-                            />
-                        ) : (
-                            <span
-                                key={idx}
-                                className="rounded-lg border border-zinc-200/70 px-3 py-1.5 text-xs text-zinc-400 tabular-nums dark:border-zinc-800/70 dark:text-zinc-600"
-                                dangerouslySetInnerHTML={{ __html: link.label }}
-                            />
-                        ),
-                    )}
-                </div>
+                <AdminPagination links={articles.links} />
             </div>
         </>
     );

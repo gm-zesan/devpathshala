@@ -46,71 +46,79 @@ export function AdminCommandDialog({
         const list: QuickJumpItem[] = [
             {
                 id: 'nav-dashboard',
-                group: 'অ্যাডমিন পেজ',
-                title: 'ড্যাশবোর্ড',
+                group: 'Admin Pages',
+                title: 'Dashboard',
                 subtitle: '/admin',
                 href: '/admin',
                 kind: 'section',
             },
             {
                 id: 'nav-articles',
-                group: 'অ্যাডমিন পেজ',
-                title: 'গাইড ও আর্টিকেল তালিকা',
+                group: 'Admin Pages',
+                title: 'Guides & Articles',
                 subtitle: '/admin/articles',
                 href: '/admin/articles',
                 kind: 'section',
             },
             {
                 id: 'nav-tracks',
-                group: 'অ্যাডমিন পেজ',
-                title: 'ট্র্যাক ও মডিউল অর্ডারিং',
+                group: 'Admin Pages',
+                title: 'Tracks & Modules',
                 subtitle: '/admin/tracks',
                 href: '/admin/tracks',
                 kind: 'section',
             },
             {
                 id: 'nav-tips',
-                group: 'অ্যাডমিন পেজ',
-                title: 'Quick Tips ম্যানেজার',
+                group: 'Admin Pages',
+                title: 'Quick Tips',
                 subtitle: '/admin/quick-tips',
                 href: '/admin/quick-tips',
                 kind: 'section',
             },
             {
                 id: 'nav-subscribers',
-                group: 'অ্যাডমিন পেজ',
+                group: 'Admin Pages',
                 title: 'Newsletter Subscribers',
                 subtitle: '/admin/subscribers',
                 href: '/admin/subscribers',
                 kind: 'section',
             },
             {
+                id: 'nav-new-guide',
+                group: 'System & Actions',
+                title: 'Create New Guide',
+                subtitle: 'Generate frontmatter & Markdown file in kb/',
+                href: '/admin/guides/create',
+                kind: 'action',
+            },
+            {
                 id: 'nav-sync',
-                group: 'সিস্টেম ও অ্যাকশন',
-                title: 'KB Sync ম্যানেজার',
-                subtitle: 'Markdown ও JSON ডেটাবেসে সিঙ্ক করো',
+                group: 'System & Actions',
+                title: 'KB Sync Manager',
+                subtitle: 'Sync Markdown & JSON into database',
                 href: '/admin/sync',
                 kind: 'action',
             },
             {
                 id: 'nav-preview',
-                group: 'সিস্টেম ও অ্যাকশন',
-                title: 'বাংলা Markdown প্রিভিউ',
-                subtitle: 'লাইভ প্রিভিউ পরীক্ষা করো',
+                group: 'System & Actions',
+                title: 'Markdown Preview',
+                subtitle: 'Test live Markdown rendering',
                 href: '/admin/preview',
                 kind: 'action',
             },
             {
                 id: 'nav-search-health',
-                group: 'সিস্টেম ও অ্যাকশন',
+                group: 'System & Actions',
                 title: 'Search Index Health (FTS5)',
-                subtitle: 'সার্চ ইনডেক্স যাচাই ও রিবিল্ড',
+                subtitle: 'Inspect and rebuild search index',
                 href: '/admin/search-health',
                 kind: 'action',
             },
             {
                 id: 'nav-settings-profile',
-                group: 'সিস্টেম ও অ্যাকশন',
+                group: 'System & Actions',
                 title: 'Profile Settings',
                 subtitle: '/settings/profile',
                 href: '/settings/profile',
@@ -118,16 +126,16 @@ export function AdminCommandDialog({
             },
             {
                 id: 'nav-settings-security',
-                group: 'সিস্টেম ও অ্যাকশন',
-                title: 'Security & Passkeys',
+                group: 'System & Actions',
+                title: 'Security Settings',
                 subtitle: '/settings/security',
                 href: '/settings/security',
                 kind: 'section',
             },
             {
                 id: 'nav-public',
-                group: 'সিস্টেম ও অ্যাকশন',
-                title: 'পাবলিক ওয়েবসাইট দেখো',
+                group: 'System & Actions',
+                title: 'View Public Site',
                 subtitle: '/',
                 href: '/',
                 kind: 'action',
@@ -137,9 +145,9 @@ export function AdminCommandDialog({
         for (const track of props.navigation ?? []) {
             list.push({
                 id: `track-${track.slug}`,
-                group: 'লার্নিং ট্র্যাক',
+                group: 'Learning Tracks',
                 title: track.title_bn,
-                subtitle: `${track.verified_count}/${track.total_count} প্রস্তুত · গাইড ফিল্টার করো`,
+                subtitle: `${track.verified_count}/${track.total_count} ready · Filter guides`,
                 href: `/admin/articles?track=${encodeURIComponent(track.slug)}`,
                 kind: 'track',
             });
@@ -149,7 +157,7 @@ export function AdminCommandDialog({
                     if (lesson.status === 'verified' && lesson.url) {
                         list.push({
                             id: `lesson-${track.slug}-${lesson.lesson_key}`,
-                            group: 'ভেরিফায়েড গাইড',
+                            group: 'Verified Guides',
                             title: lesson.title_bn,
                             subtitle: `${track.title_bn} · ${mod.title_bn}`,
                             href: `/admin/articles?q=${encodeURIComponent(lesson.title_bn)}`,
@@ -238,18 +246,18 @@ export function AdminCommandDialog({
                 <DialogHeader className="sr-only">
                     <DialogTitle>Quick Jump</DialogTitle>
                     <DialogDescription>
-                        অ্যাডমিন প্যানেলের যেকোনো ট্র্যাক, গাইড বা সেকশনে দ্রুত যান।
+                        Quickly jump to any track, guide, or admin section.
                     </DialogDescription>
                 </DialogHeader>
 
-                <div className="flex items-center border-b border-zinc-200/80 px-4 dark:border-zinc-800">
+                <div className="flex items-center border-b border-zinc-200/80 pr-12 pl-4 dark:border-zinc-800">
                     <Search className="mr-2.5 size-4 shrink-0 text-zinc-400" />
                     <input
                         type="text"
                         autoFocus
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="ট্র্যাক, গাইড, সেটিংস বা অ্যাকশন খুঁজুন..."
+                        placeholder="Search tracks, guides, settings, or actions..."
                         className="h-12 w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
                     />
                     <kbd className="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
@@ -260,7 +268,7 @@ export function AdminCommandDialog({
                 <div className="max-h-80 overflow-y-auto p-2">
                     {filtered.length === 0 ? (
                         <div className="px-4 py-8 text-center text-sm text-zinc-500">
-                            কোনো মিল পাওয়া যায়নি।
+                            No matching results found.
                         </div>
                     ) : (
                         <div className="space-y-1">

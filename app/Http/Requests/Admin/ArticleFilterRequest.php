@@ -28,6 +28,8 @@ class ArticleFilterRequest extends FormRequest
             'content_type' => ['nullable', 'string', Rule::enum(ContentType::class)],
             'status' => ['nullable', 'string', Rule::enum(ArticleStatus::class)],
             'difficulty' => ['nullable', 'string', Rule::enum(Difficulty::class)],
+            'category' => ['nullable', 'string', 'max:100'],
+            'locale' => ['nullable', 'string', 'in:bn,en'],
             'q' => ['nullable', 'string', 'max:100'],
         ];
     }

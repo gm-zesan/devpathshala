@@ -1,10 +1,12 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import {
+    Columns2,
     ExternalLink,
     Eye,
     FileCode2,
     PanelRightClose,
     PanelRightOpen,
+    RefreshCw,
     Save,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -45,13 +47,28 @@ export default function AdminArticleEdit({
     };
     statuses: Array<{ value: string; label: string }>;
 }) {
-    const [activeTab, setActiveTab] = useState<'write' | 'preview' | 'seo'>(
-        'write',
-    );
+    const [activeTab, setActiveTab] = useState<
+        'write' | 'split' | 'preview' | 'seo'
+    >('write');
     const [sidebarOpen, setSidebarOpen] = useState(true);
     const [markdownDraft, setMarkdownDraft] = useState(
         article.markdown_body ?? '',
     );
+    const [savingMarkdown, setSavingMarkdown] = useState(false);
+
+    const markdownDirty = markdownDraft !== (article.markdown_body ?? '');
+
+    const saveMarkdownAndSync = () => {
+        setSavingMarkdown(true);
+        router.post(
+            `/admin/articles/${article.id}/markdown`,
+            { markdown: markdownDraft },
+            {
+                preserveScroll: true,
+                onFinish: () => setSavingMarkdown(false),
+            },
+        );
+    };
 
     const form = useForm({
         seo_title: article.seo_title,
@@ -85,7 +102,7 @@ export default function AdminArticleEdit({
 
     return (
         <>
-            <Head title={`এডিট: ${article.title_bn} | Admin`}>
+            <Head title={`Edit: ${article.title_bn} | Admin`}>
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
 
@@ -108,13 +125,13 @@ export default function AdminArticleEdit({
                                 className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
                             >
                                 <ExternalLink className="size-3.5" />
-                                <span>পাবলিক পেজ</span>
+                                <span>Public Page</span>
                             </Link>
                         )}
                         <button
                             type="button"
                             onClick={() => setSidebarOpen((prev) => !prev)}
-                            aria-label="মেটাডাটা সাইডবার টগল করো"
+                            aria-label="Toggle metadata sidebar"
                             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
                         >
                             {sidebarOpen ? (
@@ -122,7 +139,7 @@ export default function AdminArticleEdit({
                             ) : (
                                 <PanelRightOpen className="size-3.5" />
                             )}
-                            <span className="hidden sm:inline">মেটাডাটা</span>
+                            <span className="hidden sm:inline">Metadata</span>
                         </button>
                     </div>
                 </header>
@@ -134,7 +151,7 @@ export default function AdminArticleEdit({
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div
                                 role="tablist"
-                                aria-label="গাইড ওয়ার্কস্পেস ট্যাব"
+                                aria-label="Guide workspace tabs"
                                 className="inline-flex items-center rounded-lg bg-zinc-100/80 p-1 dark:bg-zinc-900"
                             >
                                 <button
@@ -149,7 +166,21 @@ export default function AdminArticleEdit({
                                     }`}
                                 >
                                     <FileCode2 className="size-3.5" />
-                                    <span>Markdown সোর্স</span>
+                                    <span>Markdown Source</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={activeTab === 'split'}
+                                    onClick={() => setActiveTab('split')}
+                                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
+                                        activeTab === 'split'
+                                            ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                            : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                                    }`}
+                                >
+                                    <Columns2 className="size-3.5" />
+                                    <span>Split View</span>
                                 </button>
                                 <button
                                     type="button"
@@ -163,7 +194,7 @@ export default function AdminArticleEdit({
                                     }`}
                                 >
                                     <Eye className="size-3.5" />
-                                    <span>রেন্ডার প্রিভিউ</span>
+                                    <span>Rendered Preview</span>
                                 </button>
                                 <button
                                     type="button"
@@ -176,12 +207,12 @@ export default function AdminArticleEdit({
                                             : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                     }`}
                                 >
-                                    <span>SEO ওভারোইড</span>
+                                    <span>SEO Overrides</span>
                                 </button>
                             </div>
 
                             <span className="font-mono text-[11px] text-zinc-500">
-                                উৎস: kb/content · kb:sync দিয়ে আপডেট হয়
+                                Source: kb/content · synced via kb:sync
                             </span>
                         </div>
 
@@ -191,9 +222,25 @@ export default function AdminArticleEdit({
                                     <span className="font-mono text-xs text-zinc-500">
                                         {article.source_path}
                                     </span>
-                                    <span className="text-[11px] text-zinc-400">
-                                        সোর্স বাফার (রিড-অনলি রেফারেন্স)
-                                    </span>
+                                    <div className="flex items-center gap-2">
+                                        {markdownDirty && (
+                                            <button
+                                                type="button"
+                                                disabled={savingMarkdown}
+                                                onClick={saveMarkdownAndSync}
+                                                className="inline-flex h-7 items-center gap-1.5 rounded-md bg-zinc-950 px-2.5 text-[11px] font-medium text-white hover:opacity-90 disabled:opacity-50 dark:bg-white dark:text-zinc-950"
+                                            >
+                                                <RefreshCw
+                                                    className={`size-3 ${savingMarkdown ? 'animate-spin' : ''}`}
+                                                />
+                                                <span>
+                                                    {savingMarkdown
+                                                        ? 'Syncing...'
+                                                        : 'Save & Sync File'}
+                                                </span>
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
                                 <textarea
                                     rows={20}
@@ -203,6 +250,45 @@ export default function AdminArticleEdit({
                                     }
                                     className="w-full resize-y bg-transparent p-4 font-mono text-[13px] leading-[1.65] text-zinc-800 focus:outline-none dark:text-zinc-200"
                                 />
+                            </div>
+                        )}
+
+                        {activeTab === 'split' && (
+                            <div className="grid gap-4 xl:grid-cols-2">
+                                <div className="overflow-hidden rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900/40">
+                                    <div className="flex items-center justify-between border-b border-zinc-200/80 bg-zinc-50/70 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+                                        <span className="truncate font-mono text-xs text-zinc-500">
+                                            {article.source_path}
+                                        </span>
+                                        {markdownDirty && (
+                                            <button
+                                                type="button"
+                                                disabled={savingMarkdown}
+                                                onClick={saveMarkdownAndSync}
+                                                className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md bg-zinc-950 px-2.5 text-[11px] font-medium text-white hover:opacity-90 disabled:opacity-50 dark:bg-white dark:text-zinc-950"
+                                            >
+                                                <RefreshCw
+                                                    className={`size-3 ${savingMarkdown ? 'animate-spin' : ''}`}
+                                                />
+                                                <span>Save & Sync</span>
+                                            </button>
+                                        )}
+                                    </div>
+                                    <textarea
+                                        rows={24}
+                                        value={markdownDraft}
+                                        onChange={(e) =>
+                                            setMarkdownDraft(e.target.value)
+                                        }
+                                        className="w-full resize-y bg-transparent p-4 font-mono text-[12.5px] leading-[1.6] text-zinc-800 focus:outline-none dark:text-zinc-200"
+                                    />
+                                </div>
+                                <div className="max-h-[640px] overflow-y-auto rounded-xl border border-zinc-200/80 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/40">
+                                    <p className="mb-4 border-b border-zinc-200/70 pb-2 font-mono text-[11px] text-zinc-400 uppercase dark:border-zinc-800">
+                                        Synced Preview
+                                    </p>
+                                    <ArticleContent html={article.html ?? ''} />
+                                </div>
                             </div>
                         )}
 
@@ -226,7 +312,7 @@ export default function AdminArticleEdit({
                                             htmlFor="seo_title"
                                             className="text-xs font-medium text-zinc-800 dark:text-zinc-200"
                                         >
-                                            SEO শিরোনাম
+                                            SEO Title
                                         </label>
                                         <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
                                             {form.data.seo_title.length}/70
@@ -259,7 +345,7 @@ export default function AdminArticleEdit({
                                             htmlFor="seo_description"
                                             className="text-xs font-medium text-zinc-800 dark:text-zinc-200"
                                         >
-                                            SEO বিবরণ
+                                            SEO Description
                                         </label>
                                         <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
                                             {form.data.seo_description.length}
@@ -294,31 +380,33 @@ export default function AdminArticleEdit({
                         <aside className="w-full shrink-0 space-y-5 lg:w-80">
                             <div className="space-y-4 rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                                 <h2 className="text-xs font-medium tracking-wider text-zinc-500 uppercase">
-                                    মেটাডাটা ও স্ট্যাটাস
+                                    Metadata & Status
                                 </h2>
 
                                 <dl className="divide-y divide-zinc-200/70 text-xs dark:divide-zinc-800">
                                     <div className="flex justify-between py-2">
-                                        <dt className="text-zinc-500">ট্র্যাক</dt>
+                                        <dt className="text-zinc-500">Track</dt>
                                         <dd className="font-medium text-zinc-900 dark:text-zinc-100">
                                             {article.track_bn ?? '-'}
                                         </dd>
                                     </div>
                                     <div className="flex justify-between py-2">
-                                        <dt className="text-zinc-500">ধরন</dt>
+                                        <dt className="text-zinc-500">Type</dt>
                                         <dd className="font-medium text-zinc-900 dark:text-zinc-100">
                                             {article.content_type_bn ?? '-'}
                                         </dd>
                                     </div>
                                     <div className="flex justify-between py-2">
-                                        <dt className="text-zinc-500">ভার্সন</dt>
+                                        <dt className="text-zinc-500">
+                                            Version
+                                        </dt>
                                         <dd className="font-mono text-zinc-900 dark:text-zinc-100">
                                             v{article.framework_version ?? '-'}
                                         </dd>
                                     </div>
                                     <div className="flex justify-between py-2">
                                         <dt className="text-zinc-500">
-                                            যাচাইয়ের তারিখ
+                                            Verified At
                                         </dt>
                                         <dd className="font-mono text-zinc-900 tabular-nums dark:text-zinc-100">
                                             {article.verified_at ?? '-'}
@@ -332,11 +420,11 @@ export default function AdminArticleEdit({
                                             htmlFor="admin_status_override"
                                             className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
                                         >
-                                            অ্যাডমিন স্ট্যাটাস ওভাররাইড
+                                            Admin Status Override
                                         </label>
                                         <p className="mt-0.5 font-mono text-[11px] text-zinc-500">
                                             Frontmatter:{' '}
-                                            {article.frontmatter_status_bn}
+                                            {article.frontmatter_status}
                                         </p>
                                         <Select
                                             value={
@@ -357,18 +445,18 @@ export default function AdminArticleEdit({
                                                 id="admin_status_override"
                                                 className="mt-2 h-9 w-full rounded-lg border-zinc-200 bg-white text-xs dark:border-zinc-800 dark:bg-zinc-950"
                                             >
-                                                <SelectValue placeholder="কোনো ওভাররাইড নয়" />
+                                                <SelectValue placeholder="No override" />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 <SelectItem value="__none__">
-                                                    Frontmatter ব্যবহার করো
+                                                    Use Frontmatter
                                                 </SelectItem>
                                                 {statuses.map((s) => (
                                                     <SelectItem
                                                         key={s.value}
                                                         value={s.value}
                                                     >
-                                                        {s.label} ({s.value})
+                                                        {s.value}
                                                     </SelectItem>
                                                 ))}
                                             </SelectContent>
@@ -380,7 +468,7 @@ export default function AdminArticleEdit({
                                             htmlFor="sort_order"
                                             className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
                                         >
-                                            সর্ট অর্ডার
+                                            Sort Order
                                         </label>
                                         <input
                                             id="sort_order"
@@ -398,7 +486,7 @@ export default function AdminArticleEdit({
                                     </div>
 
                                     <label className="flex cursor-pointer items-center justify-between gap-2 pt-1 text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                                        <span>তালিকা ও সার্চে দেখাও</span>
+                                        <span>Show in listings & search</span>
                                         <input
                                             type="checkbox"
                                             checked={form.data.is_listed}
@@ -435,8 +523,8 @@ export default function AdminArticleEdit({
                         />
                         <span className="font-medium text-zinc-700 dark:text-zinc-300">
                             {hasUnsavedChanges
-                                ? 'সংরক্ষণ না করা পরিবর্তন রয়েছে'
-                                : 'সব পরিবর্তন সংরক্ষিত'}
+                                ? 'Unsaved changes'
+                                : 'All changes saved'}
                         </span>
                     </div>
 
@@ -445,7 +533,7 @@ export default function AdminArticleEdit({
                             href={`/admin/articles/${article.id}`}
                             className="inline-flex h-8 items-center rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
                         >
-                            ফিরে যাও
+                            Back
                         </Link>
                         <button
                             type="button"
@@ -454,7 +542,7 @@ export default function AdminArticleEdit({
                             className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-zinc-950 px-4 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50 dark:bg-white dark:text-zinc-950"
                         >
                             <Save className="size-3.5" />
-                            <span>সংরক্ষণ করো</span>
+                            <span>Save Changes</span>
                         </button>
                     </div>
                 </div>

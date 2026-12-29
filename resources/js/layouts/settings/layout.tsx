@@ -30,13 +30,14 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
     const { isCurrentOrParentUrl } = useCurrentUrl();
 
     return (
-        <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div className="w-full">
             <header className="mb-8 border-b border-zinc-200/80 pb-5 dark:border-zinc-800">
                 <h1 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
-                    অ্যাকাউন্ট ও সেটিংস
+                    Account & Settings
                 </h1>
                 <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                    প্রোফাইল তথ্য, পাসওয়ার্ড সিকিউরিটি এবং থিম পছন্দ পরিচালনা করো।
+                    Manage your profile details, password security, and theme
+                    preferences.
                 </p>
             </header>
 
@@ -71,7 +72,7 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                 </aside>
 
                 <div className="min-w-0 flex-1">
-                    <section className="max-w-2xl divide-y divide-zinc-200/70 dark:divide-zinc-800 [&>*:not(:first-child)]:pt-8 [&>*:not(:last-child)]:pb-8">
+                    <section className="max-w-2xl [&>:not(.sr-only)+:not(.sr-only)]:mt-8 [&>:not(.sr-only)+:not(.sr-only)]:border-t [&>:not(.sr-only)+:not(.sr-only)]:border-zinc-200/70 [&>:not(.sr-only)+:not(.sr-only)]:pt-8 dark:[&>:not(.sr-only)+:not(.sr-only)]:border-zinc-800">
                         {children}
                     </section>
                 </div>

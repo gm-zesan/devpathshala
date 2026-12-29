@@ -5,11 +5,19 @@ import { Container } from '@/components/kb/container';
 import { NewsletterSection } from '@/components/kb/newsletter-section';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useLocale } from '@/hooks/use-locale';
+import type { SharedKbProps } from '@/types/kb';
 
 export function PublicFooter() {
-    const { url } = usePage();
+    const { props, url } = usePage<SharedKbProps>();
     const { locale, t, localeUrl, switchLocaleUrl } = useLocale();
     const { resolvedAppearance, updateAppearance } = useAppearance();
+
+    const visibleTrackSlugs = new Set(
+        (props.tracks ?? props.navigation ?? []).map((tr) => tr.slug),
+    );
+    const showRust = visibleTrackSlugs.has('laravel-rust');
+    const showGo = visibleTrackSlugs.has('laravel-go');
+    const showShared = visibleTrackSlugs.has('shared');
 
     const rawPathname = url.split('?')[0] ?? '/';
     const cleanPathname =
@@ -39,11 +47,9 @@ export function PublicFooter() {
                     <div className="col-span-12 lg:col-span-5">
                         <Link
                             href={localeUrl('/')}
-                            className="group inline-flex items-center gap-2.5 font-semibold tracking-tight text-zinc-950 dark:text-white"
+                            className="group inline-flex items-center gap-2 font-semibold tracking-tight text-zinc-950 dark:text-white"
                         >
-                            <span className="inline-flex size-7 items-center justify-center rounded-lg bg-zinc-950 text-white transition-transform duration-150 group-hover:scale-[1.03] dark:bg-white dark:text-zinc-950">
-                                <AppLogoIcon className="size-4" />
-                            </span>
+                            <AppLogoIcon className="size-5 shrink-0 text-zinc-950 transition-transform duration-150 group-hover:scale-[1.04] dark:text-white" />
                             <span className="text-[15.5px] font-semibold tracking-tight">
                                 DevPathshala
                             </span>
@@ -72,30 +78,40 @@ export function PublicFooter() {
                                 {t('footer.tracks_col')}
                             </h3>
                             <ul className="mt-4 space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400">
-                                <li>
-                                    <Link
-                                        href={localeUrl('/tracks/laravel-rust')}
-                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
-                                    >
-                                        {t('nav.rust')}
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href={localeUrl('/tracks/laravel-go')}
-                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
-                                    >
-                                        {t('nav.go')}
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href={localeUrl('/tracks/shared')}
-                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
-                                    >
-                                        {t('nav.shared')}
-                                    </Link>
-                                </li>
+                                {showRust && (
+                                    <li>
+                                        <Link
+                                            href={localeUrl(
+                                                '/tracks/laravel-rust',
+                                            )}
+                                            className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                        >
+                                            {t('nav.rust')}
+                                        </Link>
+                                    </li>
+                                )}
+                                {showGo && (
+                                    <li>
+                                        <Link
+                                            href={localeUrl(
+                                                '/tracks/laravel-go',
+                                            )}
+                                            className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                        >
+                                            {t('nav.go')}
+                                        </Link>
+                                    </li>
+                                )}
+                                {showShared && (
+                                    <li>
+                                        <Link
+                                            href={localeUrl('/tracks/shared')}
+                                            className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                        >
+                                            {t('nav.shared')}
+                                        </Link>
+                                    </li>
+                                )}
                                 <li>
                                     <Link
                                         href={localeUrl('/tips')}

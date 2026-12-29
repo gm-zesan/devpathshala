@@ -62,17 +62,17 @@ export default function AdminArticleShow({
                     <div className="flex flex-wrap items-center gap-2">
                         <Link
                             href={`/admin/articles/${article.id}/edit`}
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-zinc-950 px-4 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-950"
                         >
                             <Pencil className="size-3.5" />
-                            <span>ওভাররাইড এডিট করো</span>
+                            <span>Edit Overrides</span>
                         </Link>
                         {article.is_public && (
                             <Link
                                 href={article.public_url}
-                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:border-primary"
+                                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-4 text-xs font-medium text-zinc-800 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
                             >
-                                <span>পাবলিক পেজ</span>
+                                <span>Public Page</span>
                                 <ExternalLink className="size-3.5" />
                             </Link>
                         )}
@@ -83,18 +83,19 @@ export default function AdminArticleShow({
                 <section className="grid gap-4 rounded-xl border border-zinc-200 bg-white p-5 text-sm shadow-none sm:grid-cols-2 lg:grid-cols-4 dark:border-zinc-800 dark:bg-zinc-900">
                     <div>
                         <p className="text-xs text-muted-foreground">
-                            কার্যকর স্ট্যাটাস
+                            Effective Status
                         </p>
-                        <p className="mt-1 font-semibold">
-                            {article.effective_status_bn}
+                        <p className="mt-1 font-semibold capitalize">
+                            {article.admin_status_override ??
+                                article.frontmatter_status}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                            Frontmatter: {article.frontmatter_status_bn}
+                            Frontmatter: {article.frontmatter_status}
                         </p>
                     </div>
                     <div>
                         <p className="text-xs text-muted-foreground">
-                            ট্র্যাক ও ধরন
+                            Track & Type
                         </p>
                         <p className="mt-1 font-semibold">{article.track_bn}</p>
                         <p className="text-xs text-muted-foreground">
@@ -103,20 +104,20 @@ export default function AdminArticleShow({
                     </div>
                     <div>
                         <p className="text-xs text-muted-foreground">
-                            ভার্সন ও যাচাই
+                            Version & Verified
                         </p>
                         <p className="mt-1 font-mono text-xs">
                             v{article.framework_version ?? '-'} (
                             {article.verified_at ?? '-'})
                         </p>
                         <p className="text-xs text-muted-foreground">
-                            পঠন সময়: {article.read_time_min}m (হিসাবকৃত:{' '}
+                            Read time: {article.read_time_min}m (computed:{' '}
                             {article.computed_read_time_min}m)
                         </p>
                     </div>
                     <div>
                         <p className="text-xs text-muted-foreground">
-                            সর্বশেষ সিঙ্ক
+                            Last Synced
                         </p>
                         <p className="mt-1 font-mono text-xs">
                             {article.synced_at ?? '-'}
@@ -130,7 +131,7 @@ export default function AdminArticleShow({
                 {/* Sources */}
                 <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
                     <h2 className="text-sm font-semibold text-foreground">
-                        তথ্যসূত্রসমূহ
+                        Sources
                     </h2>
                     <ul className="mt-3 space-y-2 text-sm">
                         {article.sources.map((s) => (
@@ -168,7 +169,7 @@ export default function AdminArticleShow({
                 {/* Rendered Bangla Preview */}
                 <section className="rounded-xl border border-zinc-200 bg-white p-6 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
                     <h2 className="mb-5 border-b border-border pb-3 text-sm font-semibold text-foreground">
-                        রেন্ডার করা বাংলা প্রিভিউ
+                        Rendered Preview
                     </h2>
                     <ArticleContent html={article.html} />
                 </section>

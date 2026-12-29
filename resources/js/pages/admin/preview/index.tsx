@@ -29,18 +29,18 @@ export default function AdminPreview({
 
     return (
         <>
-            <Head title="Markdown প্রিভিউ | Admin">
+            <Head title="Markdown Preview | Admin">
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
 
             <div className="space-y-6">
                 <header className="border-b border-border pb-4">
-                    <h1 className="text-2xl font-semibold text-foreground">
-                        বাংলা Markdown প্রিভিউ
+                    <h1 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
+                        Markdown Preview
                     </h1>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                        আর্টিকেল নির্বাচন করো অথবা সরাসরি Markdown পেস্ট করে kb:sync
-                        রেন্ডারিং পাইপলাইনে দেখো।
+                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                        Select an existing article or paste raw Markdown to test
+                        the kb:sync rendering pipeline.
                     </p>
                 </header>
 
@@ -59,7 +59,7 @@ export default function AdminPreview({
                                 htmlFor="article_id"
                                 className="block text-xs font-semibold"
                             >
-                                বিদ্যমান আর্টিকেল (kb/content থেকে)
+                                Existing Article (from kb/content)
                             </label>
                             <select
                                 id="article_id"
@@ -67,9 +67,9 @@ export default function AdminPreview({
                                 onChange={(e) =>
                                     form.setData('article_id', e.target.value)
                                 }
-                                className="mt-1.5 min-h-[40px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                                className="mt-1.5 min-h-[40px] w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950"
                             >
-                                <option value="">কাস্টম Markdown পেস্ট করব</option>
+                                <option value="">Paste custom Markdown</option>
                                 {articles.map((a) => (
                                     <option key={a.id} value={a.id}>
                                         {a.title_bn} ({a.slug})
@@ -83,7 +83,7 @@ export default function AdminPreview({
                                 htmlFor="markdown"
                                 className="block text-xs font-semibold"
                             >
-                                Markdown সোর্স (ঐচ্ছিক)
+                                Markdown Source (Optional)
                             </label>
                             <textarea
                                 id="markdown"
@@ -92,23 +92,23 @@ export default function AdminPreview({
                                 onChange={(e) =>
                                     form.setData('markdown', e.target.value)
                                 }
-                                placeholder="> [!TIP]&#10;> তোমার বাংলা Markdown এখানে লিখো..."
-                                className="mt-1.5 w-full rounded-md border border-input bg-background p-3 font-mono text-xs"
+                                placeholder="> [!TIP]&#10;> Write or paste Markdown here..."
+                                className="mt-1.5 w-full rounded-lg border border-zinc-200 bg-white p-3 font-mono text-xs dark:border-zinc-800 dark:bg-zinc-950"
                             />
                         </div>
 
                         <button
                             type="submit"
                             disabled={form.processing}
-                            className="min-h-[40px] rounded-md bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground"
+                            className="inline-flex h-9 items-center rounded-lg bg-zinc-950 px-4 text-[13px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60 dark:bg-white dark:text-zinc-950"
                         >
-                            {form.processing ? 'রেন্ডার হচ্ছে...' : 'প্রিভিউ দেখো'}
+                            {form.processing ? 'Rendering...' : 'Render Preview'}
                         </button>
                     </form>
 
                     <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
                         <h2 className="mb-3 border-b border-border pb-2 text-sm font-semibold">
-                            রেন্ডার আউটপুট
+                            Rendered Output
                         </h2>
 
                         {preview ? (
@@ -124,8 +124,8 @@ export default function AdminPreview({
                             </div>
                         ) : (
                             <p className="text-sm text-muted-foreground">
-                                বাম দিক থেকে আর্টিকেল বেছে নাও অথবা Markdown লিখে
-                                প্রিভিউ বাটনে ক্লিক করো।
+                                Select an article on the left or paste Markdown
+                                and click Render Preview.
                             </p>
                         )}
                     </section>

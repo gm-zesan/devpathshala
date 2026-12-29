@@ -9,6 +9,7 @@ use App\Enums\Track as TrackEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Lesson;
+use App\Models\NewsletterSubscriber;
 use App\Models\SyncRun;
 use App\Services\Kb\NavigationService;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +22,7 @@ class DashboardController extends Controller
     {
         $allArticles = Article::query()->get([
             'id',
+            'locale',
             'track',
             'content_type',
             'status',
@@ -50,6 +52,16 @@ class DashboardController extends Controller
         $publicListedCount = $allArticles->filter(fn (Article $a): bool => $a->isPublic() && $a->is_listed)->count();
         $ftsCount = (int) DB::selectOne('SELECT COUNT(*) AS total FROM article_search')->total;
         $plannedLessonsCount = Lesson::query()->where('curriculum_status', 'planned')->count();
+        $subscribersCount = NewsletterSubscriber::query()->count();
+
+        $localeCoverage = [
+            'bnTotal' => $allArticles->where('locale', 'bn')->count(),
+            'enTotal' => $allArticles->where('locale', 'en')->count(),
+            'bnArticles' => $nonTips->where('locale', 'bn')->count(),
+            'enArticles' => $nonTips->where('locale', 'en')->count(),
+            'bnTips' => $quickTips->where('locale', 'bn')->count(),
+            'enTips' => $quickTips->where('locale', 'en')->count(),
+        ];
 
         $lastSync = SyncRun::query()->latest('id')->first();
 
@@ -90,9 +102,11 @@ class DashboardController extends Controller
                 'quickTipsCount' => $quickTips->count(),
                 'publicListedCount' => $publicListedCount,
                 'plannedLessonsCount' => $plannedLessonsCount,
+                'subscribersCount' => $subscribersCount,
                 'ftsCount' => $ftsCount,
                 'searchHealthy' => $ftsCount === $publicListedCount,
             ],
+            'localeCoverage' => $localeCoverage,
             'statusCounts' => $statusCounts,
             'trackCounts' => $trackCounts,
             'trackProgress' => $navigation->trackSummaries(),

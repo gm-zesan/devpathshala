@@ -1,6 +1,5 @@
 import { Head, router } from '@inertiajs/react';
 import { RefreshCw } from 'lucide-react';
-import { toBanglaDigits } from '@/components/kb/track-accent';
 
 export default function AdminSearchHealth({
     ftsCount = 0,
@@ -29,11 +28,12 @@ export default function AdminSearchHealth({
             <div className="space-y-6">
                 <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
                     <div>
-                        <h1 className="text-2xl font-semibold text-foreground">
-                            সার্চ ইনডেক্স হেলথ (FTS5)
+                        <h1 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
+                            Search Index Health (FTS5)
                         </h1>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                            পাবলিক কনটেন্ট ও SQLite FTS5 টেবিলের সামঞ্জস্য যাচাই।
+                        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                            Verify consistency between public content and the
+                            SQLite FTS5 index.
                         </p>
                     </div>
                     <button
@@ -41,41 +41,41 @@ export default function AdminSearchHealth({
                         onClick={() =>
                             router.post('/admin/search-health/rebuild')
                         }
-                        className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+                        className="inline-flex h-9 items-center gap-2 rounded-lg bg-zinc-950 px-4 text-[13px] font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-950"
                     >
-                        <RefreshCw className="size-4" />
-                        <span>ইনডেক্স রিবিল্ড করো</span>
+                        <RefreshCw className="size-3.5" />
+                        <span>Rebuild Index</span>
                     </button>
                 </header>
 
                 <section className="grid gap-4 sm:grid-cols-3">
                     <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
                         <p className="text-xs text-muted-foreground">
-                            FTS5 ইনডেক্স সারি
+                            FTS5 Index Rows
                         </p>
-                        <p className="mt-2 font-mono text-2xl font-semibold">
-                            {toBanglaDigits(ftsCount)}
+                        <p className="mt-2 font-mono text-2xl font-semibold tabular-nums">
+                            {ftsCount}
                         </p>
                     </div>
                     <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
                         <p className="text-xs text-muted-foreground">
-                            পাবলিক তালিকাভুক্ত আর্টিকেল
+                            Public Listed Articles
                         </p>
-                        <p className="mt-2 font-mono text-2xl font-semibold">
-                            {toBanglaDigits(publicCount)}
+                        <p className="mt-2 font-mono text-2xl font-semibold tabular-nums">
+                            {publicCount}
                         </p>
                     </div>
                     <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
-                        <p className="text-xs text-muted-foreground">অবস্থা</p>
-                        <p className="mt-2 text-lg font-semibold text-primary">
-                            {healthy ? 'স্বাভাবিক (Matched)' : 'অসামঞ্জস্য আছে'}
+                        <p className="text-xs text-muted-foreground">Status</p>
+                        <p className="mt-2 text-lg font-semibold text-zinc-950 dark:text-white">
+                            {healthy ? 'Healthy (Matched)' : 'Mismatch Detected'}
                         </p>
                     </div>
                 </section>
 
                 {(missingFromIndex.length > 0 || extraInIndex.length > 0) && (
                     <section className="rounded-xl border border-zinc-200 bg-zinc-50 p-5 text-sm shadow-none dark:border-zinc-800 dark:bg-zinc-900">
-                        <h2 className="font-semibold">মিসম্যাচ তালিকা</h2>
+                        <h2 className="font-semibold">Mismatched Entries</h2>
                         {missingFromIndex.map((item) => (
                             <p key={item.id} className="mt-1 font-mono text-xs">
                                 Missing in FTS: {item.slug} ({item.title_bn})
@@ -91,7 +91,7 @@ export default function AdminSearchHealth({
 
                 <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
                     <h2 className="text-sm font-semibold text-foreground">
-                        নমুনা অনুসন্ধান পরীক্ষা (বাংলা ও ইংরেজি)
+                        Sample Search Checks (Bangla & English)
                     </h2>
                     <ul className="mt-3 divide-y divide-border text-sm">
                         {samples.map((s) => (
@@ -100,8 +100,8 @@ export default function AdminSearchHealth({
                                 className="flex items-center justify-between py-2.5"
                             >
                                 <span className="font-mono">{s.query}</span>
-                                <span className="font-mono text-xs text-muted-foreground">
-                                    {toBanglaDigits(s.count)} ফলাফল
+                                <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                                    {s.count} results
                                 </span>
                             </li>
                         ))}

@@ -247,8 +247,8 @@
         color: #09090b;
     }
 
-    :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-        @apply outline-none ring-2 ring-zinc-950 ring-offset-2 ring-offset-white dark:ring-white dark:ring-offset-zinc-950;
+    :is(a, summary, [tabindex]):not([data-slot]):focus-visible {
+        @apply outline-none ring-2 ring-zinc-950/25 ring-offset-2 ring-offset-white dark:ring-white/30 dark:ring-offset-zinc-950;
     }
 
     :lang(bn) body {

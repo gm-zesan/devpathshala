@@ -1,6 +1,9 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { RefreshCw } from 'lucide-react';
-import { toBanglaDigits } from '@/components/kb/track-accent';
+import {
+    AdminPagination,
+    type PaginationLink,
+} from '@/components/admin-pagination';
 
 type SyncRunRow = {
     id: number;
@@ -35,7 +38,7 @@ export default function AdminSyncIndex({
 }: {
     runs: {
         data: SyncRunRow[];
-        links: Array<{ url: string | null; label: string; active: boolean }>;
+        links: PaginationLink[];
     };
 }) {
     const form = useForm({
@@ -45,18 +48,18 @@ export default function AdminSyncIndex({
 
     return (
         <>
-            <Head title="KB Sync ম্যানেজার | Admin">
+            <Head title="KB Sync Manager | Admin">
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
 
             <div className="space-y-6">
                 <header>
                     <h1 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
-                        Knowledgebase Sync ম্যানেজার
+                        Knowledgebase Sync Manager
                     </h1>
                     <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                        kb/content এবং kb/data থেকে ডেটাবেস, FTS5 ইনডেক্স ও ক্যাশ
-                        হালনাগাদ করো।
+                        Update the database, FTS5 search index, and cache from
+                        kb/content and kb/data.
                     </p>
                 </header>
 
@@ -78,7 +81,7 @@ export default function AdminSyncIndex({
                                 }
                                 className="size-4 rounded border-zinc-300 text-zinc-950 focus:ring-zinc-950 dark:border-zinc-700"
                             />
-                            <span>Strict চেক (em-dash/en-dash নিষিদ্ধ)</span>
+                            <span>Strict check (disallow em/en-dash)</span>
                         </label>
                         <label className="flex items-center gap-2 font-medium">
                             <input
@@ -89,7 +92,7 @@ export default function AdminSyncIndex({
                                 }
                                 className="size-4 rounded border-zinc-300 text-zinc-950 focus:ring-zinc-950 dark:border-zinc-700"
                             />
-                            <span>Force রি-রেন্ডার (সব ফাইল)</span>
+                            <span>Force re-render (all files)</span>
                         </label>
                     </div>
 
@@ -102,7 +105,7 @@ export default function AdminSyncIndex({
                             className={`size-3.5 ${form.processing ? 'animate-spin' : ''}`}
                         />
                         <span>
-                            {form.processing ? 'Sync চলছে...' : 'এখন Sync করো'}
+                            {form.processing ? 'Syncing...' : 'Run Sync Now'}
                         </span>
                     </button>
                 </form>
@@ -114,15 +117,17 @@ export default function AdminSyncIndex({
                             <thead className="border-b border-zinc-200/80 bg-zinc-50/70 text-[11px] font-medium tracking-wider text-zinc-500 uppercase dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
                                 <tr>
                                     <th className="px-4 py-3">
-                                        ID ও সময় (Dhaka)
+                                        ID & Time (Dhaka)
                                     </th>
-                                    <th className="px-4 py-3">ট্রিগার</th>
-                                    <th className="px-4 py-3">অবস্থা</th>
+                                    <th className="px-4 py-3">Trigger</th>
+                                    <th className="px-4 py-3">Status</th>
                                     <th className="px-4 py-3">
                                         Seen / + / ~ / =
                                     </th>
                                     <th className="px-4 py-3">Warn / Err</th>
-                                    <th className="px-4 py-3 text-right">লগ</th>
+                                    <th className="px-4 py-3 text-right">
+                                        Log
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-zinc-200/70 dark:divide-zinc-800/80">
@@ -146,29 +151,27 @@ export default function AdminSyncIndex({
                                                 <span
                                                     className={`inline-block size-1.5 rounded-full ${syncStatusDot(run.status)}`}
                                                 />
-                                                <span>{run.status_bn}</span>
+                                                <span className="capitalize">
+                                                    {run.status}
+                                                </span>
                                             </span>
                                         </td>
                                         <td className="px-4 py-3.5 font-mono text-[13px] text-zinc-500 tabular-nums">
-                                            {toBanglaDigits(run.files_seen)} /{' '}
-                                            {toBanglaDigits(run.created_count)}{' '}
-                                            /{' '}
-                                            {toBanglaDigits(run.updated_count)}{' '}
-                                            /{' '}
-                                            {toBanglaDigits(
-                                                run.unchanged_count,
-                                            )}
+                                            {run.files_seen} /{' '}
+                                            {run.created_count} /{' '}
+                                            {run.updated_count} /{' '}
+                                            {run.unchanged_count}
                                         </td>
                                         <td className="px-4 py-3.5 font-mono text-[13px] text-zinc-500 tabular-nums">
-                                            {toBanglaDigits(run.warning_count)}{' '}
-                                            / {toBanglaDigits(run.error_count)}
+                                            {run.warning_count} /{' '}
+                                            {run.error_count}
                                         </td>
                                         <td className="px-4 py-3.5 text-right text-xs">
                                             <Link
                                                 href={`/admin/sync/${run.id}`}
                                                 className="font-medium text-zinc-500 opacity-70 transition-opacity group-hover:opacity-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                                             >
-                                                দেখো
+                                                View
                                             </Link>
                                         </td>
                                     </tr>
@@ -177,6 +180,8 @@ export default function AdminSyncIndex({
                         </table>
                     </div>
                 </div>
+
+                <AdminPagination links={runs.links} />
             </div>
         </>
     );

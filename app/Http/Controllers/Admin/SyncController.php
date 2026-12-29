@@ -21,6 +21,7 @@ class SyncController extends Controller
             ->with('triggeredByUser:id,name,email')
             ->latest('id')
             ->paginate(15)
+            ->onEachSide(1)
             ->through(fn (SyncRun $run): array => [
                 'id' => $run->id,
                 'trigger' => $run->trigger,
