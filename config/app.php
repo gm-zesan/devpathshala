@@ -107,6 +107,10 @@ return [
 
     'admin_password' => env('ADMIN_PASSWORD', ''),
 
+    'admin_login_param' => env('ADMIN_LOGIN_PARAM', 'gate'),
+
+    'admin_login_secret' => env('ADMIN_LOGIN_SECRET', ''),
+
     'previous_keys' => [
         ...array_filter(
             explode(',', (string) env('APP_PREVIOUS_KEYS', '')),
