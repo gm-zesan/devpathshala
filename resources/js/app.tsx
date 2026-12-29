@@ -1,4 +1,5 @@
 import { createInertiaApp } from '@inertiajs/react';
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -12,15 +13,17 @@ import SettingsLayout from '@/layouts/settings/layout';
 const appName = import.meta.env.VITE_APP_NAME || 'DevPathshala';
 
 void createInertiaApp({
-    title: (title) => (title ? `${title} | ${appName}` : appName),
-    resolve: (name) => {
-        const pages = import.meta.glob<{ default: React.ComponentType }>(
-            './pages/**/*.tsx',
-            { eager: true },
-        );
-
-        return pages[`./pages/${name}.tsx`];
+    title: (title) => {
+        if (!title) return appName;
+        return title.includes(appName) ? title : `${title} | ${appName}`;
     },
+    resolve: (name) =>
+        resolvePageComponent(
+            `./pages/${name}.tsx`,
+            import.meta.glob<{ default: React.ComponentType }>(
+                './pages/**/*.tsx',
+            ),
+        ).then((mod) => mod.default),
     setup({ el, App, props }) {
         if (!el) {
             return;

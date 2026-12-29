@@ -18,10 +18,7 @@ function hashSlug(slug: string): number {
     return h >>> 0;
 }
 
-function buildFibonacciSphere(
-    count: number,
-    seeds: string[],
-): LatticePoint[] {
+function buildFibonacciSphere(count: number, seeds: string[]): LatticePoint[] {
     const guideIndices = new Set<number>();
     const seedList =
         seeds.length > 0
@@ -158,7 +155,9 @@ export default function DotGlobe({
         });
 
         window.addEventListener('resize', resize, { passive: true });
-        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        window.addEventListener('pointermove', onPointerMove, {
+            passive: true,
+        });
         document.addEventListener('visibilitychange', onVisibilityChange);
 
         const renderFrame = (now: number) => {
@@ -256,7 +255,10 @@ export default function DotGlobe({
             classObserver.disconnect();
             window.removeEventListener('resize', resize);
             window.removeEventListener('pointermove', onPointerMove);
-            document.removeEventListener('visibilitychange', onVisibilityChange);
+            document.removeEventListener(
+                'visibilitychange',
+                onVisibilityChange,
+            );
         };
     }, [seeds, reducedMotion]);
 

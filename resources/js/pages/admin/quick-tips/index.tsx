@@ -27,7 +27,9 @@ type TipRow = {
     difficulty_bn: string;
     effective_status: string;
     effective_status_bn: string;
+    title?: string;
     title_bn: string;
+    title_en?: string;
     framework_version: string | null;
     verified_at: string | null;
     sort_order: number;
@@ -323,7 +325,7 @@ export default function AdminQuickTipsIndex({
                                             <td className="w-10 px-4 py-3.5">
                                                 <input
                                                     type="checkbox"
-                                                    aria-label={`Select ${tip.title_bn}`}
+                                                    aria-label={`Select ${tip.title ?? tip.title_bn}`}
                                                     checked={selectedIds.includes(
                                                         tip.id,
                                                     )}
@@ -339,7 +341,11 @@ export default function AdminQuickTipsIndex({
                                                         href={`/admin/articles/${tip.id}`}
                                                         className="font-medium text-zinc-950 hover:underline dark:text-zinc-100"
                                                     >
-                                                        {tip.title_bn}
+                                                        {tip.title ??
+                                                            (tip.locale === 'en'
+                                                                ? tip.title_en ||
+                                                                  tip.title_bn
+                                                                : tip.title_bn)}
                                                     </Link>
                                                     <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-600 uppercase dark:bg-zinc-800 dark:text-zinc-400">
                                                         {tip.locale}

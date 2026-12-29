@@ -40,10 +40,17 @@ class ArticleController extends Controller
         $difficulty = (string) ($validated['difficulty'] ?? '');
         $locale = (string) ($validated['locale'] ?? '');
         $q = trim((string) ($validated['q'] ?? ''));
+        $sort = (string) ($validated['sort'] ?? 'sort_order');
+        $dir = (string) ($validated['dir'] ?? 'asc');
 
-        $query = Article::query()
-            ->orderBy('sort_order')
-            ->orderBy('id');
+        $query = Article::query();
+
+        match ($sort) {
+            'title' => $query->orderByRaw("CASE WHEN locale = 'en' AND title_en <> '' THEN title_en ELSE title_bn END {$dir}")->orderBy('id'),
+            'status' => $query->orderByRaw("COALESCE(admin_status_override, status) {$dir}")->orderBy('id'),
+            'verified_at' => $query->orderBy('verified_at', $dir)->orderBy('id'),
+            default => $query->orderBy('sort_order', $dir)->orderBy('id'),
+        };
 
         if ($track !== '') {
             $query->where('track', $track);
@@ -80,6 +87,7 @@ class ArticleController extends Controller
             'status',
             'admin_status_override',
             'title_bn',
+            'title_en',
             'framework_version',
             'verified_at',
             'content_updated_at',
@@ -99,7 +107,9 @@ class ArticleController extends Controller
             'admin_status_override' => $article->admin_status_override?->value,
             'effective_status' => $article->effectiveStatus()->value,
             'effective_status_bn' => $article->effectiveStatus()->labelBn(),
+            'title' => $article->locale === 'en' ? ($article->title_en ?: $article->title_bn) : $article->title_bn,
             'title_bn' => $article->title_bn,
+            'title_en' => $article->title_en,
             'framework_version' => $article->framework_version,
             'verified_at' => $article->verified_at?->toDateString(),
             'updated_at' => $article->content_updated_at?->toDateString(),
@@ -116,6 +126,8 @@ class ArticleController extends Controller
                 'difficulty' => $difficulty,
                 'locale' => $locale,
                 'q' => $q,
+                'sort' => $sort,
+                'dir' => $dir,
             ],
             'options' => [
                 'tracks' => collect(Track::cases())->map(fn (Track $t): array => ['value' => $t->value, 'label' => $t->labelBn()])->all(),

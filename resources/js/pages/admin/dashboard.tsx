@@ -15,8 +15,11 @@ import type { TrackSummary } from '@/types/kb';
 
 type RecentArticleRow = {
     id: number;
+    locale?: string;
     slug: string;
+    title?: string;
     title_bn: string;
+    title_en?: string;
     track_bn: string;
     content_type_bn: string;
     effective_status: string;
@@ -294,12 +297,24 @@ export default function AdminDashboard({
                                                 className="group transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40"
                                             >
                                                 <td className="min-w-[180px] px-4 py-3.5">
-                                                    <Link
-                                                        href={`/admin/articles/${article.id}`}
-                                                        className="font-medium text-zinc-900 hover:underline dark:text-zinc-100"
-                                                    >
-                                                        {article.title_bn}
-                                                    </Link>
+                                                    <div className="flex items-center gap-2">
+                                                        <Link
+                                                            href={`/admin/articles/${article.id}`}
+                                                            className="font-medium text-zinc-900 hover:underline dark:text-zinc-100"
+                                                        >
+                                                            {article.title ??
+                                                                (article.locale ===
+                                                                'en'
+                                                                    ? article.title_en ||
+                                                                      article.title_bn
+                                                                    : article.title_bn)}
+                                                        </Link>
+                                                        {article.locale && (
+                                                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-600 uppercase dark:bg-zinc-800 dark:text-zinc-400">
+                                                                {article.locale}
+                                                            </span>
+                                                        )}
+                                                    </div>
                                                     <p className="mt-0.5 font-mono text-[11px] text-zinc-500">
                                                         {article.slug}
                                                     </p>

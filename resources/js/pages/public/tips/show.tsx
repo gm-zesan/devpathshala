@@ -47,7 +47,7 @@ export default function TipShow({
                                         return (
                                             <span
                                                 key={`${crumb.url}-${idx}`}
-                                                className="flex min-w-0 max-w-full items-center gap-1.5"
+                                                className="flex max-w-full min-w-0 items-center gap-1.5"
                                             >
                                                 {idx > 0 && (
                                                     <span className="shrink-0">
@@ -76,7 +76,9 @@ export default function TipShow({
                                 <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50/70 px-4 py-2.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
                                     <span className="inline-flex items-center gap-2">
                                         <Info className="size-3.5 shrink-0 text-zinc-500" />
-                                        <span>{t('article.fallback_notice')}</span>
+                                        <span>
+                                            {t('article.fallback_notice')}
+                                        </span>
                                     </span>
                                     <Link
                                         href={localeUrl(article.url, 'bn')}

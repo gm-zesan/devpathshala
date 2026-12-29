@@ -72,19 +72,24 @@ class DashboardController extends Controller
             ->limit(6)
             ->get([
                 'id',
+                'locale',
                 'slug',
                 'track',
                 'content_type',
                 'status',
                 'admin_status_override',
                 'title_bn',
+                'title_en',
                 'framework_version',
                 'verified_at',
             ])
             ->map(fn (Article $article): array => [
                 'id' => $article->id,
+                'locale' => $article->locale,
                 'slug' => $article->slug,
+                'title' => $article->locale === 'en' ? ($article->title_en ?: $article->title_bn) : $article->title_bn,
                 'title_bn' => $article->title_bn,
+                'title_en' => $article->title_en,
                 'track_bn' => $article->track->labelBn(),
                 'content_type_bn' => $article->content_type->labelBn(),
                 'effective_status' => $article->effectiveStatus()->value,

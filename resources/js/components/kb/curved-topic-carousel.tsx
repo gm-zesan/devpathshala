@@ -156,11 +156,7 @@ function TopicAbstractPattern({ index }: { index: number }) {
     );
 }
 
-export function CurvedTopicCarousel({
-    topics,
-}: {
-    topics: HeroTopicItem[];
-}) {
+export function CurvedTopicCarousel({ topics }: { topics: HeroTopicItem[] }) {
     const { t, formatNumber } = useLocale();
     const [activeIndex, setActiveIndex] = useState(0);
     const [paused, setPaused] = useState(false);
@@ -259,7 +255,7 @@ export function CurvedTopicCarousel({
                     onPointerUp={handlePointerUp}
                     onKeyDown={handleKeyDown}
                     style={{ perspective: '1200px' }}
-                    className="relative mt-12 h-[320px] select-none outline-none"
+                    className="relative mt-12 h-[320px] outline-none select-none"
                 >
                     <div className="relative flex h-full w-full items-center justify-center">
                         {topics.map((topic, index) => {

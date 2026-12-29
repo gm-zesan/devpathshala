@@ -58,9 +58,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
     return (
         <AppSidebarLayout breadcrumbs={breadcrumbs}>
-            <div className="mx-auto w-full max-w-6xl flex-1">
-                {children}
-            </div>
+            <div className="mx-auto w-full max-w-6xl flex-1">{children}</div>
         </AppSidebarLayout>
     );
 }

@@ -1,5 +1,12 @@
 import { router } from '@inertiajs/react';
-import { ArrowRight, BookOpen, Compass, Lightbulb, Search, X } from 'lucide-react';
+import {
+    ArrowRight,
+    BookOpen,
+    Compass,
+    Lightbulb,
+    Search,
+    X,
+} from 'lucide-react';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale } from '@/hooks/use-locale';
 import type { SearchResultItem } from '@/types/kb';

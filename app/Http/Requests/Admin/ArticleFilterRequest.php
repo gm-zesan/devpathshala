@@ -31,6 +31,8 @@ class ArticleFilterRequest extends FormRequest
             'category' => ['nullable', 'string', 'max:100'],
             'locale' => ['nullable', 'string', 'in:bn,en'],
             'q' => ['nullable', 'string', 'max:100'],
+            'sort' => ['nullable', 'string', 'in:sort_order,title,status,verified_at'],
+            'dir' => ['nullable', 'string', 'in:asc,desc'],
         ];
     }
 }

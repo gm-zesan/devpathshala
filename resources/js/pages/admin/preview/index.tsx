@@ -102,7 +102,9 @@ export default function AdminPreview({
                             disabled={form.processing}
                             className="inline-flex h-9 items-center rounded-lg bg-zinc-950 px-4 text-[13px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60 dark:bg-white dark:text-zinc-950"
                         >
-                            {form.processing ? 'Rendering...' : 'Render Preview'}
+                            {form.processing
+                                ? 'Rendering...'
+                                : 'Render Preview'}
                         </button>
                     </form>
 

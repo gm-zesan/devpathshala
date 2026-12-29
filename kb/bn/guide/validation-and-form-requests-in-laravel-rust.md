@@ -98,13 +98,13 @@ pub struct StoreParcel {
 
 ```mermaid
 flowchart LR
-    A["HTTP Request<br/>(Form / JSON)"] --> B["Deserialize +<br/>#[transform(...)]"]
+    A["HTTP Request<br/>(Form / JSON)"] --> B["Deserialize +<br/>#35;[transform(...)]"]
     B --> C{"Authorize Check<br/>(anyone / authenticated / ValidatesRequest)"}
     C -->|Denied| D["403 Forbidden /<br/>Redirect to Login"]
-    C -->|Allowed| E{"Field & Custom<br/>#[validate(...)] Rules"}
-    E -->|Invalid (Web)| F["302 Redirect Back +<br/>Flashed Errors & Old Input"]
-    E -->|Invalid (JSON)| G["422 Unprocessable Entity<br/>JSON Error Bag"]
-    E -->|Valid| H["Handler receives<br/>Valid(form): Valid<T>"]
+    C -->|Allowed| E{"Field & Custom<br/>#35;[validate(...)] Rules"}
+    E -->|"Invalid (Web)"| F["302 Redirect Back +<br/>Flashed Errors & Old Input"]
+    E -->|"Invalid (JSON)"| G["422 Unprocessable Entity<br/>JSON Error Bag"]
+    E -->|Valid| H["Handler receives<br/>Valid(form): Valid#lt;T#gt;"]
 ```
 
 ## কখন ব্যবহার করবে, কখন করবে না

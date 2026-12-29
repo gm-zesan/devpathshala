@@ -76,9 +76,9 @@ let parcels = Parcel::query()
 
 ```mermaid
 flowchart LR
-    DEF["#[model] struct Parcel"] --> GEN["অটো-জেনারেটেড: Typed Columns + Clone/Debug/Serialize"]
+    DEF["#35;[model] struct Parcel"] --> GEN["অটো-জেনারেটেড: Typed Columns + Clone/Debug/Serialize"]
     GEN --> QRY["Parcel::cod_amount.gt(1000)"]
-    QRY -->|ভুল টাইপ যেমন "1000" দিলে| ERR["Compile Error (প্রোডাকশনে যাওয়ার আগেই ধরা পড়ে)"]
+    QRY -->|ভুল টাইপ যেমন '1000' দিলে| ERR["Compile Error (প্রোডাকশনে যাওয়ার আগেই ধরা পড়ে)"]
     QRY -->|সঠিক টাইপ| SQL["Parameterized SQL Query (Zero N+1)"]
 ```
 

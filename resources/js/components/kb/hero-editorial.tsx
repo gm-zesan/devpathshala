@@ -86,13 +86,12 @@ export function HeroEditorial({
 }) {
     const { locale, t, localeUrl } = useLocale();
     const [mounted, setMounted] = useState(false);
-    const [wordWidths, setWordWidths] = useState<number[]>([]);
     const [glassCards, setGlassCards] = useState<GlassCardInstance[]>([]);
 
     const measureRefs = useRef<Array<HTMLSpanElement | null>>([]);
     const cardCounterRef = useRef(0);
 
-    const { segments, currentIndex, reducedMotion } = useDecodeText(
+    const { segments, reducedMotion } = useDecodeText(
         ROTATING_WORDS,
         3000,
         locale,
@@ -126,23 +125,6 @@ export function HeroEditorial({
 
     useEffect(() => {
         setMounted(true);
-
-        const updateMeasurements = () => {
-            const measured = measureRefs.current.map((el) =>
-                el ? Math.ceil(el.getBoundingClientRect().width + 4) : 0,
-            );
-            if (measured.some((w) => w > 0)) {
-                setWordWidths(measured);
-            }
-        };
-
-        updateMeasurements();
-        if (document.fonts && document.fonts.ready) {
-            void document.fonts.ready.then(updateMeasurements);
-        }
-        window.addEventListener('resize', updateMeasurements);
-
-        return () => window.removeEventListener('resize', updateMeasurements);
     }, [locale]);
 
     useEffect(() => {
@@ -197,7 +179,7 @@ export function HeroEditorial({
     return (
         <section
             id="hero-section"
-            className="relative flex h-[calc(100svh-4rem)] min-h-[600px] max-h-[860px] flex-col justify-between overflow-hidden bg-white text-zinc-950 dark:bg-[#09090B] dark:text-white"
+            className="relative flex h-[calc(100svh-4rem)] max-h-[860px] min-h-[600px] flex-col justify-between overflow-hidden bg-white text-zinc-950 dark:bg-[#09090B] dark:text-white"
         >
             {/* Hidden reference spans for smooth SSR-safe width transitions */}
             <div

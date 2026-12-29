@@ -15,6 +15,19 @@ use stdClass;
 class SearchService
 {
     /**
+     * @var array<string, string>
+     */
+    private const BANGLA_TERM_MAP = [
+        'কিউ' => 'queue',
+        'রাউট' => 'route',
+        'মিডলওয়্যার' => 'middleware',
+        'মিডলওয়্যার' => 'middleware',
+        'ভ্যালিডেশন' => 'validation',
+        'ক্যাশ' => 'cache',
+        'মাইগ্রেশন' => 'migration',
+    ];
+
+    /**
      * @param  array{q?: ?string, track?: ?string, content_type?: ?string, difficulty?: ?string, locale?: ?string}  $filters
      * @return list<array<string, mixed>>
      */
@@ -34,11 +47,14 @@ class SearchService
             return $this->filterOnly($track, $contentType, $difficulty, $locale, $limit);
         }
 
+        $normalized = $this->nfc($rawQuery);
+        $mappedTerms = $this->mappedEnglishTerms($normalized);
+
         if (DB::getDriverName() !== 'sqlite') {
-            return $this->searchRelational($rawQuery, $track, $contentType, $difficulty, $locale, $limit);
+            return $this->searchRelational($rawQuery, $mappedTerms, $track, $contentType, $difficulty, $locale, $limit);
         }
 
-        $ftsQuery = $this->buildFtsQuery($rawQuery);
+        $ftsQuery = $this->buildFtsQuery($rawQuery, $mappedTerms);
         if ($ftsQuery === '') {
             return [];
         }
@@ -59,9 +75,26 @@ class SearchService
             $bindings[] = $difficulty;
         }
 
+        $like = $this->escapeLike($normalized);
+        $titleChecks = ['a.title_bn LIKE ?', 'a.title_en LIKE ?', 'a.slug LIKE ?'];
+        $titleBindings = [$like, $like, $like];
+        foreach ($mappedTerms as $term) {
+            $mLike = $this->escapeLike($term);
+            $titleChecks[] = 'a.title_bn LIKE ?';
+            $titleChecks[] = 'a.title_en LIKE ?';
+            $titleChecks[] = 'a.slug LIKE ?';
+            $titleBindings[] = $mLike;
+            $titleBindings[] = $mLike;
+            $titleBindings[] = $mLike;
+        }
+
         $bindings[] = $locale;
+        foreach ($titleBindings as $tb) {
+            $bindings[] = $tb;
+        }
         $bindings[] = $limit * 2;
         $whereSql = implode(' AND ', $where);
+        $titleSql = implode(' OR ', $titleChecks);
 
         /** @var list<stdClass> $rows */
         $rows = DB::select(
@@ -86,7 +119,9 @@ class SearchService
             WHERE {$whereSql}
               AND a.is_listed = 1
               AND COALESCE(a.admin_status_override, a.status) IN ('verified', 'published')
-            ORDER BY (CASE WHEN a.locale = ? THEN 0 ELSE 1 END) ASC, rank_score ASC
+            ORDER BY (CASE WHEN a.locale = ? THEN 0 ELSE 1 END) ASC,
+                     (CASE WHEN {$titleSql} THEN 0 ELSE 1 END) ASC,
+                     rank_score ASC
             LIMIT ?",
             $bindings,
         );
@@ -116,8 +151,13 @@ class SearchService
         return $this->search(['q' => $query, 'locale' => $locale], $limit);
     }
 
+    /**
+     * @param  list<string>  $mappedTerms
+     * @return list<array<string, mixed>>
+     */
     private function searchRelational(
         string $rawQuery,
+        array $mappedTerms,
         ?string $track,
         ?string $contentType,
         ?string $difficulty,
@@ -125,12 +165,45 @@ class SearchService
         int $limit,
     ): array {
         $normalized = $this->nfc($rawQuery);
-        $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $normalized).'%';
+        $like = $this->escapeLike($normalized);
 
-        $where = [
-            '(s.title_bn LIKE ? OR s.title_en LIKE ? OR s.summary_bn LIKE ? OR s.headings_text LIKE ? OR s.tags LIKE ? OR s.plain_text LIKE ?)',
+        $orClauses = [
+            's.title_bn LIKE ?',
+            's.title_en LIKE ?',
+            's.slug LIKE ?',
+            's.summary_bn LIKE ?',
+            's.headings_text LIKE ?',
+            's.tags LIKE ?',
+            's.plain_text LIKE ?',
         ];
-        $bindings = [$like, $like, $like, $like, $like, $like];
+        $bindings = [$like, $like, $like, $like, $like, $like, $like];
+
+        $titleChecks = ['s.title_bn LIKE ?', 's.title_en LIKE ?', 's.slug LIKE ?'];
+        $titleBindings = [$like, $like, $like];
+        $headingChecks = ['s.headings_text LIKE ?', 's.tags LIKE ?'];
+        $headingBindings = [$like, $like];
+
+        foreach ($mappedTerms as $term) {
+            $mLike = $this->escapeLike($term);
+            $orClauses[] = 's.title_bn LIKE ?';
+            $orClauses[] = 's.title_en LIKE ?';
+            $orClauses[] = 's.slug LIKE ?';
+            $orClauses[] = 's.summary_bn LIKE ?';
+            $orClauses[] = 's.headings_text LIKE ?';
+            $orClauses[] = 's.tags LIKE ?';
+            array_push($bindings, $mLike, $mLike, $mLike, $mLike, $mLike, $mLike);
+
+            $titleChecks[] = 's.title_bn LIKE ?';
+            $titleChecks[] = 's.title_en LIKE ?';
+            $titleChecks[] = 's.slug LIKE ?';
+            array_push($titleBindings, $mLike, $mLike, $mLike);
+
+            $headingChecks[] = 's.headings_text LIKE ?';
+            $headingChecks[] = 's.tags LIKE ?';
+            array_push($headingBindings, $mLike, $mLike);
+        }
+
+        $where = ['('.implode(' OR ', $orClauses).')'];
 
         if ($track !== null && $track !== '') {
             $where[] = 'a.track = ?';
@@ -146,10 +219,11 @@ class SearchService
         }
 
         $bindings[] = $locale;
-        $bindings[] = $like;
-        $bindings[] = $like;
+        array_push($bindings, ...$titleBindings, ...$headingBindings);
         $bindings[] = $limit * 2;
         $whereSql = implode(' AND ', $where);
+        $titleSql = implode(' OR ', $titleChecks);
+        $headingSql = implode(' OR ', $headingChecks);
 
         /** @var list<stdClass> $rows */
         $rows = DB::select(
@@ -174,7 +248,7 @@ class SearchService
               AND a.is_listed = 1
               AND COALESCE(a.admin_status_override, a.status) IN ('verified', 'published')
             ORDER BY (CASE WHEN a.locale = ? THEN 0 ELSE 1 END) ASC,
-                     (CASE WHEN s.title_bn LIKE ? OR s.title_en LIKE ? THEN 0 ELSE 1 END) ASC,
+                     (CASE WHEN {$titleSql} THEN 0 WHEN {$headingSql} THEN 1 ELSE 2 END) ASC,
                      a.id ASC
             LIMIT ?",
             $bindings,
@@ -269,7 +343,10 @@ class SearchService
         return $results;
     }
 
-    private function buildFtsQuery(string $input): string
+    /**
+     * @param  list<string>  $mappedTerms
+     */
+    private function buildFtsQuery(string $input, array $mappedTerms = []): string
     {
         $normalized = $this->nfc($input);
         $cleaned = preg_replace('/["*()^:+<>~{}\[\]\\\\-]+/u', ' ', $normalized) ?? '';
@@ -286,11 +363,45 @@ class SearchService
             }
             $stripped = preg_replace('/[^\p{L}\p{N}\p{M}_]/u', '', $token) ?? '';
             if ($stripped !== '') {
-                $safeTokens[] = $stripped.'*';
+                $mapped = self::BANGLA_TERM_MAP[$stripped] ?? null;
+                $safeTokens[] = $mapped !== null
+                    ? "({$stripped}* OR {$mapped}*)"
+                    : $stripped.'*';
+            }
+        }
+
+        if ($safeTokens === [] && $mappedTerms !== []) {
+            foreach ($mappedTerms as $term) {
+                $safeTokens[] = $term.'*';
             }
         }
 
         return implode(' ', array_slice($safeTokens, 0, 10));
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function mappedEnglishTerms(string $normalized): array
+    {
+        $tokens = preg_split('/\s+/u', trim($normalized), -1, PREG_SPLIT_NO_EMPTY);
+        if (! is_array($tokens) || $tokens === []) {
+            return [];
+        }
+
+        $mapped = [];
+        foreach ($tokens as $token) {
+            if (isset(self::BANGLA_TERM_MAP[$token])) {
+                $mapped[] = self::BANGLA_TERM_MAP[$token];
+            }
+        }
+
+        return array_values(array_unique($mapped));
+    }
+
+    private function escapeLike(string $value): string
+    {
+        return '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $value).'%';
     }
 
     /**

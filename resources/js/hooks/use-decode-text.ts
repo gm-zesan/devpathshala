@@ -118,7 +118,10 @@ export function useDecodeText(
                 const renderLen =
                     progress >= 1
                         ? toGraphemes.length
-                        : Math.max(activeLen, Math.min(maxLen, resolvedCount + 3));
+                        : Math.max(
+                              activeLen,
+                              Math.min(maxLen, resolvedCount + 3),
+                          );
 
                 for (let i = 0; i < renderLen; i++) {
                     if (i < resolvedCount && i < toGraphemes.length) {
@@ -128,7 +131,8 @@ export function useDecodeText(
                             opacity: 1,
                         });
                     } else if (i < resolvedCount + 3 || progress < 0.7) {
-                        const targetChar = toGraphemes[i] ?? fromGraphemes[i] ?? ' ';
+                        const targetChar =
+                            toGraphemes[i] ?? fromGraphemes[i] ?? ' ';
                         if (targetChar === ' ') {
                             nextSegments.push({
                                 char: ' ',
@@ -141,7 +145,8 @@ export function useDecodeText(
                                     SCRAMBLE_GLYPHS.length,
                             );
                             const flicker =
-                                0.55 + 0.45 * Math.sin(elapsed * 0.03 + i * 2.1);
+                                0.55 +
+                                0.45 * Math.sin(elapsed * 0.03 + i * 2.1);
                             nextSegments.push({
                                 char: SCRAMBLE_GLYPHS[glyphIdx],
                                 isScrambling: true,

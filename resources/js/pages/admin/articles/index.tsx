@@ -41,7 +41,9 @@ type ArticleRow = {
     admin_status_override: string | null;
     effective_status: string;
     effective_status_bn: string;
+    title?: string;
     title_bn: string;
+    title_en?: string;
     framework_version: string | null;
     verified_at: string | null;
     updated_at: string | null;
@@ -86,6 +88,8 @@ export default function AdminArticlesIndex({
         difficulty: string;
         locale?: string;
         q: string;
+        sort?: string;
+        dir?: string;
     };
     options: {
         tracks: Option[];
@@ -135,11 +139,24 @@ export default function AdminArticlesIndex({
         if (merged.difficulty) clean.difficulty = merged.difficulty;
         if (merged.locale) clean.locale = merged.locale;
         if (merged.q) clean.q = merged.q;
+        if (merged.sort) clean.sort = merged.sort;
+        if (merged.dir) clean.dir = merged.dir;
 
         router.get('/admin/articles', clean, {
             preserveState: true,
             replace: true,
         });
+    };
+
+    const toggleSort = (column: 'title' | 'status' | 'verified_at') => {
+        const isSame = filters.sort === column;
+        const nextDir = isSame && filters.dir === 'asc' ? 'desc' : 'asc';
+        applyFilter({ sort: column, dir: nextDir });
+    };
+
+    const sortArrow = (column: 'title' | 'status' | 'verified_at') => {
+        if (filters.sort !== column) return '';
+        return filters.dir === 'desc' ? ' ↓' : ' ↑';
     };
 
     const setStatusQuick = (
@@ -378,13 +395,42 @@ export default function AdminArticlesIndex({
                                                 className="size-4 rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
                                             />
                                         </th>
-                                        <th className="px-4 py-3">Title</th>
+                                        <th className="px-4 py-3">
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    toggleSort('title')
+                                                }
+                                                className="inline-flex items-center gap-1 uppercase hover:text-zinc-950 dark:hover:text-white"
+                                            >
+                                                Title{sortArrow('title')}
+                                            </button>
+                                        </th>
                                         <th className="hidden px-4 py-3 md:table-cell">
                                             Track & Type
                                         </th>
-                                        <th className="px-4 py-3">Status</th>
+                                        <th className="px-4 py-3">
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    toggleSort('status')
+                                                }
+                                                className="inline-flex items-center gap-1 uppercase hover:text-zinc-950 dark:hover:text-white"
+                                            >
+                                                Status{sortArrow('status')}
+                                            </button>
+                                        </th>
                                         <th className="hidden px-4 py-3 lg:table-cell">
-                                            Version & Verified
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    toggleSort('verified_at')
+                                                }
+                                                className="inline-flex items-center gap-1 uppercase hover:text-zinc-950 dark:hover:text-white"
+                                            >
+                                                Version & Verified
+                                                {sortArrow('verified_at')}
+                                            </button>
                                         </th>
                                         <th className="px-4 py-3 text-right">
                                             Actions
@@ -416,7 +462,12 @@ export default function AdminArticlesIndex({
                                                         href={`/admin/articles/${article.id}`}
                                                         className="font-medium text-zinc-950 hover:underline dark:text-zinc-100"
                                                     >
-                                                        {article.title_bn}
+                                                        {article.title ??
+                                                            (article.locale ===
+                                                            'en'
+                                                                ? article.title_en ||
+                                                                  article.title_bn
+                                                                : article.title_bn)}
                                                     </Link>
                                                     <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-600 uppercase dark:bg-zinc-800 dark:text-zinc-400">
                                                         {article.locale}

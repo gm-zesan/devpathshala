@@ -75,7 +75,9 @@ export default function TrackShow({
 
                                 <div className="mt-6 max-w-md">
                                     <div className="mb-2 flex items-center justify-between text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-                                        <span>{t('tracks.progress_label')}</span>
+                                        <span>
+                                            {t('tracks.progress_label')}
+                                        </span>
                                         <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
                                             {t('tracks.progress_ratio', {
                                                 verified: formatNumber(
@@ -102,7 +104,9 @@ export default function TrackShow({
                                             href={firstLessonUrl}
                                             className="inline-flex h-11 items-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-medium text-white shadow-xs transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-90 dark:bg-white dark:text-zinc-950"
                                         >
-                                            <span>{t('tracks.start_first')}</span>
+                                            <span>
+                                                {t('tracks.start_first')}
+                                            </span>
                                             <ArrowRight className="size-4" />
                                         </Link>
                                     </div>

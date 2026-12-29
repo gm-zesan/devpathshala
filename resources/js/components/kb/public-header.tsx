@@ -1,6 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Menu, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Container } from '@/components/kb/container';
 import { useAppearance } from '@/hooks/use-appearance';
@@ -12,6 +12,22 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
     const { resolvedAppearance, updateAppearance } = useAppearance();
     const { locale, t, localeUrl, switchLocaleUrl } = useLocale();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+    useEffect(() => {
+        if (!mobileMenuOpen) {
+            return;
+        }
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setMobileMenuOpen(false);
+            }
+        };
+
+        window.addEventListener('keydown', onKeyDown);
+
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [mobileMenuOpen]);
 
     const toggleTheme = () => {
         updateAppearance(resolvedAppearance === 'dark' ? 'light' : 'dark');

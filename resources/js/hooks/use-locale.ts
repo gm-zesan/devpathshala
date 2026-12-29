@@ -15,10 +15,7 @@ export function useLocale() {
     const availableLocales: Locale[] = props.availableLocales ?? ['bn', 'en'];
     const translations: Record<string, string> = props.translations ?? {};
 
-    function t(
-        key: string,
-        params?: Record<string, string | number>,
-    ): string {
+    function t(key: string, params?: Record<string, string | number>): string {
         let text = translations[key] ?? key;
 
         if (params) {
@@ -35,9 +32,9 @@ export function useLocale() {
     }
 
     function formatNumber(value: number): string {
-        return new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-US').format(
-            value,
-        );
+        return new Intl.NumberFormat(
+            locale === 'bn' ? 'bn-BD' : 'en-US',
+        ).format(value);
     }
 
     function formatDate(dateString: string | null | undefined): string {
