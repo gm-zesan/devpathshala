@@ -99,6 +99,10 @@ return [
 
     'key' => env('APP_KEY'),
 
+    'trusted_proxies' => env('TRUSTED_PROXIES', ''),
+
+    'csp_report_only' => (bool) env('SECURITY_CSP_REPORT_ONLY', true),
+
     'previous_keys' => [
         ...array_filter(
             explode(',', (string) env('APP_PREVIOUS_KEYS', '')),
