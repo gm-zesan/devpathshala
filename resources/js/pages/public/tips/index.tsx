@@ -1,6 +1,6 @@
 import { Link, router } from '@inertiajs/react';
 import { Clock, Lock, Search, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Container } from '@/components/kb/container';
 import { SeoHead } from '@/components/kb/seo-head';
 import { useLocale } from '@/hooks/use-locale';
@@ -72,9 +72,23 @@ export default function TipsIndex({
     };
     seo?: SeoProps;
 }) {
-    const { t, formatNumber, localeUrl } = useLocale();
+    const { locale, t, formatNumber, localeUrl } = useLocale();
+    const isEn = locale === 'en';
     const [searchText, setSearchText] = useState(filters.q);
+    const [currentPage, setCurrentPage] = useState(1);
     const tipsBaseUrl = localeUrl('/tips');
+
+    const perPage = 21;
+    const totalPages = Math.max(1, Math.ceil(tips.length / perPage));
+    const safePage = Math.min(currentPage, totalPages);
+    const paginatedTips = tips.slice(
+        (safePage - 1) * perPage,
+        safePage * perPage,
+    );
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [filters.category, filters.difficulty, filters.tag, filters.q, tips.length]);
 
     const applyFilters = (next: Partial<typeof filters>) => {
         const merged = { ...filters, ...next };
@@ -265,8 +279,9 @@ export default function TipsIndex({
                                 </button>
                             </div>
                         ) : (
-                            <div className="grid grid-cols-12 gap-4 lg:gap-6">
-                                {tips.map((tip) => (
+                            <>
+                                <div className="grid grid-cols-12 gap-4 lg:gap-6">
+                                    {paginatedTips.map((tip) => (
                                     <Link
                                         key={tip.slug}
                                         href={tip.url}
@@ -320,6 +335,84 @@ export default function TipsIndex({
                                     </Link>
                                 ))}
                             </div>
+
+                                {totalPages > 1 && (
+                                    <nav
+                                        aria-label={
+                                            isEn
+                                                ? 'Pagination'
+                                                : 'পৃষ্ঠা নেভিগেশন'
+                                        }
+                                        className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 pt-6 font-mono text-xs dark:border-zinc-800"
+                                    >
+                                        <span className="text-zinc-500">
+                                            {isEn
+                                                ? `Page ${safePage} of ${totalPages} (${tips.length} tips)`
+                                                : `পৃষ্ঠা ${formatNumber(safePage)} / ${formatNumber(totalPages)} (মোট ${formatNumber(tips.length)}টি)`}
+                                        </span>
+
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            <button
+                                                type="button"
+                                                disabled={safePage <= 1}
+                                                onClick={() =>
+                                                    setCurrentPage((p) =>
+                                                        Math.max(1, p - 1),
+                                                    )
+                                                }
+                                                className="rounded-md border border-zinc-200 px-3 py-1.5 hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-800 dark:hover:bg-zinc-900"
+                                            >
+                                                {isEn
+                                                    ? 'Previous'
+                                                    : 'পূর্ববর্তী'}
+                                            </button>
+
+                                            {Array.from(
+                                                { length: totalPages },
+                                                (_, idx) => idx + 1,
+                                            ).map((num) => (
+                                                <button
+                                                    key={num}
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setCurrentPage(num)
+                                                    }
+                                                    aria-current={
+                                                        num === safePage
+                                                            ? 'page'
+                                                            : undefined
+                                                    }
+                                                    className={`rounded-md border px-3 py-1.5 ${
+                                                        num === safePage
+                                                            ? 'border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950'
+                                                            : 'border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-900'
+                                                    }`}
+                                                >
+                                                    {num}
+                                                </button>
+                                            ))}
+
+                                            <button
+                                                type="button"
+                                                disabled={
+                                                    safePage >= totalPages
+                                                }
+                                                onClick={() =>
+                                                    setCurrentPage((p) =>
+                                                        Math.min(
+                                                            totalPages,
+                                                            p + 1,
+                                                        ),
+                                                    )
+                                                }
+                                                className="rounded-md border border-zinc-200 px-3 py-1.5 hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-800 dark:hover:bg-zinc-900"
+                                            >
+                                                {isEn ? 'Next' : 'পরবর্তী'}
+                                            </button>
+                                        </div>
+                                    </nav>
+                                )}
+                            </>
                         )}
                     </section>
 

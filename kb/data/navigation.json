@@ -142,10 +142,69 @@
               "prerequisites": [],
               "status": "planned",
               "url": null
+            },
+            {
+              "order": 8,
+              "id": "service-container-and-lifecycle-in-laravel-rust",
+              "slug": "service-container-and-lifecycle-in-laravel-rust",
+              "title_en": "Service Container and Request Lifecycle in Laravel Rust",
+              "title_bn": "Laravel Rust-এ সার্ভিস কন্টেইনার ও রিকোয়েস্ট লাইফসাইকেল: #[singleton], #[bind] ও Inject<T>",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "getting-started",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-rust",
+                "rust-basics-for-laravel-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/service-container-and-lifecycle-in-laravel-rust.md",
+              "url": "/laravel-rust/service-container-and-lifecycle-in-laravel-rust"
+            },
+            {
+              "order": 9,
+              "id": "console-commands-in-laravel-rust",
+              "slug": "console-commands-in-laravel-rust",
+              "title_en": "Console Commands in Laravel Rust",
+              "title_bn": "Laravel Rust-এ কনসোল কমান্ড: #[command], clap আর্গুমেন্ট, আইসোলেটেবল ও Console আউটপুট",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "cli",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "laravel-rust-cli-cheat-sheet",
+                "typed-models-for-eloquent-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/console-commands-in-laravel-rust.md",
+              "url": "/laravel-rust/console-commands-in-laravel-rust"
+            },
+            {
+              "order": 10,
+              "id": "configuration-and-development-in-laravel-rust",
+              "slug": "configuration-and-development-in-laravel-rust",
+              "title_en": "Configuration, Directory Structure, and Local Development in Laravel Rust",
+              "title_bn": "Laravel Rust-এ কনফিগারেশন, প্রজেক্ট স্ট্রাকচার ও ডেভেলপমেন্ট ওয়ার্কফ্লো",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "getting-started",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/configuration-and-development-in-laravel-rust.md",
+              "url": "/laravel-rust/configuration-and-development-in-laravel-rust"
             }
           ],
-          "verified_count": 4,
-          "total_count": 7
+          "verified_count": 7,
+          "total_count": 10
         },
         {
           "order": 2,
@@ -245,10 +304,128 @@
               "prerequisites": [],
               "status": "planned",
               "url": null
+            },
+            {
+              "order": 6,
+              "id": "requests-and-responses-in-laravel-rust",
+              "slug": "requests-and-responses-in-laravel-rust",
+              "title_en": "Requests and Responses in Laravel Rust",
+              "title_bn": "Laravel Rust-এ রিকোয়েস্ট ও রেসপন্স: Request, Query<T>, Redirect, File ও SSE স্ট্রিমিং",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "routing",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "routing-for-laravel-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/requests-and-responses-in-laravel-rust.md",
+              "url": "/laravel-rust/requests-and-responses-in-laravel-rust"
+            },
+            {
+              "order": 7,
+              "id": "rate-limiting-in-laravel-rust",
+              "slug": "rate-limiting-in-laravel-rust",
+              "title_en": "Rate Limiting in Laravel Rust",
+              "title_bn": "Laravel Rust-এ রেট লিমিটিং: Throttle মিডলওয়্যার, ডায়নামিক লিমিট ও rate_limit::attempt",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "api",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "middleware-in-laravel-rust",
+                "caching-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/rate-limiting-in-laravel-rust.md",
+              "url": "/laravel-rust/rate-limiting-in-laravel-rust"
+            },
+            {
+              "order": 8,
+              "id": "urls-cookies-and-csrf-in-laravel-rust",
+              "slug": "urls-cookies-and-csrf-in-laravel-rust",
+              "title_en": "URL Generation, Signed URLs, Cookies, and CSRF Protection in Laravel Rust",
+              "title_bn": "Laravel Rust-এ URL জেনারেশন, সাইন্ড URL, কুকি ও CSRF সুরক্ষা",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "routing",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "routing-for-laravel-developers",
+                "sessions-and-stateless-routes-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/urls-cookies-and-csrf-in-laravel-rust.md",
+              "url": "/laravel-rust/urls-cookies-and-csrf-in-laravel-rust"
+            },
+            {
+              "order": 9,
+              "id": "feature-flags-in-laravel-rust",
+              "slug": "feature-flags-in-laravel-rust",
+              "title_en": "Feature Flags in Laravel Rust",
+              "title_bn": "Laravel Rust-এ ফিচার ফ্ল্যাগ: #[flag], স্কোপড রোলআউট ও Lottery পার্সেন্টেজ",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "tooling",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "migrations-and-the-database-in-laravel-rust",
+                "typed-models-for-eloquent-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 7,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/feature-flags-in-laravel-rust.md",
+              "url": "/laravel-rust/feature-flags-in-laravel-rust"
+            },
+            {
+              "order": 10,
+              "id": "context-and-tracing-in-laravel-rust",
+              "slug": "context-and-tracing-in-laravel-rust",
+              "title_en": "Context and OpenTelemetry Tracing in Laravel Rust",
+              "title_bn": "Laravel Rust-এ কনটেক্সট ও OpenTelemetry ট্রেসিং: context::add, #[laravel::once] ও OTLP",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "errors-logging",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "error-handling-and-logging-in-laravel-rust",
+                "middleware-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/context-and-tracing-in-laravel-rust.md",
+              "url": "/laravel-rust/context-and-tracing-in-laravel-rust"
+            },
+            {
+              "order": 11,
+              "id": "utilities-time-strings-and-lottery-in-laravel-rust",
+              "slug": "utilities-time-strings-and-lottery-in-laravel-rust",
+              "title_en": "Utilities in Laravel Rust: Dates & Time, Strings, and Lottery",
+              "title_bn": "Laravel Rust ইউটিলিটি: Dates & Time, Strings (UUID/ULID) ও Lottery",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "tooling",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "rust-basics-for-laravel-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/utilities-time-strings-and-lottery-in-laravel-rust.md",
+              "url": "/laravel-rust/utilities-time-strings-and-lottery-in-laravel-rust"
             }
           ],
-          "verified_count": 3,
-          "total_count": 5
+          "verified_count": 9,
+          "total_count": 11
         },
         {
           "order": 3,
@@ -315,10 +492,70 @@
               "framework_version": "0.7.0",
               "content_path": "content/guide/migrations-and-the-database-in-laravel-rust.md",
               "url": "/laravel-rust/migrations-and-the-database-in-laravel-rust"
+            },
+            {
+              "order": 4,
+              "id": "query-builder-and-transactions-in-laravel-rust",
+              "slug": "query-builder-and-transactions-in-laravel-rust",
+              "title_en": "Query Builder, Raw SQL, and Transactions in Laravel Rust",
+              "title_bn": "Laravel Rust-এ Query Builder, Raw SQL ও ট্রানজেকশন: db::table, col() ও db::transaction",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "database",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "migrations-and-the-database-in-laravel-rust",
+                "typed-models-for-eloquent-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/query-builder-and-transactions-in-laravel-rust.md",
+              "url": "/laravel-rust/query-builder-and-transactions-in-laravel-rust"
+            },
+            {
+              "order": 5,
+              "id": "pagination-and-full-text-search-in-laravel-rust",
+              "slug": "pagination-and-full-text-search-in-laravel-rust",
+              "title_en": "Pagination and Full-Text Search in Laravel Rust",
+              "title_bn": "Laravel Rust-এ পেজিনেশন ও ফুল-টেক্সট সার্চ: Paginator, Cursor ও #[model(searchable)]",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "models",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "typed-models-for-eloquent-developers",
+                "query-builder-and-transactions-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/pagination-and-full-text-search-in-laravel-rust.md",
+              "url": "/laravel-rust/pagination-and-full-text-search-in-laravel-rust"
+            },
+            {
+              "order": 6,
+              "id": "factories-and-seeding-in-laravel-rust",
+              "slug": "factories-and-seeding-in-laravel-rust",
+              "title_en": "Model Factories and Database Seeding in Laravel Rust",
+              "title_bn": "Laravel Rust-এ মডেল ফ্যাক্টরি ও ডাটাবেস সিডিং: #[factory], স্টেট ও #[seeder]",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "database",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "typed-models-for-eloquent-developers",
+                "testing-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/factories-and-seeding-in-laravel-rust.md",
+              "url": "/laravel-rust/factories-and-seeding-in-laravel-rust"
             }
           ],
-          "verified_count": 3,
-          "total_count": 3
+          "verified_count": 6,
+          "total_count": 6
         },
         {
           "order": 4,
@@ -363,10 +600,69 @@
               ],
               "status": "planned",
               "url": null
+            },
+            {
+              "order": 3,
+              "id": "api-authentication-and-social-login-in-laravel-rust",
+              "slug": "api-authentication-and-social-login-in-laravel-rust",
+              "title_en": "API Authentication and Social Login in Laravel Rust",
+              "title_bn": "Laravel Rust-এ API অথেনটিকেশন ও সোশ্যাল লগইন: PersonalAccessToken, RequireScopes ও OAuth",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "authentication",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "authentication-in-laravel-rust",
+                "authorization-and-policies-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/api-authentication-and-social-login-in-laravel-rust.md",
+              "url": "/laravel-rust/api-authentication-and-social-login-in-laravel-rust"
+            },
+            {
+              "order": 4,
+              "id": "two-factor-verification-and-passwords-in-laravel-rust",
+              "slug": "two-factor-verification-and-passwords-in-laravel-rust",
+              "title_en": "Two-Factor Authentication, Email Verification, and Password Resets in Laravel Rust",
+              "title_bn": "Laravel Rust-এ 2FA, ইমেইল ভেরিফিকেশন ও পাসওয়ার্ড রিসেট: সম্পূর্ণ অ্যাকাউন্ট সিকিউরিটি",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "authentication",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "authentication-in-laravel-rust",
+                "sending-email-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/two-factor-verification-and-passwords-in-laravel-rust.md",
+              "url": "/laravel-rust/two-factor-verification-and-passwords-in-laravel-rust"
+            },
+            {
+              "order": 5,
+              "id": "encryption-and-hashing-in-laravel-rust",
+              "slug": "encryption-and-hashing-in-laravel-rust",
+              "title_en": "Encryption and Hashing in Laravel Rust",
+              "title_bn": "Laravel Rust-এ এনক্রিপশন ও হ্যাশিং: Encrypted<T>, APP_PREVIOUS_KEYS ও laravel::hash",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "authentication",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "typed-models-for-eloquent-developers"
+              ],
+              "status": "verified",
+              "read_time_min": 7,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/encryption-and-hashing-in-laravel-rust.md",
+              "url": "/laravel-rust/encryption-and-hashing-in-laravel-rust"
             }
           ],
-          "verified_count": 1,
-          "total_count": 2
+          "verified_count": 4,
+          "total_count": 5
         },
         {
           "order": 5,
@@ -395,10 +691,50 @@
               "framework_version": "0.7.0",
               "content_path": "content/guide/inertia-and-vue-in-laravel-rust.md",
               "url": "/laravel-rust/inertia-and-vue-in-laravel-rust"
+            },
+            {
+              "order": 2,
+              "id": "views-templates-and-head-metadata-in-laravel-rust",
+              "slug": "views-templates-and-head-metadata-in-laravel-rust",
+              "title_en": "Views, Templates, and Head Metadata in Laravel Rust",
+              "title_bn": "Laravel Rust-এ ভিউ, টেমপ্লেট ও হেড মেটাডেটা: MiniJinja, Html::raw ও laravel::head",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "frontend",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "routing-for-laravel-developers",
+                "inertia-and-vue-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/views-templates-and-head-metadata-in-laravel-rust.md",
+              "url": "/laravel-rust/views-templates-and-head-metadata-in-laravel-rust"
+            },
+            {
+              "order": 3,
+              "id": "localization-in-laravel-rust",
+              "slug": "localization-in-laravel-rust",
+              "title_en": "Localization (i18n) in Laravel Rust",
+              "title_bn": "Laravel Rust-এ লোকালাইজেশন (i18n): lang::get!, lang::choice! ও বাংলা/ইংরেজি সুইচিং",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "frontend",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "middleware-in-laravel-rust",
+                "views-templates-and-head-metadata-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 7,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/localization-in-laravel-rust.md",
+              "url": "/laravel-rust/localization-in-laravel-rust"
             }
           ],
-          "verified_count": 1,
-          "total_count": 1
+          "verified_count": 3,
+          "total_count": 3
         },
         {
           "order": 6,
@@ -475,10 +811,49 @@
               "prerequisites": [],
               "status": "planned",
               "url": null
+            },
+            {
+              "order": 5,
+              "id": "concurrency-tasks-and-processes-in-laravel-rust",
+              "slug": "concurrency-tasks-and-processes-in-laravel-rust",
+              "title_en": "Concurrency, Tasks, and External Processes in Laravel Rust",
+              "title_bn": "Laravel Rust-এ কনকারেন্সি, টাস্ক ও প্রসেস: task::try_join!, task::map ও process::run",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "queues",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "service-container-and-lifecycle-in-laravel-rust",
+                "http-client-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/concurrency-tasks-and-processes-in-laravel-rust.md",
+              "url": "/laravel-rust/concurrency-tasks-and-processes-in-laravel-rust"
+            },
+            {
+              "order": 6,
+              "id": "websockets-in-laravel-rust",
+              "slug": "websockets-in-laravel-rust",
+              "title_en": "WebSockets and Built-in Reverb Server in Laravel Rust",
+              "title_bn": "Laravel Rust-এ WebSockets ও বিল্ট-ইন Reverb সার্ভার: কনফিগারেশন, TLS ও প্রোডাকশন",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "events",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "events-and-broadcasting-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 7,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/websockets-in-laravel-rust.md",
+              "url": "/laravel-rust/websockets-in-laravel-rust"
             }
           ],
-          "verified_count": 2,
-          "total_count": 4
+          "verified_count": 4,
+          "total_count": 6
         },
         {
           "order": 7,
@@ -554,10 +929,109 @@
               "prerequisites": [],
               "status": "planned",
               "url": null
+            },
+            {
+              "order": 5,
+              "id": "http-client-in-laravel-rust",
+              "slug": "http-client-in-laravel-rust",
+              "title_en": "HTTP Client in Laravel Rust",
+              "title_bn": "Laravel Rust-এ HTTP Client: রিট্রাই, টাইমআউট, SSE স্ট্রিমিং, ডেডিকেটেড ক্লায়েন্ট ও client::fake()",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "api",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "service-container-and-lifecycle-in-laravel-rust",
+                "testing-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/http-client-in-laravel-rust.md",
+              "url": "/laravel-rust/http-client-in-laravel-rust"
+            },
+            {
+              "order": 6,
+              "id": "redis-in-laravel-rust",
+              "slug": "redis-in-laravel-rust",
+              "title_en": "Redis in Laravel Rust",
+              "title_bn": "Laravel Rust-এ Redis: টাইপড কমান্ড, পাইপলাইন, ট্রানজেকশন ও Lua স্ক্রিপ্ট",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "database",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "caching-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/redis-in-laravel-rust.md",
+              "url": "/laravel-rust/redis-in-laravel-rust"
+            },
+            {
+              "order": 7,
+              "id": "ai-sdk-agents-and-tools-in-laravel-rust",
+              "slug": "ai-sdk-agents-and-tools-in-laravel-rust",
+              "title_en": "Laravel Rust AI SDK (Part 1): Agents, Tools, Provider Failover, and Streaming",
+              "title_bn": "Laravel Rust AI SDK (পার্ট ১): #[ai::agent], #[ai::tool], প্রোভাইডার ফেইলওভার ও SSE স্ট্রিমিং",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "tooling",
+              "difficulty": "advanced",
+              "prerequisites": [
+                "requests-and-responses-in-laravel-rust",
+                "http-client-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/ai-sdk-agents-and-tools-in-laravel-rust.md",
+              "url": "/laravel-rust/ai-sdk-agents-and-tools-in-laravel-rust"
+            },
+            {
+              "order": 8,
+              "id": "ai-sdk-embeddings-media-and-testing-in-laravel-rust",
+              "slug": "ai-sdk-embeddings-media-and-testing-in-laravel-rust",
+              "title_en": "Laravel Rust AI SDK (Part 2): Embeddings, Vector Search, Media, and Testing",
+              "title_bn": "Laravel Rust AI SDK (পার্ট ২): এমবেডিং, ভেক্টর সার্চ, ক্লাসিফিকেশন, মিডিয়া ও Agent::fake()",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "tooling",
+              "difficulty": "advanced",
+              "prerequisites": [
+                "ai-sdk-agents-and-tools-in-laravel-rust",
+                "testing-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/ai-sdk-embeddings-media-and-testing-in-laravel-rust.md",
+              "url": "/laravel-rust/ai-sdk-embeddings-media-and-testing-in-laravel-rust"
+            },
+            {
+              "order": 9,
+              "id": "slack-and-sms-in-laravel-rust",
+              "slug": "slack-and-sms-in-laravel-rust",
+              "title_en": "Slack Block Kit and SMS in Laravel Rust",
+              "title_bn": "Laravel Rust-এ Slack Block Kit ও SMS: Message, ReceivesSlack, Telnyx ও কিউড SMS",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "notifications",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "notifications-in-laravel-rust",
+                "queues-and-jobs-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/slack-and-sms-in-laravel-rust.md",
+              "url": "/laravel-rust/slack-and-sms-in-laravel-rust"
             }
           ],
-          "verified_count": 2,
-          "total_count": 4
+          "verified_count": 7,
+          "total_count": 9
         },
         {
           "order": 8,
@@ -690,10 +1164,30 @@
               "prerequisites": [],
               "status": "planned",
               "url": null
+            },
+            {
+              "order": 5,
+              "id": "package-development-in-laravel-rust",
+              "slug": "package-development-in-laravel-rust",
+              "title_en": "Package Development in Laravel Rust",
+              "title_bn": "Laravel Rust-এ প্যাকেজ ডেভেলপমেন্ট: ServiceProvider, Registrar ও রিউজেবল ক্রেট",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "tooling",
+              "difficulty": "advanced",
+              "prerequisites": [
+                "service-container-and-lifecycle-in-laravel-rust",
+                "configuration-and-development-in-laravel-rust"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/package-development-in-laravel-rust.md",
+              "url": "/laravel-rust/package-development-in-laravel-rust"
             }
           ],
-          "verified_count": 1,
-          "total_count": 4
+          "verified_count": 2,
+          "total_count": 5
         },
         {
           "order": 11,
@@ -773,10 +1267,29 @@
               "prerequisites": [],
               "status": "planned",
               "url": null
+            },
+            {
+              "order": 6,
+              "id": "upgrading-laravel-rust-to-0-7",
+              "slug": "upgrading-laravel-rust-to-0-7",
+              "title_en": "Upgrading Laravel Rust to 0.7 (Covering v0.5, v0.6, and v0.7)",
+              "title_bn": "Laravel Rust 0.5 থেকে 0.7 আপগ্রেড গাইড: সব ব্রেকিং চেঞ্জ ও AI আপগ্রেড ওয়ার্কফ্লো",
+              "content_type": "upgrade-guide",
+              "kind": "guide",
+              "category": "upgrading",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "upgrading-laravel-rust-to-0-4"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/upgrade-guide/upgrading-laravel-rust-to-0-7.md",
+              "url": "/laravel-rust/upgrading-laravel-rust-to-0-7"
             }
           ],
-          "verified_count": 0,
-          "total_count": 5
+          "verified_count": 1,
+          "total_count": 6
         },
         {
           "order": 12,
@@ -832,8 +1345,8 @@
           "total_count": 3
         }
       ],
-      "lesson_count": 40,
-      "verified_count": 18
+      "lesson_count": 66,
+      "verified_count": 44
     },
     {
       "order": 2,
@@ -912,10 +1425,50 @@
               "prerequisites": [],
               "status": "planned",
               "url": null
+            },
+            {
+              "order": 5,
+              "id": "configuration-lifecycle-services-and-context-in-laravel-go",
+              "slug": "configuration-lifecycle-services-and-context-in-laravel-go",
+              "title_en": "Laravel Go Architecture: Configuration, Lifecycle, Services and Context",
+              "title_bn": "Laravel Go আর্কিটেকচার: কনফিগারেশন, লাইফসাইকল, সার্ভিস ও কনটেক্সট",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "getting-started",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-go",
+                "laravel-go-vs-laravel-php"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/configuration-lifecycle-services-and-context-in-laravel-go.md",
+              "url": "/laravel-go/configuration-lifecycle-services-and-context-in-laravel-go"
+            },
+            {
+              "order": 6,
+              "id": "console-commands-and-packages-in-laravel-go",
+              "slug": "console-commands-and-packages-in-laravel-go",
+              "title_en": "Console Commands and Package Development in Laravel Go",
+              "title_bn": "Laravel Go-তে Console Commands ও Package Development",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "cli",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "laravel-go-cli-cheat-sheet",
+                "configuration-lifecycle-services-and-context-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/console-commands-and-packages-in-laravel-go.md",
+              "url": "/laravel-go/console-commands-and-packages-in-laravel-go"
             }
           ],
-          "verified_count": 2,
-          "total_count": 4
+          "verified_count": 4,
+          "total_count": 6
         },
         {
           "order": 2,
@@ -962,10 +1515,87 @@
               "framework_version": "0.7.0",
               "content_path": "content/guide/validation-in-laravel-go.md",
               "url": "/laravel-go/validation-in-laravel-go"
+            },
+            {
+              "order": 3,
+              "id": "error-handling-logging-and-tracing-in-laravel-go",
+              "slug": "error-handling-logging-and-tracing-in-laravel-go",
+              "title_en": "Error Handling, Logging and Tracing in Laravel Go: web.Fail, web.Abortf, slog and OpenTelemetry",
+              "title_bn": "Laravel Go-তে এরর হ্যান্ডলিং, লগিং ও ট্রেসিং: web.Fail, web.Abortf, slog ও OpenTelemetry",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "errors-logging",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/error-handling-logging-and-tracing-in-laravel-go.md",
+              "url": "/laravel-go/error-handling-logging-and-tracing-in-laravel-go"
+            },
+            {
+              "order": 4,
+              "id": "sessions-cookies-csrf-and-urls-in-laravel-go",
+              "slug": "sessions-cookies-csrf-and-urls-in-laravel-go",
+              "title_en": "Sessions, Cookies, CSRF Protection and Signed URLs in Laravel Go",
+              "title_bn": "Laravel Go-তে সেশন, কুকি, CSRF সুরক্ষা ও Signed URLs",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "sessions",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go",
+                "authentication-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/sessions-cookies-csrf-and-urls-in-laravel-go.md",
+              "url": "/laravel-go/sessions-cookies-csrf-and-urls-in-laravel-go"
+            },
+            {
+              "order": 5,
+              "id": "middleware-requests-and-responses-in-laravel-go",
+              "slug": "middleware-requests-and-responses-in-laravel-go",
+              "title_en": "Middleware, Requests, Responses and Rate Limiting in Laravel Go",
+              "title_bn": "Laravel Go-তে মিডলওয়্যার, রিকোয়েস্ট, রেসপন্স ও রেট লিমিটিং",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "middleware",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/middleware-requests-and-responses-in-laravel-go.md",
+              "url": "/laravel-go/middleware-requests-and-responses-in-laravel-go"
+            },
+            {
+              "order": 6,
+              "id": "utilities-time-strings-and-lottery-in-laravel-go",
+              "slug": "utilities-time-strings-and-lottery-in-laravel-go",
+              "title_en": "Laravel Go Utilities: Date/Time, Strings, Numbers and Lottery",
+              "title_bn": "Laravel Go ইউটিলিটি: Date/Time, Strings, Numbers ও Lottery",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "reference",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "getting-started-with-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 8,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/utilities-time-strings-and-lottery-in-laravel-go.md",
+              "url": "/laravel-go/utilities-time-strings-and-lottery-in-laravel-go"
             }
           ],
-          "verified_count": 2,
-          "total_count": 2
+          "verified_count": 6,
+          "total_count": 6
         },
         {
           "order": 3,
@@ -993,10 +1623,30 @@
               "framework_version": "0.7.0",
               "content_path": "content/guide/models-and-relationships-in-laravel-go.md",
               "url": "/laravel-go/models-and-relationships-in-laravel-go"
+            },
+            {
+              "order": 2,
+              "id": "database-queries-pagination-and-schema-in-laravel-go",
+              "slug": "database-queries-pagination-and-schema-in-laravel-go",
+              "title_en": "Database, Query Builder, Pagination and Schema Builder in Laravel Go",
+              "title_bn": "Laravel Go-তে ডাটাবেস, কুয়েরি বিল্ডার, পেজিনেশন ও স্কিমা বিল্ডার",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "database",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "getting-started-with-laravel-go",
+                "models-and-relationships-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 12,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/database-queries-pagination-and-schema-in-laravel-go.md",
+              "url": "/laravel-go/database-queries-pagination-and-schema-in-laravel-go"
             }
           ],
-          "verified_count": 1,
-          "total_count": 1
+          "verified_count": 2,
+          "total_count": 2
         },
         {
           "order": 4,
@@ -1025,10 +1675,50 @@
               "framework_version": "0.7.0",
               "content_path": "content/guide/authentication-in-laravel-go.md",
               "url": "/laravel-go/authentication-in-laravel-go"
+            },
+            {
+              "order": 2,
+              "id": "authorization-and-policies-in-laravel-go",
+              "slug": "authorization-and-policies-in-laravel-go",
+              "title_en": "Authorization and Policies in Laravel Go: Typed Ability Functions, GuestAbility and Form Authorization",
+              "title_bn": "Laravel Go-তে অথরাইজেশন ও পলিসি: Typed Ability Functions, GuestAbility ও Form Authorization",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "authorization",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "authentication-in-laravel-go",
+                "validation-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/authorization-and-policies-in-laravel-go.md",
+              "url": "/laravel-go/authorization-and-policies-in-laravel-go"
+            },
+            {
+              "order": 3,
+              "id": "security-hashing-encryption-2fa-and-social-login-in-laravel-go",
+              "slug": "security-hashing-encryption-2fa-and-social-login-in-laravel-go",
+              "title_en": "Laravel Go Security Toolkit: Hashing, Encryption, Email Verification, Password Reset, 2FA and Social Login",
+              "title_bn": "Laravel Go সিকিউরিটি টুলকিট: Hashing, Encryption, Email Verification, Password Reset, 2FA ও Social Login",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "authentication",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "authentication-in-laravel-go",
+                "sending-email-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 12,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/security-hashing-encryption-2fa-and-social-login-in-laravel-go.md",
+              "url": "/laravel-go/security-hashing-encryption-2fa-and-social-login-in-laravel-go"
             }
           ],
-          "verified_count": 1,
-          "total_count": 1
+          "verified_count": 3,
+          "total_count": 3
         },
         {
           "order": 5,
@@ -1096,10 +1786,50 @@
               "framework_version": "0.7.0",
               "content_path": "content/guide/events-and-listeners-in-laravel-go.md",
               "url": "/laravel-go/events-and-listeners-in-laravel-go"
+            },
+            {
+              "order": 4,
+              "id": "broadcasting-and-websockets-in-laravel-go",
+              "slug": "broadcasting-and-websockets-in-laravel-go",
+              "title_en": "Broadcasting and WebSockets (Reverb) in Laravel Go: Real-Time Tracking Guide",
+              "title_bn": "Laravel Go-তে Broadcasting ও WebSockets (Reverb): রিয়েল-টাইম ট্র্যাকিং গাইড",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "events",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "events-and-listeners-in-laravel-go",
+                "authentication-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/broadcasting-and-websockets-in-laravel-go.md",
+              "url": "/laravel-go/broadcasting-and-websockets-in-laravel-go"
+            },
+            {
+              "order": 5,
+              "id": "durable-workflows-in-laravel-go",
+              "slug": "durable-workflows-in-laravel-go",
+              "title_en": "Durable Workflows in Laravel Go: Steps, Sleep, Idempotent StartOnce and Replay",
+              "title_bn": "Laravel Go-তে Durable Workflows: Steps, Sleep, Idempotent StartOnce ও Replay",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "workflows",
+              "difficulty": "advanced",
+              "prerequisites": [
+                "queues-and-jobs-in-laravel-go",
+                "sending-email-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/durable-workflows-in-laravel-go.md",
+              "url": "/laravel-go/durable-workflows-in-laravel-go"
             }
           ],
-          "verified_count": 3,
-          "total_count": 3
+          "verified_count": 5,
+          "total_count": 5
         },
         {
           "order": 6,
@@ -1127,10 +1857,130 @@
               "framework_version": "0.7.0",
               "content_path": "content/guide/file-storage-and-uploads-in-laravel-go.md",
               "url": "/laravel-go/file-storage-and-uploads-in-laravel-go"
+            },
+            {
+              "order": 2,
+              "id": "caching-and-redis-in-laravel-go",
+              "slug": "caching-and-redis-in-laravel-go",
+              "title_en": "Caching and Redis in Laravel Go: Remember, Flexible, Atomic Locks and Pipelines",
+              "title_bn": "Laravel Go-তে ক্যাশিং ও Redis: Remember, Flexible, Atomic Locks ও Pipelines",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "cache",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go",
+                "models-and-relationships-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/caching-and-redis-in-laravel-go.md",
+              "url": "/laravel-go/caching-and-redis-in-laravel-go"
+            },
+            {
+              "order": 3,
+              "id": "sending-email-in-laravel-go",
+              "slug": "sending-email-in-laravel-go",
+              "title_en": "Sending Email in Laravel Go: Mailables, Views, Queueing, Attachments and mailtest",
+              "title_bn": "Laravel Go-তে ইমেইল পাঠানো: Mailables, Views, Queueing, Attachments ও mailtest",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "mail",
+              "difficulty": "beginner",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go",
+                "queues-and-jobs-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/sending-email-in-laravel-go.md",
+              "url": "/laravel-go/sending-email-in-laravel-go"
+            },
+            {
+              "order": 4,
+              "id": "http-client-concurrency-and-processes-in-laravel-go",
+              "slug": "http-client-concurrency-and-processes-in-laravel-go",
+              "title_en": "HTTP Client, Structured Concurrency (task) and Processes in Laravel Go",
+              "title_bn": "Laravel Go-তে HTTP Client, Structured Concurrency (task) ও Processes",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "api",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go",
+                "testing-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/http-client-concurrency-and-processes-in-laravel-go.md",
+              "url": "/laravel-go/http-client-concurrency-and-processes-in-laravel-go"
+            },
+            {
+              "order": 5,
+              "id": "notifications-slack-and-sms-in-laravel-go",
+              "slug": "notifications-slack-and-sms-in-laravel-go",
+              "title_en": "Notifications, Slack and SMS in Laravel Go: Multi-Channel Alerts Guide",
+              "title_bn": "Laravel Go-তে নোটিফিকেশন, Slack ও SMS: মাল্টি-চ্যানেল অ্যালার্ট গাইড",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "notifications",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "sending-email-in-laravel-go",
+                "queues-and-jobs-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/notifications-slack-and-sms-in-laravel-go.md",
+              "url": "/laravel-go/notifications-slack-and-sms-in-laravel-go"
+            },
+            {
+              "order": 6,
+              "id": "ai-sdk-in-laravel-go",
+              "slug": "ai-sdk-in-laravel-go",
+              "title_en": "AI SDK in Laravel Go: Prompt, Agents, Streaming, Tool Calling and Provider Options",
+              "title_bn": "Laravel Go-তে AI SDK: Prompt, Agents, Streaming, Tool Calling ও Provider Options",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "ecosystem",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go",
+                "http-client-concurrency-and-processes-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/ai-sdk-in-laravel-go.md",
+              "url": "/laravel-go/ai-sdk-in-laravel-go"
+            },
+            {
+              "order": 7,
+              "id": "search-feature-flags-and-localization-in-laravel-go",
+              "slug": "search-feature-flags-and-localization-in-laravel-go",
+              "title_en": "Search, Feature Flags and Localization (i18n) in Laravel Go",
+              "title_bn": "Laravel Go-তে Search, Feature Flags ও Localization (i18n)",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "ecosystem",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "models-and-relationships-in-laravel-go",
+                "authentication-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 10,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/search-feature-flags-and-localization-in-laravel-go.md",
+              "url": "/laravel-go/search-feature-flags-and-localization-in-laravel-go"
             }
           ],
-          "verified_count": 1,
-          "total_count": 1
+          "verified_count": 7,
+          "total_count": 7
         },
         {
           "order": 7,
@@ -1254,10 +2104,29 @@
               ],
               "status": "planned",
               "url": null
+            },
+            {
+              "order": 3,
+              "id": "upgrading-laravel-go-0-5-to-0-7",
+              "slug": "upgrading-laravel-go-0-5-to-0-7",
+              "title_en": "Upgrading Laravel Go from v0.5 to v0.7: Every Breaking Change and Behavioral Update",
+              "title_bn": "Laravel Go v0.5 থেকে v0.7 আপগ্রেড গাইড: সব ব্রেকিং চেঞ্জ ও ফিক্স",
+              "content_type": "upgrade-guide",
+              "kind": "guide",
+              "category": "upgrading",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "upgrading-laravel-go-to-0-4"
+              ],
+              "status": "verified",
+              "read_time_min": 9,
+              "framework_version": "0.7.0",
+              "content_path": "bn/upgrade-guide/upgrading-laravel-go-0-5-to-0-7.md",
+              "url": "/laravel-go/upgrading-laravel-go-0-5-to-0-7"
             }
           ],
-          "verified_count": 0,
-          "total_count": 2
+          "verified_count": 1,
+          "total_count": 3
         },
         {
           "order": 10,
@@ -1288,10 +2157,213 @@
           ],
           "verified_count": 1,
           "total_count": 1
+        },
+        {
+          "order": 11,
+          "module_id": "go-quality",
+          "slug": "go-quality",
+          "title_en": "Testing",
+          "title_bn": "টেস্টিং",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "testing-in-laravel-go",
+              "slug": "testing-in-laravel-go",
+              "title_en": "Testing, Factories and Seeding in Laravel Go: laraveltest, RefreshDatabase, JSON Assertions and Fakes",
+              "title_bn": "Laravel Go-তে টেস্টিং, ফ্যাক্টরি ও সিডিং: laraveltest, RefreshDatabase, JSON Assertions ও Fakes",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "testing",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go",
+                "models-and-relationships-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/testing-in-laravel-go.md",
+              "url": "/laravel-go/testing-in-laravel-go"
+            }
+          ]
+        },
+        {
+          "order": 12,
+          "module_id": "go-quick-tips",
+          "slug": "go-quick-tips",
+          "title_en": "Quick tips (Laravel Go)",
+          "title_bn": "Laravel Go-র কুইক টিপস",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "tip-go-abort-vs-abortf",
+              "slug": "tip-go-abort-vs-abortf",
+              "title_en": "Use web.Abortf instead of web.Abort when returning a custom error message",
+              "title_bn": "কাস্টম মেসেজ দিতে web.Abort নয়, web.Abortf ব্যবহার করো",
+              "content_type": "quick-tip",
+              "kind": "tip-anchor",
+              "category": "errors-logging",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 2,
+              "framework_version": "0.7.0",
+              "content_path": "bn/quick-tip/tip-go-abort-vs-abortf.md",
+              "url": "/tips/tip-go-abort-vs-abortf"
+            },
+            {
+              "order": 2,
+              "id": "tip-go-slog-context-not-plain",
+              "slug": "tip-go-slog-context-not-plain",
+              "title_en": "Always use slog.InfoContext(r, ...) instead of plain slog.Info",
+              "title_bn": "slog.Info নয়, সবসময় slog.InfoContext(r, ...) ব্যবহার করো",
+              "content_type": "quick-tip",
+              "kind": "tip-anchor",
+              "category": "errors-logging",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 2,
+              "framework_version": "0.7.0",
+              "content_path": "bn/quick-tip/tip-go-slog-context-not-plain.md",
+              "url": "/tips/tip-go-slog-context-not-plain"
+            },
+            {
+              "order": 3,
+              "id": "tip-go-flexible-cache-use-ctx",
+              "slug": "tip-go-flexible-cache-use-ctx",
+              "title_en": "Inside a cache.Flexible callback, always use ctx instead of r",
+              "title_bn": "cache.Flexible কলব্যাকের ভেতর r নয়, ctx ব্যবহার করো",
+              "content_type": "quick-tip",
+              "kind": "tip-anchor",
+              "category": "cache",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 2,
+              "framework_version": "0.7.0",
+              "content_path": "bn/quick-tip/tip-go-flexible-cache-use-ctx.md",
+              "url": "/tips/tip-go-flexible-cache-use-ctx"
+            },
+            {
+              "order": 4,
+              "id": "tip-go-failover-locks-stay-primary",
+              "slug": "tip-go-failover-locks-stay-primary",
+              "title_en": "Atomic locks never fail over when using CACHE_STORE=failover",
+              "title_bn": "CACHE_STORE=failover-এ Atomic Lock কখনো ফেইলওভার হয় না",
+              "content_type": "quick-tip",
+              "kind": "tip-anchor",
+              "category": "cache",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 2,
+              "framework_version": "0.7.0",
+              "content_path": "bn/quick-tip/tip-go-failover-locks-stay-primary.md",
+              "url": "/tips/tip-go-failover-locks-stay-primary"
+            },
+            {
+              "order": 5,
+              "id": "tip-go-check-has-session-in-middleware",
+              "slug": "tip-go-check-has-session-in-middleware",
+              "title_en": "Check r.HasSession() before calling r.Session() in shared middleware",
+              "title_bn": "শেয়ার্ড মিডলওয়্যারে r.Session() কল করার আগে r.HasSession() চেক করো",
+              "content_type": "quick-tip",
+              "kind": "tip-anchor",
+              "category": "sessions",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 2,
+              "framework_version": "0.7.0",
+              "content_path": "bn/quick-tip/tip-go-check-has-session-in-middleware.md",
+              "url": "/tips/tip-go-check-has-session-in-middleware"
+            },
+            {
+              "order": 6,
+              "id": "tip-go-auth-before-throttle",
+              "slug": "tip-go-auth-before-throttle",
+              "title_en": "Place auth.Via before ThrottlePerMinute so logged-in users are limited by user ID",
+              "title_bn": "API-তে auth.Via-কে ThrottlePerMinute-এর আগে বসাও",
+              "content_type": "quick-tip",
+              "kind": "tip-anchor",
+              "category": "middleware",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 2,
+              "framework_version": "0.7.0",
+              "content_path": "bn/quick-tip/tip-go-auth-before-throttle.md",
+              "url": "/tips/tip-go-auth-before-throttle"
+            },
+            {
+              "order": 7,
+              "id": "tip-go-background-not-raw-goroutine",
+              "slug": "tip-go-background-not-raw-goroutine",
+              "title_en": "Use r.Background instead of a raw go func() inside HTTP handlers",
+              "title_bn": "হ্যান্ডলারে কাঁচা go func() নয়, r.Background ব্যবহার করো",
+              "content_type": "quick-tip",
+              "kind": "tip-anchor",
+              "category": "getting-started",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 2,
+              "framework_version": "0.7.0",
+              "content_path": "bn/quick-tip/tip-go-background-not-raw-goroutine.md",
+              "url": "/tips/tip-go-background-not-raw-goroutine"
+            },
+            {
+              "order": 8,
+              "id": "tip-go-app-previous-keys-rotation",
+              "slug": "tip-go-app-previous-keys-rotation",
+              "title_en": "Set APP_PREVIOUS_KEYS when rotating APP_KEY to avoid breaking encrypted data",
+              "title_bn": "APP_KEY রোটেট করার সময় APP_PREVIOUS_KEYS দিতে ভুলো না",
+              "content_type": "quick-tip",
+              "kind": "tip-anchor",
+              "category": "authentication",
+              "difficulty": "beginner",
+              "prerequisites": [],
+              "status": "verified",
+              "read_time_min": 2,
+              "framework_version": "0.7.0",
+              "content_path": "bn/quick-tip/tip-go-app-previous-keys-rotation.md",
+              "url": "/tips/tip-go-app-previous-keys-rotation"
+            }
+          ]
+        },
+        {
+          "order": 13,
+          "module_id": "go-frontend",
+          "slug": "go-frontend",
+          "title_en": "Frontend with Inertia",
+          "title_bn": "Inertia দিয়ে ফ্রন্টএন্ড",
+          "lessons": [
+            {
+              "order": 1,
+              "id": "inertia-views-templates-and-vite-in-laravel-go",
+              "slug": "inertia-views-templates-and-vite-in-laravel-go",
+              "title_en": "Frontend in Laravel Go: Inertia, Views, Templates, Head Metadata and Vite",
+              "title_bn": "Laravel Go ফ্রন্টএন্ড: Inertia, Views, Templates, Head Metadata ও Vite",
+              "content_type": "guide",
+              "kind": "guide",
+              "category": "frontend",
+              "difficulty": "intermediate",
+              "prerequisites": [
+                "routing-and-handlers-in-laravel-go",
+                "sessions-cookies-csrf-and-urls-in-laravel-go"
+              ],
+              "status": "verified",
+              "read_time_min": 11,
+              "framework_version": "0.7.0",
+              "content_path": "bn/guide/inertia-views-templates-and-vite-in-laravel-go.md",
+              "url": "/laravel-go/inertia-views-templates-and-vite-in-laravel-go"
+            }
+          ]
         }
       ],
-      "lesson_count": 18,
-      "verified_count": 14
+      "lesson_count": 46,
+      "verified_count": 42
     },
     {
       "order": 3,
@@ -1546,10 +2618,27 @@
                   "framework_version": "0.7.0",
                   "content_path": "content/quick-tip/tip-cargo-run-commands.md",
                   "url": "/tips/tip-cargo-run-commands"
+                },
+                {
+                  "order": 4,
+                  "id": "tip-laravel-prelude",
+                  "slug": "tip-laravel-prelude",
+                  "title_en": "Import common handler and route types in one line with laravel::prelude::*",
+                  "title_bn": "এক লাইনেই সব কমন হ্যান্ডলার টাইপ ইমপোর্ট করো use laravel::prelude::* দিয়ে",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "getting-started",
+                  "difficulty": "beginner",
+                  "prerequisites": [],
+                  "status": "verified",
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "bn/quick-tip/tip-laravel-prelude.md",
+                  "url": "/tips/tip-laravel-prelude"
                 }
               ],
-              "verified_count": 3,
-              "total_count": 3
+              "verified_count": 4,
+              "total_count": 4
             },
             {
               "order": 2,
@@ -1607,10 +2696,27 @@
                   "framework_version": "0.7.0",
                   "content_path": "content/quick-tip/tip-flat-migrations.md",
                   "url": "/tips/tip-flat-migrations"
+                },
+                {
+                  "order": 4,
+                  "id": "tip-cursor-vs-offset-pagination",
+                  "slug": "tip-cursor-vs-offset-pagination",
+                  "title_en": "Always include a unique id tie-breaker when using cursor_paginate()",
+                  "title_bn": "cursor_paginate()-এ সবসময় ইউনিক id টাই-ব্রেকার অর্ডারিংয়ে রাখো",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "database",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "status": "verified",
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "bn/quick-tip/tip-cursor-vs-offset-pagination.md",
+                  "url": "/tips/tip-cursor-vs-offset-pagination"
                 }
               ],
-              "verified_count": 3,
-              "total_count": 3
+              "verified_count": 4,
+              "total_count": 4
             },
             {
               "order": 3,
@@ -1702,10 +2808,27 @@
                   "framework_version": "0.7.0",
                   "content_path": "content/quick-tip/tip-webhooks-skip-csrf.md",
                   "url": "/tips/tip-webhooks-skip-csrf"
+                },
+                {
+                  "order": 6,
+                  "id": "tip-signed-urls-expiry",
+                  "slug": "tip-signed-urls-expiry",
+                  "title_en": "Prevent 403s on signed URLs from email UTM params and reverse-proxy TLS",
+                  "title_bn": "ইমেইল ট্র্যাকিং প্যারাম ও প্রক্সি TLS-এর কারণে সাইন্ড URL 403 আটকাও",
+                  "content_type": "quick-tip",
+                  "kind": "tip-anchor",
+                  "category": "routing",
+                  "difficulty": "intermediate",
+                  "prerequisites": [],
+                  "status": "verified",
+                  "read_time_min": 2,
+                  "framework_version": "0.7.0",
+                  "content_path": "bn/quick-tip/tip-signed-urls-expiry.md",
+                  "url": "/tips/tip-signed-urls-expiry"
                 }
               ],
-              "verified_count": 5,
-              "total_count": 5
+              "verified_count": 6,
+              "total_count": 6
             },
             {
               "order": 4,
@@ -2284,12 +3407,12 @@
               "total_count": 2
             }
           ],
-          "verified_count": 39,
-          "total_count": 39
+          "verified_count": 42,
+          "total_count": 42
         }
       ],
-      "lesson_count": 50,
-      "verified_count": 39
+      "lesson_count": 53,
+      "verified_count": 42
     }
   ]
 }

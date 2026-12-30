@@ -189,5 +189,19 @@
     "auth.remember_me": "মনে রাখো",
     "auth.login_submit": "লগইন করো",
     "auth.no_account": "অ্যাকাউন্ট নেই?",
-    "auth.signup": "সাইন আপ করো"
+    "auth.signup": "সাইন আপ করো",
+
+    "nav.ecosystem": "ইকোসিস্টেম",
+    "nav.blog": "ব্লগ",
+    "nav.benchmarks": "বেঞ্চমার্ক",
+    "nav.benchmarks_desc": "PHP, Go ও Rust throughput এবং latency তুলনা",
+    "nav.stats": "পরিসংখ্যান",
+    "nav.stats_desc": "crates.io download, GitHub star ও pkg.go.dev",
+    "nav.releases": "রিলিজ",
+    "nav.releases_desc": "প্রতিটি version-এর টাইমলাইন ও breaking changes",
+    "nav.news": "খবর",
+    "nav.news_desc": "অফিশিয়াল ঘোষণা ও নতুন release আপডেট",
+    "nav.resources": "রিসোর্স",
+    "nav.resources_desc": "যাচাইকৃত official docs, repo ও package",
+    "footer.ecosystem_col": "ইকোসিস্টেম"
 }

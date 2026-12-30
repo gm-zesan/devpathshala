@@ -4,15 +4,23 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\Data\AdminBenchmarkController;
+use App\Http\Controllers\Admin\Data\AdminBlogController;
+use App\Http\Controllers\Admin\Data\AdminReleaseController;
+use App\Http\Controllers\Admin\Data\AdminResourceController;
+use App\Http\Controllers\Admin\Data\DataOverviewController;
 use App\Http\Controllers\Admin\ModuleController as AdminModuleController;
 use App\Http\Controllers\Admin\NewsletterCampaignController as AdminNewsletterCampaignController;
-use App\Http\Controllers\Admin\PreviewController as AdminPreviewController;
 use App\Http\Controllers\Admin\QuickTipController as AdminQuickTipController;
-use App\Http\Controllers\Admin\SearchHealthController as AdminSearchHealthController;
 use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
 use App\Http\Controllers\Admin\SyncController as AdminSyncController;
 use App\Http\Controllers\Admin\TrackController as AdminTrackController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\Data\BenchmarkController;
+use App\Http\Controllers\Data\BlogController;
+use App\Http\Controllers\Data\ReleaseController;
+use App\Http\Controllers\Data\ResourceController;
+use App\Http\Controllers\Data\StatsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterConfirmController;
 use App\Http\Controllers\NewsletterController;
@@ -49,6 +57,16 @@ Route::get('/tracks/{track}', TrackController::class)
     ->name('tracks.show');
 Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
 Route::get('/tips/{article}', [QuickTipController::class, 'show'])->name('tips.show');
+Route::get('/benchmarks', [BenchmarkController::class, 'index'])->name('benchmarks.index');
+Route::get('/benchmarks/export.csv', [BenchmarkController::class, 'exportCsv'])->name('benchmarks.export.csv');
+Route::get('/benchmarks/export.json', [BenchmarkController::class, 'exportJson'])->name('benchmarks.export.json');
+Route::get('/stats', StatsController::class)->name('stats.index');
+Route::get('/releases', ReleaseController::class)->name('releases.index');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/rss.xml', [BlogController::class, 'rss'])->name('blog.rss');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::redirect('/news', '/blog?type=news', 301)->name('news.index');
+Route::get('/resources', ResourceController::class)->name('resources.index');
 Route::get('/search', [SearchController::class, 'index'])
     ->middleware('throttle:60,1')
     ->name('search');
@@ -78,6 +96,16 @@ Route::prefix('en')->name('en.')->group(function (): void {
         ->name('tracks.show');
     Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
     Route::get('/tips/{article}', [QuickTipController::class, 'show'])->name('tips.show');
+    Route::get('/benchmarks', [BenchmarkController::class, 'index'])->name('benchmarks.index');
+    Route::get('/benchmarks/export.csv', [BenchmarkController::class, 'exportCsv'])->name('benchmarks.export.csv');
+    Route::get('/benchmarks/export.json', [BenchmarkController::class, 'exportJson'])->name('benchmarks.export.json');
+    Route::get('/stats', StatsController::class)->name('stats.index');
+    Route::get('/releases', ReleaseController::class)->name('releases.index');
+    Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+    Route::get('/blog/rss.xml', [BlogController::class, 'rss'])->name('blog.rss');
+    Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+    Route::redirect('/news', '/en/blog?type=news', 301)->name('news.index');
+    Route::get('/resources', ResourceController::class)->name('resources.index');
     Route::get('/search', [SearchController::class, 'index'])
         ->middleware('throttle:60,1')
         ->name('search');
@@ -147,11 +175,34 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         ->name('sync.store');
     Route::get('/sync/{syncRun}', [AdminSyncController::class, 'show'])->name('sync.show');
 
-    Route::get('/preview', [AdminPreviewController::class, 'index'])->name('preview.index');
-    Route::post('/preview', [AdminPreviewController::class, 'store'])->name('preview');
+    // Data pages & Blog admin
+    Route::post('/data/refresh/{target}', [DataOverviewController::class, 'refresh'])
+        ->whereIn('target', ['stats', 'releases', 'news', 'links', 'feeds'])
+        ->middleware('throttle:6,1')
+        ->name('data.refresh');
 
-    Route::get('/search-health', [AdminSearchHealthController::class, 'index'])->name('search-health');
-    Route::post('/search-health/rebuild', [AdminSearchHealthController::class, 'rebuild'])->name('search-health.rebuild');
+    Route::get('/blog', [AdminBlogController::class, 'index'])->name('data.blog.index');
+    Route::get('/blog/create', [AdminBlogController::class, 'create'])->name('data.blog.create');
+    Route::post('/blog', [AdminBlogController::class, 'store'])->name('data.blog.store');
+    Route::post('/blog/bulk', [AdminBlogController::class, 'bulk'])->name('data.blog.bulk');
+    Route::post('/blog/upload-image', [AdminBlogController::class, 'uploadImage'])->name('data.blog.upload-image');
+    Route::get('/blog/{newsItem}/edit', [AdminBlogController::class, 'edit'])->name('data.blog.edit');
+    Route::put('/blog/{newsItem}', [AdminBlogController::class, 'update'])->name('data.blog.update');
+    Route::patch('/blog/{newsItem}/publish', [AdminBlogController::class, 'togglePublish'])->name('data.blog.publish');
+    Route::delete('/blog/{newsItem}', [AdminBlogController::class, 'destroy'])->name('data.blog.destroy');
+
+    Route::get('/resources', [AdminResourceController::class, 'index'])->name('data.resources.index');
+    Route::post('/resources', [AdminResourceController::class, 'store'])->name('data.resources.store');
+    Route::put('/resources/{resource}', [AdminResourceController::class, 'update'])->name('data.resources.update');
+    Route::patch('/resources/{resource}/publish', [AdminResourceController::class, 'togglePublish'])->name('data.resources.publish');
+    Route::delete('/resources/{resource}', [AdminResourceController::class, 'destroy'])->name('data.resources.destroy');
+
+    Route::get('/benchmarks', [AdminBenchmarkController::class, 'index'])->name('data.benchmarks.index');
+    Route::patch('/benchmarks/datasets/{dataset}/toggle', [AdminBenchmarkController::class, 'toggleDataset'])->name('data.benchmarks.datasets.toggle');
+    Route::patch('/benchmarks/tests/{test}/toggle', [AdminBenchmarkController::class, 'toggleTest'])->name('data.benchmarks.tests.toggle');
+
+    Route::get('/releases', [AdminReleaseController::class, 'index'])->name('data.releases.index');
+    Route::put('/releases/{release}', [AdminReleaseController::class, 'update'])->name('data.releases.update');
 });
 
 Route::middleware(['auth', 'verified'])->group(function (): void {

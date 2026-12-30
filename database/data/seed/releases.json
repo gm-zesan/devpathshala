@@ -1,0 +1,1001 @@
+{
+  "generated_at": "2026-12-29T18:45:58+06:00",
+  "notes": [
+    "Neither laravel/rust-framework nor laravel/go-framework publishes GitHub Releases: GET /repos/{repo}/releases returns [] and the releases page says there are no releases. Versions come from git tags.",
+    "Rust release dates use the crates.io publish time. Go release dates use the annotated tag date.",
+    "CHANGELOG.md dates for v0.6.0 and v0.7.0 read 2026-12-26, while the tags and crates.io publish times are 2026-12-27 00:0x UTC. The timeline shows the tag or crates.io time.",
+    "CHANGELOG.md only has entries from v0.4.0 onward. Earlier summaries are based on commit subjects between tags and docs/upgrade.md.",
+    "highlights and breaking changes are original summaries written for DevPathshala, not copied changelog text."
+  ],
+  "counts": {
+    "laravel-rust": 13,
+    "laravel-go": 9
+  },
+  "releases": [
+    {
+      "framework": "laravel-rust",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "released_at": "2026-11-29T21:20:36.835334Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-11-29T18:21:58Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "7b05c7718dc8681c54c8c7a1b562ec90a71902c5",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 4927,
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": null,
+      "summary_basis": "git tag v0.1.0 commit history and crates.io",
+      "changes_verified": true,
+      "highlights_en": [
+        "First public beta of Laravel Rust, published to crates.io as the laravel-rust crate.",
+        "Full-stack basics in idiomatic Rust: routing, typed validation, models, queues, durable workflows, mail, broadcasting and Inertia.",
+        "Model search across the database, Meilisearch, Typesense and Turbopuffer engines, including semantic and hybrid search.",
+        "A local Reverb server for WebSocket development, schema dumps and migration squashing."
+      ],
+      "highlights_bn": [
+        "Laravel Rust-এর প্রথম public beta, crates.io-তে laravel-rust crate নামে প্রকাশিত।",
+        "Rust-এর নিজস্ব ধাঁচে full-stack ভিত্তি: routing, typed validation, model, queue, durable workflow, mail, broadcasting আর Inertia।",
+        "database, Meilisearch, Typesense আর Turbopuffer engine দিয়ে model search, সাথে semantic ও hybrid search।",
+        "WebSocket development-এর জন্য local Reverb server, schema dump আর migration squashing।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.1.0",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.1.0",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.1.0",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "released_at": "2026-11-30T22:13:04.983266Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-11-30T22:10:54Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "a5b03f73c191702507a8d6a2d418daedffc68310",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 4903,
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.1.0...v0.1.1",
+      "summary_basis": "commit subjects v0.1.0..v0.1.1",
+      "changes_verified": true,
+      "highlights_en": [
+        "Adds an upgrade guide to the repository.",
+        "Hardens validation against path, schema, coercion and query bypasses, and resolves nested validation fields through their objects.",
+        "Reads the Resend credential from RESEND_API_KEY and adds a GitHub Actions CI workflow."
+      ],
+      "highlights_bn": [
+        "repository-তে upgrade guide যোগ হয়েছে।",
+        "path, schema, coercion আর query দিয়ে validation bypass ঠেকানো হয়েছে, nested validation field এখন তার object ধরে খুঁজে পাওয়া যায়।",
+        "Resend credential এখন RESEND_API_KEY থেকে পড়ে, সাথে GitHub Actions CI workflow যোগ হয়েছে।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.1.1",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.1.1",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.1.1",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "released_at": "2026-12-01T13:56:42.172416Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-01T15:24:20Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "cf112683e37e1e39bbb0e5eaa1546671ab389b0c",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 9099,
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.1.1...v0.1.2",
+      "summary_basis": "commit subjects v0.1.1..v0.1.2",
+      "changes_verified": true,
+      "highlights_en": [
+        "Cuts per-request allocations and copies on the HTTP hot paths.",
+        "Adds #[transform(lowercase | uppercase)] for input struct fields.",
+        "Adds Slack OAuth helpers, task::map, and CSP nonces plus SRI for Vite assets."
+      ],
+      "highlights_bn": [
+        "HTTP hot path-এ প্রতি request-এ allocation আর copy কমানো হয়েছে।",
+        "input struct field-এর জন্য #[transform(lowercase | uppercase)] যোগ হয়েছে।",
+        "Slack OAuth helper, task::map, আর Vite asset-এর জন্য CSP nonce ও SRI যোগ হয়েছে।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.1.2",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.1.2",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.1.2",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.1.3",
+      "tag": "v0.1.3",
+      "released_at": "2026-12-01T19:54:15.860453Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-01T19:51:27Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "7837d40d8508957fd0e48a25d0087c851095fcc9",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 8789,
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.1.2...v0.1.3",
+      "summary_basis": "commit subjects v0.1.2..v0.1.3",
+      "changes_verified": true,
+      "highlights_en": [
+        "Bundles the Markdown guides inside the laravel-rust crate, so an app can read the guides for its installed version offline.",
+        "Documents the new starter agent skills in the development guide."
+      ],
+      "highlights_bn": [
+        "Markdown guide গুলো laravel-rust crate-এর ভেতরেই রাখা হয়েছে, তাই app তার installed version-এর guide offline-এ পড়তে পারে।",
+        "development guide-এ starter-এর নতুন agent skills নিয়ে documentation যোগ হয়েছে।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.1.3",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.1.3",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.1.3",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.1.4",
+      "tag": null,
+      "released_at": "2026-12-01T21:48:09.57785Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": null,
+      "git_tag_kind": null,
+      "commit_sha": null,
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 70614,
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": null,
+      "summary_basis": "crates.io version metadata only",
+      "changes_verified": false,
+      "highlights_en": [
+        "Published on crates.io on 1 Dec 2026. There is no matching v0.1.4 tag in the GitHub repository, and the changelog has no entry for it, so its exact changes cannot be confirmed from an official source."
+      ],
+      "highlights_bn": [
+        "1 Dec 2026-এ crates.io-তে প্রকাশিত। GitHub repository-তে এর সাথে মেলে এমন v0.1.4 tag নেই, changelog-এও এর কোনো entry নেই, তাই official source থেকে এর সঠিক পরিবর্তন নিশ্চিত করা যায়নি।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.1.4",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.1.4",
+        "github_tree": null,
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.1.5",
+      "tag": "v0.1.5",
+      "released_at": "2026-12-03T01:46:07.305592Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-03T01:40:35Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "8e5cd9b7918d1bc53e1bda85065f3d4a66903118",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 17514,
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.1.3...v0.1.5",
+      "summary_basis": "commit subjects v0.1.3..v0.1.5",
+      "changes_verified": true,
+      "highlights_en": [
+        "Optimizes the HTTP request hot path and removes unused tracing overhead.",
+        "Creates ULID columns as varchar(26) on PostgreSQL and accepts journal_mode, synchronous and busy_timeout in SQLite URLs.",
+        "Keeps model values intact when an update fails, and fails fast when a database connection is refused."
+      ],
+      "highlights_bn": [
+        "HTTP request hot path optimize করা হয়েছে আর অপ্রয়োজনীয় tracing overhead সরানো হয়েছে।",
+        "PostgreSQL-এ ULID column এখন varchar(26) হিসেবে তৈরি হয়, SQLite URL-এ journal_mode, synchronous আর busy_timeout দেওয়া যায়।",
+        "update ব্যর্থ হলে model-এর মান অক্ষত থাকে, database connection refuse হলে দ্রুত fail করে।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.1.5",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.1.5",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.1.5",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.1.6",
+      "tag": "v0.1.6",
+      "released_at": "2026-12-03T17:43:18.992171Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-03T17:38:24Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "7e1ad76a9cefbfe39f0fade31560c33253ab5c1b",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 9945,
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.1.5...v0.1.6",
+      "summary_basis": "commit subjects v0.1.5..v0.1.6",
+      "changes_verified": true,
+      "highlights_en": [
+        "Security hardening: with a wildcard or Laravel Cloud proxy setting, only the calling proxy is trusted, so a client's own X-Forwarded-For entries cannot choose its IP address.",
+        "Performance and robustness fixes for slowly sent request bodies and multipart uploads, and for long JSON keys in TrimStrings.",
+        "Relation fields implement Send and Sync, which reduces trait-checking work for models."
+      ],
+      "highlights_bn": [
+        "Security hardening: wildcard বা Laravel Cloud proxy setting-এ শুধু যে proxy request পাঠিয়েছে তাকেই trust করা হয়, তাই client-এর নিজের X-Forwarded-For entry দিয়ে তার IP ঠিক করা যায় না।",
+        "ধীরে পাঠানো request body ও multipart upload, আর TrimStrings-এ লম্বা JSON key নিয়ে performance ও robustness fix।",
+        "relation field এখন Send ও Sync implement করে, ফলে model-এর trait checking-এর কাজ কমে।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.1.6",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.1.6",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.1.6",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "released_at": "2026-12-04T00:20:35.354775Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-04T00:16:16Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "9d3d535fdf1b9b3a15ec7de65dffc001a37581f1",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 90996,
+      "has_changelog_entry": false,
+      "upgrade_guide_url": "https://github.com/laravel/rust-framework/blob/v0.2.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.1.6...v0.2.0",
+      "summary_basis": "commit subjects v0.1.6..v0.2.0 and docs/upgrade.md v0.2.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "Typed input decoding is reported as about 6x faster, with fewer repeated walks over JSON input.",
+        "Database connections are sticky by default, and first_or_create and update_or_create read from the writer.",
+        "Jobs are indexed on (queue, id) for ordered PostgreSQL queue polling, and the SES transport keeps the sender's display name."
+      ],
+      "highlights_bn": [
+        "typed input decoding প্রায় 6x দ্রুত বলে জানানো হয়েছে, JSON input বারবার ঘুরে দেখার কাজও কমেছে।",
+        "database connection এখন default-এ sticky, আর first_or_create ও update_or_create writer থেকে পড়ে।",
+        "PostgreSQL queue polling ক্রম ঠিক রাখতে job (queue, id) দিয়ে index করা হয়েছে, SES transport sender-এর display name ধরে রাখে।"
+      ],
+      "breaking_changes_en": [
+        "Declare laravel::db::migrations! at module level."
+      ],
+      "breaking_changes_bn": [
+        "laravel::db::migrations! এখন module level-এ declare করতে হবে।"
+      ],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.2.0",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.2.0",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.2.0",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "released_at": "2026-12-08T19:44:10.643266Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-08T19:39:28Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "e67594d1f2f941b69cd873c1f20aee96cce907c7",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 123318,
+      "has_changelog_entry": false,
+      "upgrade_guide_url": "https://github.com/laravel/rust-framework/blob/v0.3.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.2.0...v0.3.0",
+      "summary_basis": "commit subjects v0.2.0..v0.3.0 and docs/upgrade.md v0.3.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "Replaces sqlx with direct tokio-postgres, mysql_async and rusqlite drivers behind one unified database API.",
+        "CSRF token mismatches now return 403 with an X-CSRF-Error header instead of 419, and a fresh session ID is minted when the store has no entry.",
+        "The database queue driver uses SKIP LOCKED, and models select their columns by name so an added column does not break prepared statements."
+      ],
+      "highlights_bn": [
+        "sqlx সরিয়ে সরাসরি tokio-postgres, mysql_async আর rusqlite driver আনা হয়েছে, সব এক unified database API-এর নিচে।",
+        "CSRF token না মিললে এখন 419-এর বদলে X-CSRF-Error header সহ 403 ফেরত আসে, store-এ entry না থাকলে নতুন session ID তৈরি হয়।",
+        "database queue driver এখন SKIP LOCKED ব্যবহার করে, model নাম ধরে column select করে বলে নতুন column যোগ হলেও prepared statement ভাঙে না।"
+      ],
+      "breaking_changes_en": [
+        "CSRF token mismatches return 403 with TokenMismatch.",
+        "Unified database API and removal of laravel::db::sqlx."
+      ],
+      "breaking_changes_bn": [
+        "CSRF token না মিললে TokenMismatch সহ 403 আসে।",
+        "unified database API এসেছে এবং laravel::db::sqlx সরানো হয়েছে।"
+      ],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.3.0",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.3.0",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.3.0",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.4.0",
+      "tag": "v0.4.0",
+      "released_at": "2026-12-16T16:08:36.44019Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-16T16:02:32Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "4271251a0a4839c8698088f9e2f2137289a86450",
+      "changelog_date": "2026-12-16",
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 96317,
+      "has_changelog_entry": true,
+      "upgrade_guide_url": "https://github.com/laravel/rust-framework/blob/v0.4.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.3.0...v0.4.0",
+      "summary_basis": "CHANGELOG.md v0.4.0 and docs/upgrade.md v0.4.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "Unique jobs: #[job(unique)] ignores duplicate dispatches while a job is waiting or running.",
+        "Relationship queries can filter eager loads and keep or drop parents without matches, for example with_where, with_required and with_required_where.",
+        "Laravel Precognition lets Inertia validate fields while users fill out a form, and isolatable commands can skip a run when another instance holds the lock.",
+        "Authentication events, login throttling with auth.attempt(...).throttle(limit), and more guard composition options."
+      ],
+      "highlights_bn": [
+        "Unique job: কোনো job অপেক্ষায় বা চলমান থাকলে #[job(unique)] একই dispatch আবার নেয় না।",
+        "relationship query এখন eager load filter করতে পারে, আর মিল না থাকা parent রাখবে না বাদ দেবে তা ঠিক করতে পারে, যেমন with_where, with_required আর with_required_where।",
+        "Laravel Precognition দিয়ে user form পূরণ করার সময়ই Inertia field validate করতে পারে, isolatable command অন্য instance lock ধরে রাখলে run এড়িয়ে যেতে পারে।",
+        "authentication event, auth.attempt(...).throttle(limit) দিয়ে login throttling, আর guard একসাথে জোড়ার আরও উপায়।"
+      ],
+      "breaking_changes_en": [
+        "Validation rules take an array of choices.",
+        "Models now have a load_where method.",
+        "laravel::str::Ulid is a lowercase type of its own.",
+        "TypesenseEngine has an embedding_api_key field.",
+        "Scoped route bindings require a relationship.",
+        "RequestGuard::user takes &mut Request.",
+        "S3Disk has prefix, connect_timeout, and timeout fields."
+      ],
+      "breaking_changes_bn": [
+        "validation rule এখন পছন্দের তালিকা array হিসেবে নেয়।",
+        "model-এ এখন load_where method আছে।",
+        "laravel::str::Ulid এখন আলাদা lowercase type।",
+        "TypesenseEngine-এ embedding_api_key field যোগ হয়েছে।",
+        "scoped route binding-এ relationship লাগবে।",
+        "RequestGuard::user এখন &mut Request নেয়।",
+        "S3Disk-এ prefix, connect_timeout আর timeout field যোগ হয়েছে।"
+      ],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.4.0",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.4.0",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.4.0",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.5.0",
+      "tag": "v0.5.0",
+      "released_at": "2026-12-22T16:04:39.318418Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-22T16:00:00Z",
+      "git_tag_kind": "lightweight",
+      "commit_sha": "f4b1062234b5b20f3d4de43939b1aad4339fc5a7",
+      "changelog_date": "2026-12-22",
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 63197,
+      "has_changelog_entry": true,
+      "upgrade_guide_url": "https://github.com/laravel/rust-framework/blob/v0.5.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.4.0...v0.5.0",
+      "summary_basis": "CHANGELOG.md v0.5.0 and docs/upgrade.md v0.5.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "Built-in AI SDK behind the ai feature: agents with tools and structured output, streaming, images, audio, transcription, embeddings and classification.",
+        "Localization: JSON translation files such as lang/es.json, lang::get! and lang::choice!, translated validation messages, and APP_LOCALE / APP_FALLBACK_LOCALE.",
+        "Guest rate limits use the IPv6 /64 network, and lost database connections are detected sooner and retried once outside transactions and cursors."
+      ],
+      "highlights_bn": [
+        "ai feature চালু করলে built-in AI SDK পাওয়া যায়: tool ও structured output সহ agent, streaming, image, audio, transcription, embedding আর classification।",
+        "Localization: lang/es.json-এর মতো JSON translation file, lang::get! ও lang::choice!, validation message-এর অনুবাদ, আর APP_LOCALE / APP_FALLBACK_LOCALE।",
+        "guest rate limit এখন IPv6 /64 network ধরে হিসাব হয়, হারিয়ে যাওয়া database connection আগে ধরা পড়ে এবং transaction ও cursor-এর বাইরে একবার retry হয়।"
+      ],
+      "breaking_changes_en": [
+        "Dispatching a job returns an Option.",
+        "retry_on_lost_connection has been removed.",
+        "config::app::App has locale and fallback_locale fields."
+      ],
+      "breaking_changes_bn": [
+        "job dispatch করলে এখন Option ফেরত আসে।",
+        "retry_on_lost_connection সরানো হয়েছে।",
+        "config::app::App-এ locale ও fallback_locale field যোগ হয়েছে।"
+      ],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.5.0",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.5.0",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.5.0",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.6.0",
+      "tag": "v0.6.0",
+      "released_at": "2026-12-26T15:47:01.566625Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-26T15:47:17Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "90557bbd313caab511cdeb703aea88b7e91d4214",
+      "changelog_date": "2026-12-26",
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 5537,
+      "has_changelog_entry": true,
+      "upgrade_guide_url": "https://github.com/laravel/rust-framework/blob/v0.6.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.5.0...v0.6.0",
+      "summary_basis": "CHANGELOG.md v0.6.0 and docs/upgrade.md v0.6.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "API authentication with personal access tokens and scopes, or session cookies plus CSRF for your own frontend.",
+        "Two-factor authentication with authenticator apps, plus RequirePassword, logout_other_devices, and five login attempts per minute by default.",
+        "Database additions such as sorting by relationship aggregates, update_from, lock_only and PostgreSQL inet columns; delete_many for storage; retry settings for queued mail.",
+        "Laravel Cloud error monitoring can receive server errors and panics with stack traces."
+      ],
+      "highlights_bn": [
+        "API authentication: personal access token ও scope, অথবা নিজের frontend-এর জন্য session cookie আর CSRF।",
+        "authenticator app দিয়ে two-factor authentication, সাথে RequirePassword, logout_other_devices, আর default-এ প্রতি মিনিটে পাঁচবার login চেষ্টা।",
+        "database-এ নতুন সুবিধা যেমন relationship aggregate দিয়ে sort, update_from, lock_only আর PostgreSQL inet column; storage-এ delete_many; queued mail-এর retry setting।",
+        "Laravel Cloud error monitoring এখন stack trace সহ server error ও panic পেতে পারে।"
+      ],
+      "breaking_changes_en": [
+        "Some table names and route parameters have changed.",
+        "isolation_lock_expires_at is now isolated_for.",
+        "RelationCount is now RelationAggregate<u64>.",
+        "Configuration structs have new fields.",
+        "AI SDK types have new fields.",
+        "#[derive(Authenticatable)] uses two more names.",
+        "The distinct rule needs a list."
+      ],
+      "breaking_changes_bn": [
+        "কিছু default table নাম ও route parameter বদলেছে।",
+        "isolation_lock_expires_at এখন isolated_for।",
+        "RelationCount এখন RelationAggregate<u64>।",
+        "configuration struct-এ নতুন field যোগ হয়েছে।",
+        "AI SDK type-এ নতুন field যোগ হয়েছে।",
+        "#[derive(Authenticatable)] এখন আরও দুটি নাম ব্যবহার করে।",
+        "distinct rule-এ list দিতে হবে।"
+      ],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.6.0",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.6.0",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.6.0",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-rust",
+      "version": "0.7.0",
+      "tag": "v0.7.0",
+      "released_at": "2026-12-27T00:09:34.884285Z",
+      "released_at_source": "crates.io version created_at",
+      "git_tag_date": "2026-12-27T00:09:48Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "8336a86f239bbc495434dc3fb99fad769ae12743",
+      "changelog_date": "2026-12-26",
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": 25292,
+      "has_changelog_entry": true,
+      "upgrade_guide_url": "https://github.com/laravel/rust-framework/blob/v0.7.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/rust-framework/compare/v0.6.0...v0.7.0",
+      "summary_basis": "CHANGELOG.md v0.7.0 and docs/upgrade.md v0.7.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "ASSET_URL serves built Vite assets from a CDN, and SQS_REGION lets SQS queues live in a different AWS region.",
+        "The HTTP client uses HTTP/2 when the server supports it, and json_contains can use indexes on PostgreSQL and MySQL.",
+        "AI tools can return images and files, and agents can send PDFs, audio and other files to OpenAI-compatible providers.",
+        "workflow:recover waits until a run is 15 minutes overdue, and .env is loaded before the application is built."
+      ],
+      "highlights_bn": [
+        "ASSET_URL দিয়ে build করা Vite asset CDN থেকে serve করা যায়, আর SQS_REGION দিয়ে SQS queue অন্য AWS region-এ রাখা যায়।",
+        "server সমর্থন করলে HTTP client এখন HTTP/2 ব্যবহার করে, json_contains PostgreSQL ও MySQL-এ index কাজে লাগাতে পারে।",
+        "AI tool এখন image ও file ফেরত দিতে পারে, agent OpenAI-compatible provider-এ PDF, audio ও অন্য file পাঠাতে পারে।",
+        "workflow:recover কোনো run ১৫ মিনিট overdue না হওয়া পর্যন্ত অপেক্ষা করে, আর application তৈরির আগেই .env load হয়।"
+      ],
+      "breaking_changes_en": [
+        "config::app::App has a new field.",
+        "If your environment sets ASSET_URL, pages now load their assets from it."
+      ],
+      "breaking_changes_bn": [
+        "config::app::App-এ নতুন field যোগ হয়েছে।",
+        "environment-এ ASSET_URL সেট করা থাকলে page এখন সেখান থেকেই asset load করে।"
+      ],
+      "source_url": "https://crates.io/api/v1/crates/laravel-rust/0.7.0",
+      "links": {
+        "crates_io": "https://crates.io/crates/laravel-rust/0.7.0",
+        "github_tree": "https://github.com/laravel/rust-framework/tree/v0.7.0",
+        "changelog": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-go",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "released_at": "2026-12-02T17:51:30Z",
+      "released_at_source": "GitHub annotated tag tagger date",
+      "git_tag_date": "2026-12-02T17:51:30Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "22f1839520f9a505d0098d021414211e6f85369d",
+      "go_proxy_time": "2026-12-02T17:44:00Z",
+      "go_proxy_time_note": "proxy.golang.org reports the commit time, which is a few minutes before the tag time",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": null,
+      "downloads_note": "Go module download counts are not published by proxy.golang.org or pkg.go.dev",
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": null,
+      "summary_basis": "git tag v0.1.0 commit history",
+      "changes_verified": true,
+      "highlights_en": [
+        "First public beta of Laravel Go, module path go.laravel.com.",
+        "Full-stack Laravel conventions in idiomatic Go on net/http: routing, validation, models, queues, mail, workflows and testing helpers.",
+        "Search with the database, Meilisearch, Typesense and Turbopuffer engines, and a local Reverb server for WebSocket development."
+      ],
+      "highlights_bn": [
+        "Laravel Go-র প্রথম public beta, module path go.laravel.com।",
+        "net/http-এর ওপর Go-র নিজস্ব ধাঁচে Laravel-এর full-stack convention: routing, validation, model, queue, mail, workflow আর testing helper।",
+        "database, Meilisearch, Typesense আর Turbopuffer engine দিয়ে search, আর WebSocket development-এর জন্য local Reverb server।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://api.github.com/repos/laravel/go-framework/git/ref/tags/v0.1.0",
+      "links": {
+        "pkg_go_dev": "https://pkg.go.dev/go.laravel.com@v0.1.0",
+        "github_tree": "https://github.com/laravel/go-framework/tree/v0.1.0",
+        "changelog": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-go",
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "released_at": "2026-12-03T01:42:36Z",
+      "released_at_source": "GitHub annotated tag tagger date",
+      "git_tag_date": "2026-12-03T01:42:36Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "f4620ed7a36346886f0d6c09e8a3aaf1cf951538",
+      "go_proxy_time": "2026-12-03T00:11:04Z",
+      "go_proxy_time_note": "proxy.golang.org reports the commit time, which is a few minutes before the tag time",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": null,
+      "downloads_note": "Go module download counts are not published by proxy.golang.org or pkg.go.dev",
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": "https://github.com/laravel/go-framework/compare/v0.1.0...v0.1.1",
+      "summary_basis": "commit subjects v0.1.0..v0.1.1",
+      "changes_verified": true,
+      "highlights_en": [
+        "str.Plural and str.Singular now use go-pluralize.",
+        "Aggregate queries keep row locks, and plus signs in S3 public URLs are escaped."
+      ],
+      "highlights_bn": [
+        "str.Plural আর str.Singular এখন go-pluralize ব্যবহার করে।",
+        "aggregate query এখন row lock ধরে রাখে, S3 public URL-এ plus চিহ্ন escape করা হয়।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://api.github.com/repos/laravel/go-framework/git/ref/tags/v0.1.1",
+      "links": {
+        "pkg_go_dev": "https://pkg.go.dev/go.laravel.com@v0.1.1",
+        "github_tree": "https://github.com/laravel/go-framework/tree/v0.1.1",
+        "changelog": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-go",
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "released_at": "2026-12-03T17:38:15Z",
+      "released_at_source": "GitHub annotated tag tagger date",
+      "git_tag_date": "2026-12-03T17:38:15Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "4d230c68b903a855cb21dd2cd085a29c4304abf4",
+      "go_proxy_time": "2026-12-03T17:09:39Z",
+      "go_proxy_time_note": "proxy.golang.org reports the commit time, which is a few minutes before the tag time",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": null,
+      "downloads_note": "Go module download counts are not published by proxy.golang.org or pkg.go.dev",
+      "has_changelog_entry": false,
+      "upgrade_guide_url": null,
+      "compare_url": "https://github.com/laravel/go-framework/compare/v0.1.1...v0.1.2",
+      "summary_basis": "commit subjects v0.1.1..v0.1.2",
+      "changes_verified": true,
+      "highlights_en": [
+        "Cursor pages start at the cursor on PostgreSQL.",
+        "The migration lock is held inside a transaction, and model writes are read back from the writer.",
+        "Nested scopes keep outer WHERE conditions visible."
+      ],
+      "highlights_bn": [
+        "PostgreSQL-এ cursor page এখন cursor থেকেই শুরু হয়।",
+        "migration lock এখন transaction-এর ভেতরে ধরে রাখা হয়, model write-এর পর writer থেকেই আবার পড়া হয়।",
+        "nested scope-এ বাইরের WHERE condition আর হারায় না।"
+      ],
+      "breaking_changes_en": [],
+      "breaking_changes_bn": [],
+      "source_url": "https://api.github.com/repos/laravel/go-framework/git/ref/tags/v0.1.2",
+      "links": {
+        "pkg_go_dev": "https://pkg.go.dev/go.laravel.com@v0.1.2",
+        "github_tree": "https://github.com/laravel/go-framework/tree/v0.1.2",
+        "changelog": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-go",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "released_at": "2026-12-04T00:16:16Z",
+      "released_at_source": "GitHub annotated tag tagger date",
+      "git_tag_date": "2026-12-04T00:16:16Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "1e08ef38b3d1d36472d5587814714397d28b703c",
+      "go_proxy_time": "2026-12-04T00:09:48Z",
+      "go_proxy_time_note": "proxy.golang.org reports the commit time, which is a few minutes before the tag time",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": null,
+      "downloads_note": "Go module download counts are not published by proxy.golang.org or pkg.go.dev",
+      "has_changelog_entry": false,
+      "upgrade_guide_url": "https://github.com/laravel/go-framework/blob/v0.2.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/go-framework/compare/v0.1.2...v0.2.0",
+      "summary_basis": "commit subjects v0.1.2..v0.2.0 and docs/upgrade.md v0.2.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "Go API ergonomics improvements across auth, channels, cache, storage, db, redis and validation.",
+        "Named database connections are sticky by default (DB_STICKY defaults to true), and FirstOrCreate and UpdateOrCreate read from the writer.",
+        "With a \"*\" proxy setting only the calling proxy is trusted, and a nil pointer in Where compares with IS NULL."
+      ],
+      "highlights_bn": [
+        "auth, channel, cache, storage, db, redis আর validation জুড়ে Go API ব্যবহার করা সহজ করা হয়েছে।",
+        "named database connection এখন default-এ sticky (DB_STICKY-এর default true), FirstOrCreate ও UpdateOrCreate writer থেকে পড়ে।",
+        "proxy setting \"*\" হলে শুধু যে proxy request পাঠিয়েছে তাকেই trust করা হয়, Where-এ nil pointer এখন IS NULL দিয়ে তুলনা হয়।"
+      ],
+      "breaking_changes_en": [
+        "auth.Ability and auth.GuestAbility receive context.Context.",
+        "channel.Private and channel.Presence are typed to a user and reject guests automatically.",
+        "Lazy cache.Use, cache.Memo, cache.Lock, and cache.RestoreLock.",
+        "storage.Stat replaces Disk.Metadata, plus top-level storage.Build.",
+        "db.Writer returns context.Context.",
+        "redis.From returns the default client; redis.Manager replaces the registry getter."
+      ],
+      "breaking_changes_bn": [
+        "auth.Ability ও auth.GuestAbility এখন context.Context নেয়।",
+        "channel.Private ও channel.Presence এখন user type-এ বাঁধা এবং guest নিজে থেকেই বাতিল করে।",
+        "cache.Use, cache.Memo, cache.Lock ও cache.RestoreLock এখন lazy।",
+        "Disk.Metadata-এর জায়গায় storage.Stat, সাথে top-level storage.Build।",
+        "db.Writer এখন context.Context ফেরত দেয়।",
+        "redis.From এখন default client দেয়; registry getter-এর জায়গায় redis.Manager।"
+      ],
+      "source_url": "https://api.github.com/repos/laravel/go-framework/git/ref/tags/v0.2.0",
+      "links": {
+        "pkg_go_dev": "https://pkg.go.dev/go.laravel.com@v0.2.0",
+        "github_tree": "https://github.com/laravel/go-framework/tree/v0.2.0",
+        "changelog": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-go",
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "released_at": "2026-12-08T19:43:50Z",
+      "released_at_source": "GitHub annotated tag tagger date",
+      "git_tag_date": "2026-12-08T19:43:50Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "dd3169b0f6b76af4b5de96b4a7ca2f7c3ba928a8",
+      "go_proxy_time": "2026-12-08T19:37:16Z",
+      "go_proxy_time_note": "proxy.golang.org reports the commit time, which is a few minutes before the tag time",
+      "changelog_date": null,
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": null,
+      "downloads_note": "Go module download counts are not published by proxy.golang.org or pkg.go.dev",
+      "has_changelog_entry": false,
+      "upgrade_guide_url": "https://github.com/laravel/go-framework/blob/v0.3.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/go-framework/compare/v0.2.0...v0.3.0",
+      "summary_basis": "commit subjects v0.2.0..v0.3.0 and docs/upgrade.md v0.3.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "CSRF token mismatches return 403 with ErrCSRFTokenMismatch and an X-CSRF-Error header instead of 419.",
+        "Temporary signed URLs keep their query parameters and fragments, and pagination links keep URL fragments.",
+        "The database queue driver uses SKIP LOCKED, and model columns are selected by name instead of table.*."
+      ],
+      "highlights_bn": [
+        "CSRF token না মিললে 419-এর বদলে ErrCSRFTokenMismatch ও X-CSRF-Error header সহ 403 আসে।",
+        "temporary signed URL এখন query parameter ও fragment ধরে রাখে, pagination link-ও URL fragment রাখে।",
+        "database queue driver এখন SKIP LOCKED ব্যবহার করে, model table.* এর বদলে নাম ধরে column select করে।"
+      ],
+      "breaking_changes_en": [
+        "CSRF token mismatches return 403 with middleware.ErrCSRFTokenMismatch.",
+        "Maintenance mode has been removed.",
+        "Your user type implements auth.Authenticatable."
+      ],
+      "breaking_changes_bn": [
+        "CSRF token না মিললে middleware.ErrCSRFTokenMismatch সহ 403 আসে।",
+        "maintenance mode সরানো হয়েছে।",
+        "তোমার user type-কে auth.Authenticatable implement করতে হবে।"
+      ],
+      "source_url": "https://api.github.com/repos/laravel/go-framework/git/ref/tags/v0.3.0",
+      "links": {
+        "pkg_go_dev": "https://pkg.go.dev/go.laravel.com@v0.3.0",
+        "github_tree": "https://github.com/laravel/go-framework/tree/v0.3.0",
+        "changelog": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-go",
+      "version": "0.4.0",
+      "tag": "v0.4.0",
+      "released_at": "2026-12-16T15:53:47Z",
+      "released_at_source": "GitHub annotated tag tagger date",
+      "git_tag_date": "2026-12-16T15:53:47Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "1ba7bf639dea2990463fa07234d5fb8378c37027",
+      "go_proxy_time": "2026-12-16T15:47:00Z",
+      "go_proxy_time_note": "proxy.golang.org reports the commit time, which is a few minutes before the tag time",
+      "changelog_date": "2026-12-16",
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": null,
+      "downloads_note": "Go module download counts are not published by proxy.golang.org or pkg.go.dev",
+      "has_changelog_entry": true,
+      "upgrade_guide_url": "https://github.com/laravel/go-framework/blob/v0.4.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/go-framework/compare/v0.3.0...v0.4.0",
+      "summary_basis": "CHANGELOG.md v0.4.0 and docs/upgrade.md v0.4.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "Unique jobs through Unique: true in JobOptions, with UniqueID() for one job per record.",
+        "Relationship queries can filter eager loads and keep or drop parents without matches, for example WithWhere, WithRequired and WithRequiredWhere.",
+        "Laravel Precognition for live Inertia validation, isolatable commands, authentication events and auth.AttemptThrottled.",
+        "WhereContains searches text literally, and Latest() and Oldest() default to created_at."
+      ],
+      "highlights_bn": [
+        "JobOptions-এ Unique: true দিয়ে unique job, প্রতি record-এ একটি job রাখতে UniqueID()।",
+        "relationship query এখন eager load filter করতে পারে, আর মিল না থাকা parent রাখবে না বাদ দেবে তা ঠিক করতে পারে, যেমন WithWhere, WithRequired আর WithRequiredWhere।",
+        "live Inertia validation-এর জন্য Laravel Precognition, isolatable command, authentication event আর auth.AttemptThrottled।",
+        "WhereContains লেখা হুবহু খোঁজে, Latest() ও Oldest() default-এ created_at ধরে।"
+      ],
+      "breaking_changes_en": [
+        "Renamed relationship methods and functions.",
+        "Relationship names moved to the end of some calls.",
+        "Changes to attaching and detaching models.",
+        "Optional column, relationship, and route parameter names.",
+        "Optional environment defaults.",
+        "Renamed validation method.",
+        "Renamed request cleanup method."
+      ],
+      "breaking_changes_bn": [
+        "কিছু relationship method ও function-এর নাম বদলেছে।",
+        "কিছু call-এ relationship-এর নাম শেষে সরানো হয়েছে।",
+        "model attach ও detach করার নিয়মে পরিবর্তন।",
+        "column, relationship ও route parameter-এর নাম এখন optional।",
+        "environment helper-এর default এখন optional।",
+        "একটি validation method-এর নাম বদলেছে।",
+        "request cleanup method-এর নাম বদলেছে।"
+      ],
+      "source_url": "https://api.github.com/repos/laravel/go-framework/git/ref/tags/v0.4.0",
+      "links": {
+        "pkg_go_dev": "https://pkg.go.dev/go.laravel.com@v0.4.0",
+        "github_tree": "https://github.com/laravel/go-framework/tree/v0.4.0",
+        "changelog": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-go",
+      "version": "0.5.0",
+      "tag": "v0.5.0",
+      "released_at": "2026-12-22T15:53:36Z",
+      "released_at_source": "GitHub annotated tag tagger date",
+      "git_tag_date": "2026-12-22T15:53:36Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "3d3bdf82ab65f12043e4e67ca4ea929e4edaf9aa",
+      "go_proxy_time": "2026-12-22T15:41:27Z",
+      "go_proxy_time_note": "proxy.golang.org reports the commit time, which is a few minutes before the tag time",
+      "changelog_date": "2026-12-22",
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": null,
+      "downloads_note": "Go module download counts are not published by proxy.golang.org or pkg.go.dev",
+      "has_changelog_entry": true,
+      "upgrade_guide_url": "https://github.com/laravel/go-framework/blob/v0.5.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/go-framework/compare/v0.4.0...v0.5.0",
+      "summary_basis": "CHANGELOG.md v0.5.0 and docs/upgrade.md v0.5.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "Built-in AI SDK: generate and stream text, tools, embeddings, classification, images and audio.",
+        "Localization with JSON translation files, lang.Get and lang.Choice, per-visitor locales, and laravel lang:publish.",
+        "Guest rate limits use the IPv6 /64 network, and MySQL and MariaDB connections are pinged after more than one second idle; lost connections are retried once outside transactions."
+      ],
+      "highlights_bn": [
+        "built-in AI SDK: text তৈরি ও stream, tool, embedding, classification, image আর audio।",
+        "JSON translation file, lang.Get ও lang.Choice, প্রতিটি visitor-এর ভাষা, আর laravel lang:publish দিয়ে localization।",
+        "guest rate limit এখন IPv6 /64 network ধরে হিসাব হয়, MySQL ও MariaDB connection এক সেকেন্ডের বেশি idle থাকলে ping করা হয়; হারানো connection transaction-এর বাইরে একবার retry হয়।"
+      ],
+      "breaking_changes_en": [
+        "Mailables and notifications receive the context.",
+        "Input.Mismatches takes the context."
+      ],
+      "breaking_changes_bn": [
+        "Mailable ও notification এখন context পায়।",
+        "Input.Mismatches এখন context নেয়।"
+      ],
+      "source_url": "https://api.github.com/repos/laravel/go-framework/git/ref/tags/v0.5.0",
+      "links": {
+        "pkg_go_dev": "https://pkg.go.dev/go.laravel.com@v0.5.0",
+        "github_tree": "https://github.com/laravel/go-framework/tree/v0.5.0",
+        "changelog": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-go",
+      "version": "0.6.0",
+      "tag": "v0.6.0",
+      "released_at": "2026-12-26T15:39:17Z",
+      "released_at_source": "GitHub annotated tag tagger date",
+      "git_tag_date": "2026-12-26T15:39:17Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "2e540677e23e257bd77374fb23565e35ebdbedd1",
+      "go_proxy_time": "2026-12-26T15:38:46Z",
+      "go_proxy_time_note": "proxy.golang.org reports the commit time, which is a few minutes before the tag time",
+      "changelog_date": "2026-12-26",
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": null,
+      "downloads_note": "Go module download counts are not published by proxy.golang.org or pkg.go.dev",
+      "has_changelog_entry": true,
+      "upgrade_guide_url": "https://github.com/laravel/go-framework/blob/v0.6.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/go-framework/compare/v0.5.0...v0.6.0",
+      "summary_basis": "CHANGELOG.md v0.6.0 and docs/upgrade.md v0.6.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "API authentication with personal access tokens and scopes, or session cookies plus CSRF for your own frontend.",
+        "Two-factor authentication with authenticator apps, plus auth.RequirePassword, auth.LogoutOtherDevices, and five login attempts per minute by default.",
+        "OrderBySumDesc and similar relationship aggregate sorting, UpdateFrom, LockOnly, storage.DeleteMany and queued mail retry settings."
+      ],
+      "highlights_bn": [
+        "API authentication: personal access token ও scope, অথবা নিজের frontend-এর জন্য session cookie আর CSRF।",
+        "authenticator app দিয়ে two-factor authentication, সাথে auth.RequirePassword, auth.LogoutOtherDevices, আর default-এ প্রতি মিনিটে পাঁচবার login চেষ্টা।",
+        "OrderBySumDesc-এর মতো relationship aggregate দিয়ে sort, UpdateFrom, LockOnly, storage.DeleteMany আর queued mail-এর retry setting।"
+      ],
+      "breaking_changes_en": [
+        "Some table names and route parameters have changed.",
+        "Middleware.Proxies is now TrustedProxies.",
+        "Laravel rejects optional methods it can't call.",
+        "laravel.BuildServices stores pointers as they are.",
+        "Two structs can't be compared with ==."
+      ],
+      "breaking_changes_bn": [
+        "কিছু default table নাম ও route parameter বদলেছে।",
+        "Middleware.Proxies এখন TrustedProxies।",
+        "যে optional method কল করা যায় না, Laravel এখন সেটি বাতিল করে error দেয়।",
+        "laravel.BuildServices pointer যেমন আছে তেমনই রাখে।",
+        "দুটি struct আর == দিয়ে তুলনা করা যায় না।"
+      ],
+      "source_url": "https://api.github.com/repos/laravel/go-framework/git/ref/tags/v0.6.0",
+      "links": {
+        "pkg_go_dev": "https://pkg.go.dev/go.laravel.com@v0.6.0",
+        "github_tree": "https://github.com/laravel/go-framework/tree/v0.6.0",
+        "changelog": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "framework": "laravel-go",
+      "version": "0.7.0",
+      "tag": "v0.7.0",
+      "released_at": "2026-12-27T00:07:36Z",
+      "released_at_source": "GitHub annotated tag tagger date",
+      "git_tag_date": "2026-12-27T00:07:36Z",
+      "git_tag_kind": "annotated",
+      "commit_sha": "abde4b04071b30379c802b925b5c10726fc27865",
+      "go_proxy_time": "2026-12-27T00:02:42Z",
+      "go_proxy_time_note": "proxy.golang.org reports the commit time, which is a few minutes before the tag time",
+      "changelog_date": "2026-12-26",
+      "channel": "beta",
+      "yanked": false,
+      "downloads_at_snapshot": null,
+      "downloads_note": "Go module download counts are not published by proxy.golang.org or pkg.go.dev",
+      "has_changelog_entry": true,
+      "upgrade_guide_url": "https://github.com/laravel/go-framework/blob/v0.7.0/docs/upgrade.md",
+      "compare_url": "https://github.com/laravel/go-framework/compare/v0.6.0...v0.7.0",
+      "summary_basis": "CHANGELOG.md v0.7.0 and docs/upgrade.md v0.7.0",
+      "changes_verified": true,
+      "highlights_en": [
+        "ASSET_URL serves built Vite assets from a CDN, and SQS_REGION lets SQS queues live in a different AWS region.",
+        "WhereJSONContains can use indexes on PostgreSQL and MySQL, and user providers can return auth.ErrUserNotFound.",
+        "When a sub-agent's tool needs approval, the parent agent pauses and lists it with its own pending approvals.",
+        "Many database, view and AI SDK fixes, including exact numeric.Decimal calculations on MariaDB."
+      ],
+      "highlights_bn": [
+        "ASSET_URL দিয়ে build করা Vite asset CDN থেকে serve করা যায়, আর SQS_REGION দিয়ে SQS queue অন্য AWS region-এ রাখা যায়।",
+        "WhereJSONContains PostgreSQL ও MySQL-এ index কাজে লাগাতে পারে, user provider এখন auth.ErrUserNotFound ফেরত দিতে পারে।",
+        "sub-agent-এর কোনো tool-এ approval লাগলে parent agent থেমে যায় এবং সেটি নিজের pending approval-এর সাথে দেখায়।",
+        "database, view আর AI SDK-তে অনেক fix, যার মধ্যে MariaDB-তে numeric.Decimal-এর হিসাব এখন নির্ভুল।"
+      ],
+      "breaking_changes_en": [
+        "numeric.Decimal can't be compared with ==. Use Equal or Cmp.",
+        "Chain callbacks need a Catch method."
+      ],
+      "breaking_changes_bn": [
+        "numeric.Decimal আর == দিয়ে তুলনা করা যায় না। Equal বা Cmp ব্যবহার করো।",
+        "chain callback-এ Catch method লাগবে।"
+      ],
+      "source_url": "https://api.github.com/repos/laravel/go-framework/git/ref/tags/v0.7.0",
+      "links": {
+        "pkg_go_dev": "https://pkg.go.dev/go.laravel.com@v0.7.0",
+        "github_tree": "https://github.com/laravel/go-framework/tree/v0.7.0",
+        "changelog": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md"
+      },
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    }
+  ]
+}

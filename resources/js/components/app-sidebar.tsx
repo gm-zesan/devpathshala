@@ -2,13 +2,18 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     Activity,
     ArrowUpRight,
+    BarChart3,
     BookText,
+    Database,
     Eye,
     FolderTree,
+    GitBranch,
     LayoutDashboard,
     LayoutGrid,
     Lightbulb,
+    Link2,
     Mail,
+    Newspaper,
     RefreshCw,
     Send,
     Settings,
@@ -80,15 +85,29 @@ const adminSystemItems: SidebarNavItem[] = [
         href: '/admin/sync',
         icon: RefreshCw,
     },
+];
+
+const adminDataItems: SidebarNavItem[] = [
     {
-        title: 'Preview',
-        href: '/admin/preview',
-        icon: Eye,
+        title: 'Blog',
+        href: '/admin/blog',
+        matchPrefix: '/admin/blog',
+        icon: Newspaper,
     },
     {
-        title: 'Search Health',
-        href: '/admin/search-health',
-        icon: Activity,
+        title: 'Resources',
+        href: '/admin/resources',
+        icon: Link2,
+    },
+    {
+        title: 'Benchmarks',
+        href: '/admin/benchmarks',
+        icon: BarChart3,
+    },
+    {
+        title: 'Releases',
+        href: '/admin/releases',
+        icon: GitBranch,
     },
 ];
 
@@ -185,6 +204,7 @@ export function AppSidebar() {
                     <>
                         {renderGroup('OVERVIEW', adminOverviewItems)}
                         {renderGroup('CONTENT', adminContentItems)}
+                        {renderGroup('DATA PAGES', adminDataItems)}
                         {renderGroup('SYSTEM', adminSystemItems)}
                         <SidebarGroup className="px-2 pt-0 pb-1.5 group-data-[collapsible=icon]:px-1.5">
                             <SidebarMenu>

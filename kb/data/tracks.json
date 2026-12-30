@@ -17,12 +17,12 @@
       "description_en": "A complete Laravel Rust learning track for Laravel PHP developers: installation, routing, typed models, migrations, queues, and single-binary deployment.",
       "url": "/tracks/laravel-rust",
       "module_count": 12,
-      "lesson_count": 40,
-      "verified_lesson_count": 18,
+      "lesson_count": 66,
+      "verified_lesson_count": 44,
       "planned_lesson_count": 22,
-      "verified_content_files": 57,
-      "verified_article_files": 18,
-      "verified_quick_tip_files": 39,
+      "verified_content_files": 86,
+      "verified_article_files": 44,
+      "verified_quick_tip_files": 42,
       "framework_versions_verified": [
         "0.7.0"
       ]
@@ -36,13 +36,13 @@
       "description_bn": "Laravel PHP জানা ডেভেলপারদের জন্য Laravel Go শেখার বাংলা ট্র্যাক। কনটেন্ট ধাপে ধাপে যুক্ত হবে।",
       "description_en": "A practical Laravel Go curriculum track for PHP developers covering Go conventions, routing, models, queues, authentication, and single-binary deployment.",
       "url": "/tracks/laravel-go",
-      "module_count": 10,
-      "lesson_count": 18,
-      "verified_lesson_count": 14,
+      "module_count": 13,
+      "lesson_count": 46,
+      "verified_lesson_count": 42,
       "planned_lesson_count": 4,
-      "verified_content_files": 14,
-      "verified_article_files": 14,
-      "verified_quick_tip_files": 0,
+      "verified_content_files": 42,
+      "verified_article_files": 34,
+      "verified_quick_tip_files": 8,
       "framework_versions_verified": [
         "0.7.0"
       ]
@@ -57,8 +57,8 @@
       "description_en": "Side-by-side comparisons, benchmarks, ecosystem notes, and production Quick Tips across Laravel PHP, Laravel Rust, and Laravel Go.",
       "url": "/tracks/shared",
       "module_count": 5,
-      "lesson_count": 50,
-      "verified_lesson_count": 39,
+      "lesson_count": 53,
+      "verified_lesson_count": 42,
       "planned_lesson_count": 11,
       "verified_content_files": 0,
       "verified_article_files": 0,

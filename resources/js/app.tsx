@@ -46,7 +46,9 @@ void createInertiaApp({
         switch (true) {
             case name === 'welcome':
                 return null;
-            case name.startsWith('public/') || name.startsWith('errors/'):
+            case name.startsWith('public/') ||
+                name.startsWith('data/') ||
+                name.startsWith('errors/'):
                 return PublicLayout;
             case name.startsWith('admin/'):
                 return AdminLayout;

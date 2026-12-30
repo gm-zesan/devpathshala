@@ -69,7 +69,7 @@ export function PublicFooter() {
                         aria-label={t('footer.nav_aria')}
                         className="col-span-12 grid grid-cols-12 gap-x-6 gap-y-8 lg:col-span-7 lg:gap-x-8"
                     >
-                        <div className="col-span-6 sm:col-span-4">
+                        <div className="col-span-6 sm:col-span-3">
                             <h3 className="font-mono text-[11px] font-medium tracking-wider text-zinc-950 uppercase dark:text-white">
                                 {t('footer.tracks_col')}
                             </h3>
@@ -119,7 +119,7 @@ export function PublicFooter() {
                             </ul>
                         </div>
 
-                        <div className="col-span-6 sm:col-span-4">
+                        <div className="col-span-6 sm:col-span-3">
                             <h3 className="font-mono text-[11px] font-medium tracking-wider text-zinc-950 uppercase dark:text-white">
                                 {t('footer.docs_col')}
                             </h3>
@@ -167,11 +167,59 @@ export function PublicFooter() {
                             </ul>
                         </div>
 
-                        <div className="col-span-12 sm:col-span-4">
+                        <div className="col-span-6 sm:col-span-3">
+                            <h3 className="font-mono text-[11px] font-medium tracking-wider text-zinc-950 uppercase dark:text-white">
+                                {t('footer.ecosystem_col')}
+                            </h3>
+                            <ul className="mt-4 space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400">
+                                <li>
+                                    <Link
+                                        href={localeUrl('/benchmarks')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.benchmarks')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl('/stats')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.stats')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl('/releases')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.releases')}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={localeUrl('/resources')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.resources')}
+                                    </Link>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="col-span-6 sm:col-span-3">
                             <h3 className="font-mono text-[11px] font-medium tracking-wider text-zinc-950 uppercase dark:text-white">
                                 {t('footer.resources_col')}
                             </h3>
                             <ul className="mt-4 space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400">
+                                <li>
+                                    <Link
+                                        href={localeUrl('/blog')}
+                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+                                    >
+                                        {t('nav.blog')}
+                                    </Link>
+                                </li>
                                 <li>
                                     <Link
                                         href={localeUrl('/search')}

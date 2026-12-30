@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\Data\BlogEntryType;
 use App\Models\Article;
+use App\Models\NewsItem;
 use App\Models\Track;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
@@ -36,6 +38,73 @@ class SitemapController extends Controller
                     'priority' => '0.85',
                 ],
             ];
+
+            $dataPages = [
+                ['path' => '/benchmarks', 'priority' => '0.85'],
+                ['path' => '/stats', 'priority' => '0.85'],
+                ['path' => '/releases', 'priority' => '0.85'],
+                ['path' => '/blog', 'priority' => '0.85'],
+                ['path' => '/resources', 'priority' => '0.8'],
+            ];
+
+            foreach ($dataPages as $dp) {
+                $bnUrl = url($dp['path']);
+                $enUrl = url('/en'.$dp['path']);
+                $alternates = [
+                    'bn' => $bnUrl,
+                    'en' => $enUrl,
+                    'x-default' => $bnUrl,
+                ];
+                $urls[] = [
+                    'loc' => $bnUrl,
+                    'lastmod' => now()->toDateString(),
+                    'priority' => $dp['priority'],
+                    'alternates' => $alternates,
+                ];
+                $urls[] = [
+                    'loc' => $enUrl,
+                    'lastmod' => now()->toDateString(),
+                    'priority' => $dp['priority'],
+                    'alternates' => $alternates,
+                ];
+            }
+
+            $blogPosts = NewsItem::query()
+                ->published()
+                ->where('entry_type', BlogEntryType::Post->value)
+                ->orderByDesc('published_at')
+                ->get(['slug', 'body_html_bn', 'body_html_en', 'updated_at', 'published_at']);
+
+            foreach ($blogPosts as $post) {
+                $lastmod = ($post->updated_at ?? $post->published_at)->toDateString();
+                $postAlternates = [];
+                if ($post->hasLocale('bn')) {
+                    $postAlternates['bn'] = url("/blog/{$post->slug}");
+                }
+                if ($post->hasLocale('en')) {
+                    $postAlternates['en'] = url("/en/blog/{$post->slug}");
+                }
+                if ($postAlternates !== []) {
+                    $postAlternates['x-default'] = $postAlternates['bn'] ?? $postAlternates['en'];
+                }
+
+                if ($post->hasLocale('bn')) {
+                    $urls[] = [
+                        'loc' => url("/blog/{$post->slug}"),
+                        'lastmod' => $lastmod,
+                        'priority' => '0.8',
+                        'alternates' => $postAlternates,
+                    ];
+                }
+                if ($post->hasLocale('en')) {
+                    $urls[] = [
+                        'loc' => url("/en/blog/{$post->slug}"),
+                        'lastmod' => $lastmod,
+                        'priority' => '0.8',
+                        'alternates' => $postAlternates,
+                    ];
+                }
+            }
 
             $tracks = Track::query()->where('is_visible', true)->orderBy('sort_order')->get(['slug', 'updated_at']);
             foreach ($tracks as $track) {
@@ -77,7 +146,7 @@ class SitemapController extends Controller
 
             $lines = [
                 '<?xml version="1.0" encoding="UTF-8"?>',
-                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
             ];
 
             foreach ($urls as $entry) {
@@ -86,6 +155,10 @@ class SitemapController extends Controller
                 $lines[] = "    <loc>{$loc}</loc>";
                 $lines[] = "    <lastmod>{$entry['lastmod']}</lastmod>";
                 $lines[] = "    <priority>{$entry['priority']}</priority>";
+                foreach (($entry['alternates'] ?? []) as $hreflang => $href) {
+                    $escapedHref = htmlspecialchars($href, ENT_XML1 | ENT_COMPAT, 'UTF-8');
+                    $lines[] = "    <xhtml:link rel=\"alternate\" hreflang=\"{$hreflang}\" href=\"{$escapedHref}\" />";
+                }
                 $lines[] = '  </url>';
             }
 

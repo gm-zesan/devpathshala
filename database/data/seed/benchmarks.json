@@ -1,0 +1,1689 @@
+{
+  "generated_at": "2026-12-29T18:43:20+06:00",
+  "datasets": [
+    {
+      "slug": "rustlaravel-public-tests",
+      "name_en": "Public Laravel Rust, Laravel Go and Laravel PHP benchmark tests",
+      "name_bn": "Laravel Rust, Laravel Go আর Laravel PHP-র public benchmark test",
+      "origin": "attributed",
+      "attribution": {
+        "compiler": "rustlaravel.com",
+        "compiler_url": "https://rustlaravel.com/benchmarks/",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "required_credit_en": "Benchmark list compiled by rustlaravel.com, used under CC BY 4.0. Each number belongs to the author linked in its row.",
+        "required_credit_bn": "Benchmark তালিকা rustlaravel.com সংকলন করেছে, CC BY 4.0 license-এ ব্যবহৃত। প্রতিটি সংখ্যা ওই সারিতে link করা লেখকের।",
+        "changes_made_en": "DevPathshala re-checked each row against the original source, added Laravel Go throughput where the source reports it, added latency metrics from primary sources, and wrote its own notes.",
+        "changes_made_bn": "DevPathshala প্রতিটি সারি মূল source-এর সাথে মিলিয়েছে, source-এ থাকলে Laravel Go-র throughput যোগ করেছে, primary source থেকে latency metric যোগ করেছে, আর নিজের নোট লিখেছে।"
+      },
+      "compiler_updated_on": "2026-12-22",
+      "test_count": 16,
+      "source_url": "https://rustlaravel.com/benchmarks.json",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "devpathshala-own-runs",
+      "name_en": "DevPathshala benchmark runs",
+      "name_bn": "DevPathshala-র নিজস্ব benchmark run",
+      "origin": "own",
+      "attribution": null,
+      "test_count": 0,
+      "note": "Empty on purpose. Reserved for benchmark runs that DevPathshala performs and documents itself.",
+      "source_url": null,
+      "fetched_at": null
+    }
+  ],
+  "tests": [
+    {
+      "slug": "roberto-gallea-tax-code-app",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Laravel for Rust and Go, first look: the same app, measured against PHP",
+      "author": "Roberto Gallea",
+      "published_on": "2026-12-02",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://robertogallea.com/posts/development/laravel-for-rust-and-go-first-look",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 35.4,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": 23.81,
+      "machine": "Docker on an Intel Core Ultra 7 155H, the app limited to 1 CPU, oha on other cores",
+      "workload": "His own app, a Livewire page that calculates Italian tax codes, 10 connections, median of three 60-second runs",
+      "caveat_original_en": "The PHP pages carry twice the markup and read SQLite on every request, while Rust and Go keep the data in memory. Against tuned PHP-FPM the gap was about 40×. Laravel Go served 3,048 req/s.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 4531.0,
+          "unit": "req/s",
+          "display": "4,531 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-go",
+          "metric": "throughput",
+          "value": 3048.0,
+          "unit": "req/s",
+          "display": "3,048 req/s",
+          "go_value_basis": "reference caveat text; found in source page"
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 128.0,
+          "unit": "req/s",
+          "display": "128 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "4,531 and 128 req/s and Go 3,048 req/s found on the source page.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "michal-wolinski-tuned-php",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Laravel Rust vs Laravel Go vs Laravel PHP: same names, different guarantees",
+      "author": "Michał Woliński",
+      "published_on": "2026-12-05",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://wolinski.com/blog/laravel-rust-vs-laravel-go.html",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 33.5,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": 15.83,
+      "machine": "Docker on an AMD Ryzen 9 9955HX: the app pinned to 1 core, MySQL 8.4 and k6 on other cores",
+      "workload": "Laravel's own apps, 64 virtual users, median of three 60-second runs",
+      "caveat_original_en": "Every stack's settings were swept first, so this is tuned PHP. On 4 cores the gap was 32× (38,325 against 1,201). With Laravel's own PHP settings, 4 workers and no JIT, it was 39×. Laravel Go served 5,082 req/s on one core.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 10756.0,
+          "unit": "req/s",
+          "display": "10,756 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-go",
+          "metric": "throughput",
+          "value": 5082.0,
+          "unit": "req/s",
+          "display": "5,082 req/s",
+          "go_value_basis": "reference caveat text; found in source page"
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 321.0,
+          "unit": "req/s",
+          "display": "321 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, 8 workers, JIT on (the best of a sweep)"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "10,756 and 321 req/s and Go 5,082 req/s found on the source page.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "hyscaler-held-rates",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Laravel Rust: install guide and the 18x claim, tested",
+      "author": "Mohommed Motahir Alam (HyScaler)",
+      "published_on": "2026-12-10",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://hyscaler.com/insights/laravel-rust-install-guide/",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 25.6,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": null,
+      "machine": "A shared AMD Ryzen 9 9950X server, no Docker: the app on one hardware thread, MySQL 8.4 on four cores, k6 on six",
+      "workload": "Laravel's own apps, each rate held for 15 seconds, three runs per step",
+      "caveat_original_en": "A rate counts only if all three runs held it. Against PHP-FPM the gap was 32×. Laravel Rust 0.3.0 held 8,000 req/s on the same core.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 6400.0,
+          "unit": "req/s",
+          "display": "6,400 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 250.0,
+          "unit": "req/s",
+          "display": "250 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, 4 workers"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "6,400 and 250 req/s found on the source page.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "ai-heartland-one-core",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Laravel Rust: checking the 18x throughput claim against Laravel PHP on one machine (in Japanese)",
+      "author": "AI Heartland",
+      "published_on": "2026-12-02",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://ai-heartland.com/tool/laravel-rust/",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 23.7,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": null,
+      "machine": "One 4 vCPU, 15 GiB Ubuntu machine: the app pinned to one core, MySQL 8.0 to another, the load tool to the other two",
+      "workload": "Laravel's own apps, 64 connections held for 30 seconds, median of three runs",
+      "caveat_original_en": "MySQL ran on the same machine, so no request crossed a network, and the load was a fixed 64 connections, not a ramp. Rocket, a plain Rust framework, served 3,363 req/s and passed Laravel Rust here. More Octane workers did not help PHP: 8 workers reached 111 req/s.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 2596.0,
+          "unit": "req/s",
+          "display": "2,596 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 109.5,
+          "unit": "req/s",
+          "display": "109.5 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, 4 workers"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "2,596 and 109.5 req/s found on the source page.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "sulat-skeleton-app",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "A hands-on guide to Laravel Rust",
+      "author": "JP Caparas (Sulat)",
+      "published_on": "2026-12-02",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://news.sulat.com/2026/12/02/laravel-rust-guide/",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 22,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": null,
+      "machine": "One 4-core, 16 GB machine shared by the app, MySQL 8.0 and the load tool",
+      "workload": "His own skeleton app, a count query over 100 users, autocannon at 64 connections for 15 seconds",
+      "caveat_original_en": "One run per setting, against PHP-FPM rather than Octane, on two tiny routes. The same route on SQLite gave 45×, and a route that returns one line of JSON gave 71× on MySQL and 105× on SQLite. A real app spends more time in queries and templates, which narrows the gap.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 13503.0,
+          "unit": "req/s",
+          "display": "13,503 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 615.0,
+          "unit": "req/s",
+          "display": "615 req/s",
+          "runtime": "php-fpm",
+          "setup": "PHP-FPM with OPcache and the JIT, 8 workers"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "13,503 and 615 req/s found on the source page.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "fajar-hidayat-one-core-each",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Laravel PHP vs Laravel Go vs Laravel Rust, I ran Laravel's own benchmark on one core each",
+      "author": "Fajar Hidayat",
+      "published_on": "2026-12-04",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://dev.to/fajarhide/laravel-php-vs-laravel-go-vs-laravel-rust-i-ran-laravels-own-benchmark-on-one-core-each-3mf",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 21.2,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": 17.44,
+      "machine": "One 4-core VM: the app pinned to core 0, MySQL 8.4 to core 1, k6 to cores 2 and 3",
+      "workload": "Laravel's own apps and k6 script, ramp from 1 to 2,000 requests a second over 20 minutes",
+      "caveat_original_en": "Every response was sent uncompressed to keep the three even. Rust fell off at about 1,860 req/s, and he did not check whether the wall was the app or MySQL on its one core. One ramp run per framework. Laravel Go peaked at 1,500 req/s in the same run.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 1825.0,
+          "unit": "req/s",
+          "display": "1,825 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-go",
+          "metric": "throughput",
+          "value": 1500.0,
+          "unit": "req/s",
+          "display": "1,500 req/s",
+          "go_value_basis": "reference caveat text; found in source page"
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 86.0,
+          "unit": "req/s",
+          "display": "86 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, 4 workers"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "1,825 and 86 req/s and Go 1,500 req/s found on the source page.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "laravel-official-cloud-chirps",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Laravel Rust: 18× the throughput of Laravel PHP",
+      "author": "Laravel (Sam Rose)",
+      "published_on": "2026-12-01",
+      "is_official_laravel": true,
+      "is_vendor": false,
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 18.3,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": 13.34,
+      "machine": "Laravel Cloud, 1 vCPU and 4 GiB per app, MySQL 8.4",
+      "workload": "A read-only chirps API, k6 ramp from 1 to 2,000 requests a second over 20 minutes",
+      "caveat_original_en": "Laravel ran it on its own product. The score is the best 10-second window with no failed request.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 1774.0,
+          "unit": "req/s",
+          "display": "1,774 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-go",
+          "metric": "throughput",
+          "value": 1294.0,
+          "unit": "req/s",
+          "display": "1,294 req/s",
+          "go_value_basis": "Laravel blog table (best 10-second window)"
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 97.0,
+          "unit": "req/s",
+          "display": "97 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, 4 workers"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "Matches the Laravel blog table: Rust 1,774, Go 1,294, PHP 97 req/s.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "oritro-ahmed-rerun",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Laravel rewrite in Rust: the false premise and why PHP was never the problem",
+      "author": "Oritro Ahmed",
+      "published_on": "2026-12-03",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://ioritro.com/blog/2026-12-03-laravel-rewrite-in-rust-the-false-premise/",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 16.3,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": null,
+      "machine": "His own hardware, 1 vCPU and 4 GiB per app, MySQL 8.4 per app, k6 on a separate machine",
+      "workload": "Laravel's workload from the ihxnnxs repo, k6 ramp from 1 to 2,000 requests a second over 20 minutes",
+      "caveat_original_en": "Symfony on Swoole, still PHP, held 1,566 req/s and passed Rust. Skipping Eloquent models made the same Laravel PHP app 5.2× faster. Each setup ran once.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 976.0,
+          "unit": "req/s",
+          "display": "976 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 60.0,
+          "unit": "req/s",
+          "display": "60 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, Eloquent as shipped"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "976 and 60 req/s found on the source page. The page's later update gives different numbers for another run (Go 758, Rust 959), so keep the headline row tied to its own run.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "ihxnnxs-docker-chirps",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "laravel-symfony-benchmarking: Laravel PHP, Laravel Rust and Symfony on the original workload",
+      "author": "ihxnnxs",
+      "published_on": "2026-12-02",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://github.com/ihxnnxs/laravel-symfony-benchmarking",
+      "historical_source_url": "https://github.com/ihxnnxs/framework-benchmarks/blob/9207832/README.md",
+      "ratio_rust_vs_php": 14.5,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": null,
+      "machine": "Docker on a Ryzen 7 8845HS laptop, 1 vCPU per app",
+      "workload": "Laravel's own apps and k6 script",
+      "caveat_original_en": "With a JIT, toBase() and a SQL join, the same PHP app reached 1,061 req/s: Rust was then 1.9× ahead.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 1991.0,
+          "unit": "req/s",
+          "display": "1,991 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 137.0,
+          "unit": "req/s",
+          "display": "137 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, the original Eloquent code"
+        }
+      ],
+      "verification_status": "verified-historical",
+      "verification_note": "The linked repo now redirects to ihxnnxs/framework-benchmarks, whose current README shows newer results (Rust 1,784.4, Laravel PHP 136.8 req/s on 1 vCPU). The attributed 1,991.0 and 137.0 req/s are in the historical README at commit 9207832. Link the historical commit.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "hafiz-hetzner-rerun",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Laravel Rust vs Laravel PHP: I repeated the official benchmark on Hetzner",
+      "author": "Hafiz",
+      "published_on": "2026-12-02",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://dev.to/hafiz619/laravel-rust-vs-laravel-php-i-repeated-the-official-benchmark-on-hetzner-3ghe",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 11.9,
+      "ratio_is_minimum": true,
+      "ratio_go_vs_php": null,
+      "machine": "Hetzner, 1 dedicated vCPU and 4 GiB, MySQL on its own server",
+      "workload": "Laravel's own apps and k6 script, unchanged",
+      "caveat_original_en": "Rust hit the 2,000 req/s ceiling of the script, so its real limit is higher. On a €7 VPS the gap was 11.2×.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 1991.0,
+          "unit": "req/s",
+          "display": "1,991 req/s",
+          "is_lower_bound": true
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 167.0,
+          "unit": "req/s",
+          "display": "167 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, 4 workers"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "1,991 and 167 req/s found on the source page. Rust hit the 2,000 req/s ceiling of the script, so the ratio is a minimum.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "rapira-podman",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Laravel Rust vs PHP: is PHP the bottleneck?",
+      "author": "Rapira team",
+      "published_on": "2026-12-02",
+      "is_official_laravel": false,
+      "is_vendor": true,
+      "source_url": "https://rapira.rs/blog/laravel-rust-benchmark/",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 10.3,
+      "ratio_is_minimum": true,
+      "ratio_go_vs_php": null,
+      "machine": "Podman on a Ryzen 9 9950X3D, 1 CPU per container",
+      "workload": "Laravel's workload, with a 3-minute ramp to 2,000 requests a second",
+      "caveat_original_en": "Rapira sells a PHP runtime and benchmarked it in the same post. Rust hit the 2,000 ceiling here too.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 1944.0,
+          "unit": "req/s",
+          "display": "1,944 req/s",
+          "is_lower_bound": true
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 189.0,
+          "unit": "req/s",
+          "display": "189 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, 4 workers"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "1,944 and 189 req/s found on the source page. Rust hit the 2,000 req/s ceiling, so the ratio is a minimum. The publisher sells a PHP runtime.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "loic-faugeron-small-server",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Symfony PHP faster than Laravel Rust",
+      "author": "Loïc Faugeron",
+      "published_on": "2026-12-16",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://gnugat.github.io/2026/12/16/symfony-php-faster-than-laravel-rust.html",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 8.8,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": 6.37,
+      "machine": "The Arjay $12 server challenge: 1 vCPU and 2 GB of RAM, SQLite, no cache",
+      "workload": "A micro-blogging API with some writes; k6 users who pause between steps, held for 5 minutes",
+      "caveat_original_en": "Scores the most users each app can hold, so requests a second follow from the pauses. His tuned Symfony app passed Laravel Rust on ReactPHP (2,946 req/s) and Swoole (2,726). On his laptop the gap to Laravel PHP was 9.2×.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 2165.0,
+          "unit": "req/s",
+          "display": "2,165 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-go",
+          "metric": "throughput",
+          "value": 1567.0,
+          "unit": "req/s",
+          "display": "1,567 req/s",
+          "go_value_basis": "found in source page: Laravel Go 1,567 req/s"
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 246.0,
+          "unit": "req/s",
+          "display": "246 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, 4 workers"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "2,165 and 246 req/s and Go 1,567 req/s found on the source page.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "mochavin-azure-4vcpu",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "web-framework-bench: HTTP and PostgreSQL benchmark across 19 runtimes",
+      "author": "mochavin",
+      "published_on": "2026-12-03",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://github.com/mochavin/web-framework-bench",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 7.4,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": 7.05,
+      "machine": "Azure D4as v6, 4 vCPU, PostgreSQL 16",
+      "workload": "Mixed HTTP and database routes under k6",
+      "caveat_original_en": "The PHP figure is a reference line in the README, without its date or full row.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 5696.0,
+          "unit": "req/s",
+          "display": "5,696 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-go",
+          "metric": "throughput",
+          "value": 5433.0,
+          "unit": "req/s",
+          "display": "5,433 req/s",
+          "go_value_basis": "source README table"
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 771.0,
+          "unit": "req/s",
+          "display": "771 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, Laravel 12"
+        }
+      ],
+      "verification_status": "verified-with-caveat",
+      "verification_note": "Rust 5,696 and Go 5,433 req/s are table rows in the README. PHP 771 req/s is only a reference line ('Laravel PHP FrankenPHP 771 req/s') without its own date.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "punyapal-shah-crud-sqlite",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "Final benchmarks for Laravel PHP vs Go vs Rust",
+      "author": "Punyapal Shah",
+      "published_on": "2026-12-03",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 6.4,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": 4.69,
+      "machine": "WSL2 on an Intel i7-12700H laptop, SQLite in WAL mode",
+      "workload": "A CRUD app with 10 concurrent clients",
+      "caveat_original_en": "Every request wrote a session to SQLite, which takes one writer at a time. In his follow-up, cookie sessions took Rust from 808 to 3,437 req/s.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 869.0,
+          "unit": "req/s",
+          "display": "869 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-go",
+          "metric": "throughput",
+          "value": 633.0,
+          "unit": "req/s",
+          "display": "633 req/s",
+          "go_value_basis": "source image table"
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 135.0,
+          "unit": "req/s",
+          "display": "135 req/s",
+          "runtime": "php-fpm",
+          "setup": "PHP-FPM with OPcache"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "The linked commit shows results as an image: PHP 135, Go 633, Rust 869 req/s, WSL2, SQLite WAL, 10 concurrent clients.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "emmpaul-m3-pro-mini-twitter",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "laravel-php-vs-rust-vs-go: the same API in Laravel PHP, Laravel Go and Laravel Rust",
+      "author": "emmpaul",
+      "published_on": "2026-12-02",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 5.2,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": 4.69,
+      "machine": "One Apple M3 Pro, PostgreSQL 19, k6 on the same machine",
+      "workload": "A mini Twitter API, read scenario, up to 500 virtual users",
+      "caveat_original_en": "App, database and load tool shared one laptop, so these compare the apps, not their capacity.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 15541.0,
+          "unit": "req/s",
+          "display": "15,541 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-go",
+          "metric": "throughput",
+          "value": 13893.0,
+          "unit": "req/s",
+          "display": "13,893 req/s",
+          "go_value_basis": "source README (read scenario)"
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 2965.0,
+          "unit": "req/s",
+          "display": "2,965 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP, 20 workers"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "README: read scenario Rust 15,541, Go 13,893, PHP 2,965 req/s.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    },
+    {
+      "slug": "rebin-m5-pro-products",
+      "dataset": "rustlaravel-public-tests",
+      "title_original": "The end of an era? I benchmarked Laravel Rust against PHP",
+      "author": "rebin",
+      "published_on": "2026-12-02",
+      "is_official_laravel": false,
+      "is_vendor": false,
+      "source_url": "https://dev.to/rebinma/the-end-of-an-era-i-benchmarked-laravel-rust-against-php-217c",
+      "historical_source_url": null,
+      "ratio_rust_vs_php": 5.1,
+      "ratio_is_minimum": false,
+      "ratio_go_vs_php": null,
+      "machine": "One Apple M5 Pro, MySQL 8.4, oha on the same machine",
+      "workload": "GET 20 products from a 10,000-row table, 50 connections",
+      "caveat_original_en": "On a tiny JSON route the gap was 6.1×; on an insert it was 1.9×, or 2.7× with a bigger database pool.",
+      "results": [
+        {
+          "stack": "laravel-rust",
+          "metric": "throughput",
+          "value": 29936.0,
+          "unit": "req/s",
+          "display": "29,936 req/s",
+          "is_lower_bound": false
+        },
+        {
+          "stack": "laravel-php",
+          "metric": "throughput",
+          "value": 5837.0,
+          "unit": "req/s",
+          "display": "5,837 req/s",
+          "runtime": "octane-frankenphp",
+          "setup": "Octane on FrankenPHP"
+        }
+      ],
+      "verification_status": "verified",
+      "verification_note": "29,936 and 5,837 req/s found on the source page.",
+      "source_checked_at": "2026-12-29T18:44:27+06:00",
+      "fetched_at": "2026-12-29T18:43:20+06:00"
+    }
+  ],
+  "extra_metrics": [
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-rust",
+      "metric": "throughput",
+      "value": 1774,
+      "unit": "req/s",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-rust",
+      "metric": "latency_p50",
+      "value": 65,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-rust",
+      "metric": "latency_p95",
+      "value": 112,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-rust",
+      "metric": "latency_p99",
+      "value": 137,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-rust",
+      "metric": "memory_peak",
+      "value": 179,
+      "unit": "MB",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-go",
+      "metric": "throughput",
+      "value": 1294,
+      "unit": "req/s",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-go",
+      "metric": "latency_p50",
+      "value": 120,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-go",
+      "metric": "latency_p95",
+      "value": 220,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-go",
+      "metric": "latency_p99",
+      "value": 299,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-go",
+      "metric": "memory_peak",
+      "value": 380,
+      "unit": "MB",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-php",
+      "metric": "throughput",
+      "value": 97,
+      "unit": "req/s",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-php",
+      "metric": "latency_p50",
+      "value": 1995,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-php",
+      "metric": "latency_p95",
+      "value": 2634,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-php",
+      "metric": "latency_p99",
+      "value": 2707,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "peak-window",
+      "stack": "laravel-php",
+      "metric": "memory_peak",
+      "value": 481,
+      "unit": "MB",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-go",
+      "metric": "latency_p50",
+      "value": 58,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-go",
+      "metric": "latency_p95",
+      "value": 96,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-go",
+      "metric": "latency_p99",
+      "value": 100,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-go",
+      "metric": "cpu",
+      "value": 7.2,
+      "unit": "%",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-go",
+      "metric": "memory_peak",
+      "value": 180,
+      "unit": "MB",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-rust",
+      "metric": "latency_p50",
+      "value": 62,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-rust",
+      "metric": "latency_p95",
+      "value": 93,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-rust",
+      "metric": "latency_p99",
+      "value": 117,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-rust",
+      "metric": "cpu",
+      "value": 4.2,
+      "unit": "%",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-rust",
+      "metric": "memory_peak",
+      "value": 16,
+      "unit": "MB",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-php",
+      "metric": "latency_p50",
+      "value": 78,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-php",
+      "metric": "latency_p95",
+      "value": 111,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-php",
+      "metric": "latency_p99",
+      "value": 127,
+      "unit": "ms",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-php",
+      "metric": "cpu",
+      "value": 52.4,
+      "unit": "%",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "laravel-official-cloud-chirps",
+      "scenario": "steady-50-rps",
+      "stack": "laravel-php",
+      "metric": "memory_peak",
+      "value": 134,
+      "unit": "MB",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-php",
+      "metric": "latency_p50",
+      "value": 72.18,
+      "unit": "ms",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-php",
+      "metric": "latency_p95",
+      "value": 88.06,
+      "unit": "ms",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-php",
+      "metric": "latency_p99",
+      "value": 95.79,
+      "unit": "ms",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-php",
+      "metric": "throughput",
+      "value": 135,
+      "unit": "req/s",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-php",
+      "metric": "memory_idle",
+      "value": 237.5,
+      "unit": "MiB",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-php",
+      "metric": "memory_peak",
+      "value": 249.4,
+      "unit": "MiB",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-go",
+      "metric": "latency_p50",
+      "value": 4.18,
+      "unit": "ms",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-go",
+      "metric": "latency_p95",
+      "value": 57.51,
+      "unit": "ms",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-go",
+      "metric": "latency_p99",
+      "value": 112.03,
+      "unit": "ms",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-go",
+      "metric": "throughput",
+      "value": 633,
+      "unit": "req/s",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-go",
+      "metric": "memory_idle",
+      "value": 38.5,
+      "unit": "MiB",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-go",
+      "metric": "memory_peak",
+      "value": 87.1,
+      "unit": "MiB",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-rust",
+      "metric": "latency_p50",
+      "value": 2.32,
+      "unit": "ms",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-rust",
+      "metric": "latency_p95",
+      "value": 57.24,
+      "unit": "ms",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-rust",
+      "metric": "latency_p99",
+      "value": 133.04,
+      "unit": "ms",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-rust",
+      "metric": "throughput",
+      "value": 869,
+      "unit": "req/s",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-rust",
+      "metric": "memory_idle",
+      "value": 56.0,
+      "unit": "MiB",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "punyapal-shah-crud-sqlite",
+      "scenario": "crud",
+      "stack": "laravel-rust",
+      "metric": "memory_peak",
+      "value": 130.1,
+      "unit": "MiB",
+      "source_url": "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "read",
+      "stack": "laravel-php",
+      "metric": "throughput",
+      "value": 2965,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "read",
+      "stack": "laravel-php",
+      "metric": "latency_p50",
+      "value": 61.1,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "read",
+      "stack": "laravel-php",
+      "metric": "latency_p99",
+      "value": 217.2,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "read",
+      "stack": "laravel-go",
+      "metric": "throughput",
+      "value": 13893,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "read",
+      "stack": "laravel-go",
+      "metric": "latency_p50",
+      "value": 9.8,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "read",
+      "stack": "laravel-go",
+      "metric": "latency_p99",
+      "value": 85.0,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "read",
+      "stack": "laravel-rust",
+      "metric": "throughput",
+      "value": 15541,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "read",
+      "stack": "laravel-rust",
+      "metric": "latency_p50",
+      "value": 11.0,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "read",
+      "stack": "laravel-rust",
+      "metric": "latency_p99",
+      "value": 45.7,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "mixed",
+      "stack": "laravel-php",
+      "metric": "throughput",
+      "value": 2992,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "mixed",
+      "stack": "laravel-php",
+      "metric": "latency_p50",
+      "value": 61.1,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "mixed",
+      "stack": "laravel-php",
+      "metric": "latency_p99",
+      "value": 226.1,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "mixed",
+      "stack": "laravel-go",
+      "metric": "throughput",
+      "value": 11352,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "mixed",
+      "stack": "laravel-go",
+      "metric": "latency_p50",
+      "value": 11.2,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "mixed",
+      "stack": "laravel-go",
+      "metric": "latency_p99",
+      "value": 111.5,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "mixed",
+      "stack": "laravel-rust",
+      "metric": "throughput",
+      "value": 12090,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "mixed",
+      "stack": "laravel-rust",
+      "metric": "latency_p50",
+      "value": 13.7,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "mixed",
+      "stack": "laravel-rust",
+      "metric": "latency_p99",
+      "value": 60.1,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "health",
+      "stack": "laravel-php",
+      "metric": "throughput",
+      "value": 12200,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "health",
+      "stack": "laravel-go",
+      "metric": "throughput",
+      "value": 88032,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "health",
+      "stack": "laravel-rust",
+      "metric": "throughput",
+      "value": 98026,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "browse",
+      "stack": "laravel-php",
+      "metric": "throughput",
+      "value": 3419,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "browse",
+      "stack": "laravel-php",
+      "metric": "latency_p50",
+      "value": 52.5,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "browse",
+      "stack": "laravel-php",
+      "metric": "latency_p99",
+      "value": 188.7,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "browse",
+      "stack": "laravel-go",
+      "metric": "throughput",
+      "value": 15464,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "browse",
+      "stack": "laravel-go",
+      "metric": "latency_p50",
+      "value": 5.8,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "browse",
+      "stack": "laravel-go",
+      "metric": "latency_p99",
+      "value": 106.7,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "browse",
+      "stack": "laravel-rust",
+      "metric": "throughput",
+      "value": 15091,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "browse",
+      "stack": "laravel-rust",
+      "metric": "latency_p50",
+      "value": 7.5,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "browse",
+      "stack": "laravel-rust",
+      "metric": "latency_p99",
+      "value": 75.9,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "checkout",
+      "stack": "laravel-php",
+      "metric": "throughput",
+      "value": 1121,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "checkout",
+      "stack": "laravel-php",
+      "metric": "latency_p50",
+      "value": 168.8,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "checkout",
+      "stack": "laravel-php",
+      "metric": "latency_p99",
+      "value": 684.4,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "checkout",
+      "stack": "laravel-go",
+      "metric": "throughput",
+      "value": 3037,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "checkout",
+      "stack": "laravel-go",
+      "metric": "latency_p50",
+      "value": 52.7,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "checkout",
+      "stack": "laravel-go",
+      "metric": "latency_p99",
+      "value": 313.5,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "checkout",
+      "stack": "laravel-rust",
+      "metric": "throughput",
+      "value": 3271,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "checkout",
+      "stack": "laravel-rust",
+      "metric": "latency_p50",
+      "value": 56.3,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "checkout",
+      "stack": "laravel-rust",
+      "metric": "latency_p99",
+      "value": 208.2,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "hot",
+      "stack": "laravel-php",
+      "metric": "throughput",
+      "value": 676,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "hot",
+      "stack": "laravel-php",
+      "metric": "latency_p50",
+      "value": 279.0,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "hot",
+      "stack": "laravel-php",
+      "metric": "latency_p99",
+      "value": 831.6,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "hot",
+      "stack": "laravel-go",
+      "metric": "throughput",
+      "value": 1337,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "hot",
+      "stack": "laravel-go",
+      "metric": "latency_p50",
+      "value": 120.2,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "hot",
+      "stack": "laravel-go",
+      "metric": "latency_p99",
+      "value": 696.0,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "hot",
+      "stack": "laravel-rust",
+      "metric": "throughput",
+      "value": 1413,
+      "unit": "req/s",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "hot",
+      "stack": "laravel-rust",
+      "metric": "latency_p50",
+      "value": 121.0,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "emmpaul-m3-pro-mini-twitter",
+      "scenario": "hot",
+      "stack": "laravel-rust",
+      "metric": "latency_p99",
+      "value": 521.0,
+      "unit": "ms",
+      "source_url": "https://github.com/emmpaul/laravel-php-vs-rust-vs-go"
+    },
+    {
+      "test": "mochavin-azure-4vcpu",
+      "scenario": "mixed-http-db",
+      "stack": "laravel-go",
+      "metric": "throughput",
+      "value": 5433,
+      "unit": "req/s",
+      "source_url": "https://github.com/mochavin/web-framework-bench"
+    },
+    {
+      "test": "mochavin-azure-4vcpu",
+      "scenario": "mixed-http-db",
+      "stack": "laravel-go",
+      "metric": "latency_avg",
+      "value": 163.9,
+      "unit": "ms",
+      "source_url": "https://github.com/mochavin/web-framework-bench"
+    },
+    {
+      "test": "mochavin-azure-4vcpu",
+      "scenario": "mixed-http-db",
+      "stack": "laravel-go",
+      "metric": "latency_p95",
+      "value": 337.3,
+      "unit": "ms",
+      "source_url": "https://github.com/mochavin/web-framework-bench"
+    },
+    {
+      "test": "mochavin-azure-4vcpu",
+      "scenario": "mixed-http-db",
+      "stack": "laravel-rust",
+      "metric": "throughput",
+      "value": 5696,
+      "unit": "req/s",
+      "source_url": "https://github.com/mochavin/web-framework-bench"
+    },
+    {
+      "test": "mochavin-azure-4vcpu",
+      "scenario": "mixed-http-db",
+      "stack": "laravel-rust",
+      "metric": "latency_avg",
+      "value": 156.0,
+      "unit": "ms",
+      "source_url": "https://github.com/mochavin/web-framework-bench"
+    },
+    {
+      "test": "mochavin-azure-4vcpu",
+      "scenario": "mixed-http-db",
+      "stack": "laravel-rust",
+      "metric": "latency_p95",
+      "value": 400.9,
+      "unit": "ms",
+      "source_url": "https://github.com/mochavin/web-framework-bench"
+    },
+    {
+      "test": "mochavin-azure-4vcpu",
+      "scenario": "mixed-http-db",
+      "stack": "laravel-php",
+      "metric": "throughput",
+      "value": 771,
+      "unit": "req/s",
+      "source_url": "https://github.com/mochavin/web-framework-bench"
+    }
+  ],
+  "extra_metrics_sources": {
+    "https://laravel.com/blog/laravel-rust-benchmark": {
+      "fetched_at": "2026-12-29T18:44:14+06:00",
+      "what": "Peak-window RPS, p50, p95, p99, RAM; steady 50 RPS p50, p95, p99, CPU, RAM"
+    },
+    "https://dev-null.sh/@MrPunyapal/commits/01a23af5-d794-7c62-927c-8f4c6735928b": {
+      "fetched_at": "2026-12-29T18:44:57+06:00",
+      "what": "Median, p95, p99, throughput, idle and peak RAM from the attached image"
+    },
+    "https://github.com/emmpaul/laravel-php-vs-rust-vs-go": {
+      "fetched_at": "2026-12-29T18:44:48+06:00",
+      "what": "Per-scenario throughput and p50/p99 from README chart descriptions"
+    },
+    "https://github.com/mochavin/web-framework-bench": {
+      "fetched_at": "2026-12-29T18:44:48+06:00",
+      "what": "Throughput, average and p95 latency for Laravel Go and Laravel Rust"
+    }
+  }
+}

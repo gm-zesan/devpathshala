@@ -1,0 +1,301 @@
+{
+  "generated_at": "2026-12-29T18:43:22+06:00",
+  "note": "Official sources only: Laravel blog posts and official version publications (crates.io for Laravel Rust, GitHub tags for Laravel Go). Neither framework publishes GitHub Releases. Summaries are original.",
+  "count": 12,
+  "items": [
+    {
+      "slug": "laravel-rust-0-7-0",
+      "kind": "release",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "framework": "laravel-rust",
+      "version": "0.7.0",
+      "published_at": "2026-12-27T00:09:34.884285Z",
+      "source_name": "crates.io: laravel-rust",
+      "source_url": "https://crates.io/crates/laravel-rust/0.7.0",
+      "title_en": "Laravel Rust 0.7.0 is the latest release",
+      "title_bn": "Laravel Rust 0.7.0 এখন সর্বশেষ release",
+      "summary_en": "Version 0.7.0 adds ASSET_URL for serving Vite assets from a CDN, SQS_REGION for queues in another AWS region, and HTTP/2 support in the HTTP client, plus many database and AI SDK fixes.",
+      "summary_bn": "0.7.0 version-এ CDN থেকে Vite asset serve করতে ASSET_URL, অন্য AWS region-এর queue-এর জন্য SQS_REGION, আর HTTP client-এ HTTP/2 সমর্থন এসেছে, সাথে database ও AI SDK-তে অনেক fix।",
+      "tags": [
+        "release",
+        "laravel-rust",
+        "v0.7.0"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "slug": "laravel-go-0-7-0",
+      "kind": "release",
+      "tracks": [
+        "laravel-go"
+      ],
+      "framework": "laravel-go",
+      "version": "0.7.0",
+      "published_at": "2026-12-27T00:07:36Z",
+      "source_name": "GitHub tags: laravel/go-framework",
+      "source_url": "https://github.com/laravel/go-framework/tree/v0.7.0",
+      "title_en": "Laravel Go 0.7.0 is the latest release",
+      "title_bn": "Laravel Go 0.7.0 এখন সর্বশেষ release",
+      "summary_en": "Laravel Go 0.7.0 adds ASSET_URL and SQS_REGION, lets user providers return auth.ErrUserNotFound, and improves sub-agent tool approvals. numeric.Decimal can no longer be compared with ==.",
+      "summary_bn": "Laravel Go 0.7.0-এ ASSET_URL আর SQS_REGION এসেছে, user provider এখন auth.ErrUserNotFound ফেরত দিতে পারে, আর sub-agent-এর tool approval উন্নত হয়েছে। numeric.Decimal আর == দিয়ে তুলনা করা যায় না।",
+      "tags": [
+        "release",
+        "laravel-go",
+        "v0.7.0"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "slug": "laravel-rust-0-6-0",
+      "kind": "release",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "framework": "laravel-rust",
+      "version": "0.6.0",
+      "published_at": "2026-12-26T15:47:01.566625Z",
+      "source_name": "crates.io: laravel-rust",
+      "source_url": "https://crates.io/crates/laravel-rust/0.6.0",
+      "title_en": "Laravel Rust 0.6.0 adds API tokens and two-factor authentication",
+      "title_bn": "Laravel Rust 0.6.0-এ এলো API token আর two-factor authentication",
+      "summary_en": "Version 0.6.0 adds personal access tokens with scopes, session-based API access for your own frontend, and two-factor authentication with authenticator apps. Login attempts are throttled by default, and some default table names changed.",
+      "summary_bn": "0.6.0 version-এ scope সহ personal access token, নিজের frontend-এর জন্য session-ভিত্তিক API access, আর authenticator app দিয়ে two-factor authentication এসেছে। login চেষ্টা এখন default-এ throttle হয়, আর কিছু default table নাম বদলেছে।",
+      "tags": [
+        "release",
+        "laravel-rust",
+        "v0.6.0",
+        "authentication"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "slug": "laravel-go-0-6-0",
+      "kind": "release",
+      "tracks": [
+        "laravel-go"
+      ],
+      "framework": "laravel-go",
+      "version": "0.6.0",
+      "published_at": "2026-12-26T15:39:17Z",
+      "source_name": "GitHub tags: laravel/go-framework",
+      "source_url": "https://github.com/laravel/go-framework/tree/v0.6.0",
+      "title_en": "Laravel Go 0.6.0 adds API tokens and two-factor authentication",
+      "title_bn": "Laravel Go 0.6.0-এ এলো API token আর two-factor authentication",
+      "summary_en": "Laravel Go 0.6.0 adds personal access tokens, two-factor authentication and password confirmation. Middleware.Proxies is now TrustedProxies, and some default table names changed.",
+      "summary_bn": "Laravel Go 0.6.0-এ personal access token, two-factor authentication আর password confirmation এসেছে। Middleware.Proxies এখন TrustedProxies, আর কিছু default table নাম বদলেছে।",
+      "tags": [
+        "release",
+        "laravel-go",
+        "v0.6.0",
+        "authentication"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "slug": "laravel-rust-0-5-0",
+      "kind": "release",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "framework": "laravel-rust",
+      "version": "0.5.0",
+      "published_at": "2026-12-22T16:04:39.318418Z",
+      "source_name": "crates.io: laravel-rust",
+      "source_url": "https://crates.io/crates/laravel-rust/0.5.0",
+      "title_en": "Laravel Rust 0.5.0 adds the AI SDK and localization",
+      "title_bn": "Laravel Rust 0.5.0-এ এলো AI SDK আর localization",
+      "summary_en": "Version 0.5.0 adds a built-in AI SDK behind the ai feature and JSON-based localization. Job dispatch now returns an Option, and retry_on_lost_connection was removed because lost connections are retried automatically.",
+      "summary_bn": "0.5.0 version-এ ai feature-এর পেছনে built-in AI SDK আর JSON-ভিত্তিক localization এসেছে। job dispatch এখন Option ফেরত দেয়, আর হারানো connection নিজে থেকেই retry হওয়ায় retry_on_lost_connection সরানো হয়েছে।",
+      "tags": [
+        "release",
+        "laravel-rust",
+        "v0.5.0",
+        "ai-sdk",
+        "localization"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "slug": "laravel-go-0-5-0",
+      "kind": "release",
+      "tracks": [
+        "laravel-go"
+      ],
+      "framework": "laravel-go",
+      "version": "0.5.0",
+      "published_at": "2026-12-22T15:53:36Z",
+      "source_name": "GitHub tags: laravel/go-framework",
+      "source_url": "https://github.com/laravel/go-framework/tree/v0.5.0",
+      "title_en": "Laravel Go 0.5.0 adds the AI SDK and localization",
+      "title_bn": "Laravel Go 0.5.0-এ এলো AI SDK আর localization",
+      "summary_en": "Laravel Go 0.5.0 adds built-in AI features and localization with lang.Get and lang.Choice. Mailables and notifications now receive a context, so apps upgrading from 0.4 need small signature changes.",
+      "summary_bn": "Laravel Go 0.5.0-এ built-in AI সুবিধা আর lang.Get ও lang.Choice দিয়ে localization এসেছে। Mailable ও notification এখন context পায়, তাই 0.4 থেকে upgrade করলে signature-এ ছোট পরিবর্তন লাগবে।",
+      "tags": [
+        "release",
+        "laravel-go",
+        "v0.5.0",
+        "ai-sdk",
+        "localization"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "slug": "laravel-rust-0-4-0",
+      "kind": "release",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "framework": "laravel-rust",
+      "version": "0.4.0",
+      "published_at": "2026-12-16T16:08:36.44019Z",
+      "source_name": "crates.io: laravel-rust",
+      "source_url": "https://crates.io/crates/laravel-rust/0.4.0",
+      "title_en": "Laravel Rust 0.4.0 adds unique jobs and filtered eager loads",
+      "title_bn": "Laravel Rust 0.4.0-এ এলো unique job আর filtered eager load",
+      "summary_en": "Laravel Rust 0.4.0 brings #[job(unique)], eager loads that can filter related rows, Precognition for Inertia forms, and authentication events. Validation choice rules now take arrays, and Ulid values are lowercase.",
+      "summary_bn": "Laravel Rust 0.4.0-এ এসেছে #[job(unique)], related row filter করা eager load, Inertia form-এর জন্য Precognition, আর authentication event। validation-এর choice rule এখন array নেয়, আর Ulid মান এখন lowercase।",
+      "tags": [
+        "release",
+        "laravel-rust",
+        "v0.4.0"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "slug": "laravel-go-0-4-0",
+      "kind": "release",
+      "tracks": [
+        "laravel-go"
+      ],
+      "framework": "laravel-go",
+      "version": "0.4.0",
+      "published_at": "2026-12-16T15:53:47Z",
+      "source_name": "GitHub tags: laravel/go-framework",
+      "source_url": "https://github.com/laravel/go-framework/tree/v0.4.0",
+      "title_en": "Laravel Go 0.4.0 adds unique jobs and filtered eager loads",
+      "title_bn": "Laravel Go 0.4.0-এ এলো unique job আর filtered eager load",
+      "summary_en": "Laravel Go 0.4.0 brings unique jobs, relationship queries that filter eager loads, live form validation with Precognition, and isolatable commands. Several relationship methods were renamed, so check the upgrade guide first.",
+      "summary_bn": "Laravel Go 0.4.0-এ এসেছে unique job, eager load filter করা relationship query, Precognition দিয়ে live form validation, আর isolatable command। কিছু relationship method-এর নাম বদলেছে, তাই আগে upgrade guide দেখে নাও।",
+      "tags": [
+        "release",
+        "laravel-go",
+        "v0.4.0"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "slug": "introducing-laravel-go",
+      "kind": "announcement",
+      "tracks": [
+        "laravel-go"
+      ],
+      "framework": "laravel-go",
+      "version": "0.1.0",
+      "published_at": "2026-12-02T18:08:00Z",
+      "source_name": "Laravel Blog",
+      "source_url": "https://laravel.com/blog/introducing-laravel-for-go",
+      "title_en": "Laravel releases the first beta of Laravel Go",
+      "title_bn": "Laravel প্রকাশ করল Laravel Go-র প্রথম beta",
+      "summary_en": "One day after Laravel Rust, Taylor Otwell announced the Laravel Go beta: Laravel conventions in idiomatic Go, built directly on net/http and goroutines. The post highlights fast compile times and lower disk use compared with Rust.",
+      "summary_bn": "Laravel Rust-এর একদিন পর Taylor Otwell Laravel Go beta ঘোষণা করেছেন: net/http আর goroutine-এর ওপর সরাসরি বানানো, Go-র নিজস্ব ধাঁচে Laravel convention। post-টিতে Rust-এর তুলনায় দ্রুত compile আর কম disk ব্যবহারের কথা বলা হয়েছে।",
+      "tags": [
+        "launch",
+        "beta",
+        "laravel-go"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:43:22+06:00"
+    },
+    {
+      "slug": "letter-to-the-laravel-community",
+      "kind": "announcement",
+      "tracks": [
+        "shared"
+      ],
+      "framework": null,
+      "version": null,
+      "published_at": "2026-12-01T18:35:00Z",
+      "source_name": "Laravel Blog",
+      "source_url": "https://laravel.com/blog/a-letter-to-the-laravel-community",
+      "title_en": "Taylor Otwell explains why he built Laravel Rust",
+      "title_bn": "Taylor Otwell ব্যাখ্যা করলেন কেন তিনি Laravel Rust বানিয়েছেন",
+      "summary_en": "In an open letter, Taylor Otwell describes Laravel as a philosophy rather than a single language, and explains why AI-assisted development led him to bring that philosophy to Rust.",
+      "summary_bn": "একটি খোলা চিঠিতে Taylor Otwell Laravel-কে একটি ভাষা নয়, বরং একটি দর্শন হিসেবে বর্ণনা করেছেন, আর ব্যাখ্যা করেছেন কেন AI-এর সাহায্যে development তাঁকে সেই দর্শন Rust-এ নিয়ে যেতে উৎসাহিত করেছে।",
+      "tags": [
+        "community",
+        "opinion",
+        "laravel-rust"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:43:22+06:00"
+    },
+    {
+      "slug": "introducing-laravel-rust",
+      "kind": "announcement",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "framework": "laravel-rust",
+      "version": "0.1.0",
+      "published_at": "2026-12-01T18:15:30Z",
+      "source_name": "Laravel Blog",
+      "source_url": "https://laravel.com/blog/introducing-laravel-for-rust",
+      "title_en": "Laravel releases the first beta of Laravel Rust",
+      "title_bn": "Laravel প্রকাশ করল Laravel Rust-এর প্রথম beta",
+      "summary_en": "Taylor Otwell announced the first beta of Laravel Rust: Laravel's full-stack conventions rewritten in idiomatic Rust on Axum and Tokio, with routing, typed validation, models, queues, durable workflows, mail, broadcasting and Inertia. New apps ship with agent skills for coding agents.",
+      "summary_bn": "Taylor Otwell Laravel Rust-এর প্রথম beta ঘোষণা করেছেন: Axum আর Tokio-র ওপর Rust-এর নিজস্ব ধাঁচে লেখা Laravel-এর full-stack convention, সাথে routing, typed validation, model, queue, durable workflow, mail, broadcasting আর Inertia। নতুন app-এ coding agent-এর জন্য agent skills থাকে।",
+      "tags": [
+        "launch",
+        "beta",
+        "laravel-rust"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:43:22+06:00"
+    },
+    {
+      "slug": "laravel-rust-benchmark-post",
+      "kind": "benchmark",
+      "tracks": [
+        "shared"
+      ],
+      "framework": null,
+      "version": null,
+      "published_at": "2026-12-01T18:14:40Z",
+      "source_name": "Laravel Blog",
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark",
+      "title_en": "Laravel publishes its own Laravel Rust benchmark",
+      "title_bn": "Laravel প্রকাশ করল নিজস্ব Laravel Rust benchmark",
+      "summary_en": "Sam Rose ran the same small chirps API in seven frameworks on Laravel Cloud. In the best 10-second window with no failed request, Laravel Rust served 1,774 req/s, Laravel Go 1,294 and Laravel PHP on Octane 97. The post was updated on 3 Dec 2026 to add Laravel Go.",
+      "summary_bn": "Sam Rose Laravel Cloud-এ একই ছোট chirps API সাতটি framework-এ চালিয়েছেন। কোনো failed request ছাড়া সেরা ১০ সেকেন্ডের window-তে Laravel Rust দিয়েছে 1,774 req/s, Laravel Go 1,294 আর Octane-এ Laravel PHP 97। Laravel Go যোগ করতে post-টি 3 Dec 2026-এ হালনাগাদ করা হয়।",
+      "tags": [
+        "benchmark",
+        "performance",
+        "laravel-cloud"
+      ],
+      "status": "published",
+      "is_official_source": true,
+      "fetched_at": "2026-12-29T18:43:22+06:00"
+    }
+  ]
+}

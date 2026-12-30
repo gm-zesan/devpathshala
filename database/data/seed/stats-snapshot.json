@@ -1,0 +1,591 @@
+{
+  "snapshot_at": "2026-12-29T18:45:58+06:00",
+  "snapshot_timezone_note": "fetched_at values are Asia/Dhaka (+06:00). crates.io daily buckets are UTC days.",
+  "github_repos": [
+    {
+      "full_name": "laravel/rust",
+      "framework": "laravel-rust",
+      "role": "starter",
+      "html_url": "https://github.com/laravel/rust",
+      "description": "Laravel Rust is a full-stack web framework for ambitious applications.",
+      "stars": 3990,
+      "forks": 206,
+      "open_issues_and_prs": 6,
+      "open_issues": 5,
+      "open_pull_requests": 1,
+      "watchers_subscribers": 44,
+      "contributors": 27,
+      "default_branch": "0.x",
+      "license": "MIT",
+      "created_at": "2026-10-05T12:48:56Z",
+      "pushed_at": "2026-12-27T14:45:21Z",
+      "source_url": "https://api.github.com/repos/laravel/rust",
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "full_name": "laravel/rust-framework",
+      "framework": "laravel-rust",
+      "role": "framework",
+      "html_url": "https://github.com/laravel/rust-framework",
+      "description": "Laravel is a web application framework for building ambitious applications. This is the framework implementation in Rust.",
+      "stars": 1461,
+      "forks": 321,
+      "open_issues_and_prs": 35,
+      "open_issues": 14,
+      "open_pull_requests": 21,
+      "watchers_subscribers": 17,
+      "contributors": 78,
+      "default_branch": "0.x",
+      "license": "MIT",
+      "created_at": "2026-10-05T12:48:53Z",
+      "pushed_at": "2026-12-28T17:10:32Z",
+      "source_url": "https://api.github.com/repos/laravel/rust-framework",
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "full_name": "laravel/go",
+      "framework": "laravel-go",
+      "role": "starter",
+      "html_url": "https://github.com/laravel/go",
+      "description": "Laravel Go is a full-stack web framework for ambitious applications.",
+      "stars": 2673,
+      "forks": 99,
+      "open_issues_and_prs": 4,
+      "open_issues": 3,
+      "open_pull_requests": 1,
+      "watchers_subscribers": 28,
+      "contributors": 12,
+      "default_branch": "0.x",
+      "license": "MIT",
+      "created_at": "2026-11-10T00:28:49Z",
+      "pushed_at": "2026-12-27T02:41:41Z",
+      "source_url": "https://api.github.com/repos/laravel/go",
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    },
+    {
+      "full_name": "laravel/go-framework",
+      "framework": "laravel-go",
+      "role": "framework",
+      "html_url": "https://github.com/laravel/go-framework",
+      "description": "Laravel Go is a web application framework for building ambitious applications.",
+      "stars": 886,
+      "forks": 188,
+      "open_issues_and_prs": 39,
+      "open_issues": 21,
+      "open_pull_requests": 18,
+      "watchers_subscribers": 6,
+      "contributors": 34,
+      "default_branch": "0.x",
+      "license": "MIT",
+      "created_at": "2026-11-10T00:29:21Z",
+      "pushed_at": "2026-12-28T17:03:27Z",
+      "source_url": "https://api.github.com/repos/laravel/go-framework",
+      "fetched_at": "2026-12-29T18:45:58+06:00"
+    }
+  ],
+  "crates_io": {
+    "crate": "laravel-rust",
+    "total_downloads": 532254,
+    "recent_downloads_90_days": 532254,
+    "sum_of_version_downloads": 530448,
+    "sum_of_daily_downloads": 532256,
+    "versions_published": 13,
+    "newest_version": "0.7.0",
+    "first_published_at": "2026-11-29T21:20:36.835334Z",
+    "last_full_utc_day": {
+      "date": "2026-12-28",
+      "downloads": 24501,
+      "partial_day": false
+    },
+    "previous_full_utc_day": {
+      "date": "2026-12-27",
+      "downloads": 27639,
+      "partial_day": false
+    },
+    "busiest_full_utc_day": {
+      "date": "2026-12-27",
+      "downloads": 27639,
+      "partial_day": false
+    },
+    "daily_downloads": [
+      {
+        "date": "2026-11-29",
+        "downloads": 286,
+        "partial_day": false
+      },
+      {
+        "date": "2026-11-30",
+        "downloads": 2300,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-01",
+        "downloads": 5911,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-02",
+        "downloads": 20079,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-03",
+        "downloads": 22302,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-04",
+        "downloads": 21429,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-05",
+        "downloads": 15557,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-06",
+        "downloads": 16369,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-07",
+        "downloads": 16440,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-08",
+        "downloads": 17790,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-09",
+        "downloads": 20055,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-10",
+        "downloads": 17471,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-11",
+        "downloads": 13679,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-12",
+        "downloads": 13874,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-13",
+        "downloads": 13032,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-14",
+        "downloads": 15315,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-15",
+        "downloads": 13605,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-16",
+        "downloads": 17412,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-17",
+        "downloads": 21039,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-18",
+        "downloads": 18945,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-19",
+        "downloads": 14642,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-20",
+        "downloads": 15086,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-21",
+        "downloads": 17752,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-22",
+        "downloads": 23738,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-23",
+        "downloads": 26319,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-24",
+        "downloads": 25517,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-25",
+        "downloads": 22256,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-26",
+        "downloads": 21455,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-27",
+        "downloads": 27639,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-28",
+        "downloads": 24501,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-29",
+        "downloads": 10461,
+        "partial_day": true
+      }
+    ],
+    "version_downloads": [
+      {
+        "version": "0.7.0",
+        "published_at": "2026-12-27T00:09:34.884285Z",
+        "downloads": 25292,
+        "yanked": false
+      },
+      {
+        "version": "0.6.0",
+        "published_at": "2026-12-26T15:47:01.566625Z",
+        "downloads": 5537,
+        "yanked": false
+      },
+      {
+        "version": "0.5.0",
+        "published_at": "2026-12-22T16:04:39.318418Z",
+        "downloads": 63197,
+        "yanked": false
+      },
+      {
+        "version": "0.4.0",
+        "published_at": "2026-12-16T16:08:36.44019Z",
+        "downloads": 96317,
+        "yanked": false
+      },
+      {
+        "version": "0.3.0",
+        "published_at": "2026-12-08T19:44:10.643266Z",
+        "downloads": 123318,
+        "yanked": false
+      },
+      {
+        "version": "0.2.0",
+        "published_at": "2026-12-04T00:20:35.354775Z",
+        "downloads": 90996,
+        "yanked": false
+      },
+      {
+        "version": "0.1.6",
+        "published_at": "2026-12-03T17:43:18.992171Z",
+        "downloads": 9945,
+        "yanked": false
+      },
+      {
+        "version": "0.1.5",
+        "published_at": "2026-12-03T01:46:07.305592Z",
+        "downloads": 17514,
+        "yanked": false
+      },
+      {
+        "version": "0.1.4",
+        "published_at": "2026-12-01T21:48:09.57785Z",
+        "downloads": 70614,
+        "yanked": false
+      },
+      {
+        "version": "0.1.3",
+        "published_at": "2026-12-01T19:54:15.860453Z",
+        "downloads": 8789,
+        "yanked": false
+      },
+      {
+        "version": "0.1.2",
+        "published_at": "2026-12-01T13:56:42.172416Z",
+        "downloads": 9099,
+        "yanked": false
+      },
+      {
+        "version": "0.1.1",
+        "published_at": "2026-11-30T22:13:04.983266Z",
+        "downloads": 4903,
+        "yanked": false
+      },
+      {
+        "version": "0.1.0",
+        "published_at": "2026-11-29T21:20:36.835334Z",
+        "downloads": 4927,
+        "yanked": false
+      }
+    ],
+    "counting_note": "crates.io counts every download, including CI and mirrors. The crate total, the sum of version downloads and the sum of daily downloads can differ slightly because crates.io updates them at different times.",
+    "source_url": "https://crates.io/api/v1/crates/laravel-rust",
+    "downloads_source_url": "https://crates.io/api/v1/crates/laravel-rust/downloads",
+    "fetched_at": "2026-12-29T18:45:58+06:00"
+  },
+  "go_module": {
+    "module": "go.laravel.com",
+    "latest_version": "v0.7.0",
+    "versions_published": 9,
+    "download_count": null,
+    "download_count_note": "Neither proxy.golang.org nor pkg.go.dev publishes module download counts, so DevPathshala does not show Go downloads.",
+    "pkg_go_dev_imported_by_modules": 504,
+    "pkg_go_dev_imported_by_note": "Read from the public pkg.go.dev module page HTML ('Imported by: N modules'). There is no documented JSON API for this number, so treat it as best effort and keep the last good value if parsing fails.",
+    "source_url": "https://proxy.golang.org/go.laravel.com/@latest",
+    "imported_by_source_url": "https://pkg.go.dev/go.laravel.com",
+    "fetched_at": "2026-12-29T18:45:58+06:00"
+  },
+  "history": {
+    "available_from_official_apis": [
+      "crates.io daily downloads per UTC day (laravel-rust)"
+    ],
+    "not_available_from_official_apis": [
+      "Historical GitHub star counts. GitHub does not expose a star history through the REST API without authentication-heavy stargazer timestamps, so DevPathshala builds star history from its own daily snapshots starting on the first refresh."
+    ],
+    "seed_history_rows": [
+      {
+        "date": "2026-11-29",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 286,
+        "partial_day": false
+      },
+      {
+        "date": "2026-11-30",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 2300,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-01",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 5911,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-02",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 20079,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-03",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 22302,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-04",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 21429,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-05",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 15557,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-06",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 16369,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-07",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 16440,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-08",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 17790,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-09",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 20055,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-10",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 17471,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-11",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 13679,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-12",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 13874,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-13",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 13032,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-14",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 15315,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-15",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 13605,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-16",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 17412,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-17",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 21039,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-18",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 18945,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-19",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 14642,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-20",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 15086,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-21",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 17752,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-22",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 23738,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-23",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 26319,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-24",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 25517,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-25",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 22256,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-26",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 21455,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-27",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 27639,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-28",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 24501,
+        "partial_day": false
+      },
+      {
+        "date": "2026-12-29",
+        "metric": "crates_daily_downloads",
+        "subject": "laravel-rust",
+        "value": 10461,
+        "partial_day": true
+      }
+    ]
+  }
+}

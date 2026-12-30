@@ -1,0 +1,601 @@
+{
+  "generated_at": "2026-12-29T18:50:52+06:00",
+  "note": "Official links only. Every URL was requested with a browser User-Agent and returned HTTP 200 (crates.io returns 404 to non-browser user agents).",
+  "count": 33,
+  "resources": [
+    {
+      "slug": "laravel-rust-home",
+      "category": "documentation",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://laravel.com/rust",
+      "title_en": "Laravel Rust home",
+      "title_bn": "Laravel Rust-এর হোমপেইজ",
+      "description_en": "The official landing page for Laravel Rust on laravel.com.",
+      "description_bn": "laravel.com-এ Laravel Rust-এর official landing page।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 1,
+      "source_url": "https://laravel.com/rust",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-rust-docs",
+      "category": "documentation",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://laravel.com/rust/docs",
+      "title_en": "Laravel Rust documentation",
+      "title_bn": "Laravel Rust documentation",
+      "description_en": "The official reference, from installation to testing. Start here when a guide on DevPathshala leaves a question open.",
+      "description_bn": "installation থেকে testing পর্যন্ত official reference। DevPathshala-র কোনো guide পড়ে প্রশ্ন থেকে গেলে এখান থেকে মিলিয়ে নাও।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 2,
+      "source_url": "https://laravel.com/rust/docs",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-rust-installation",
+      "category": "documentation",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://laravel.com/rust/docs/installation",
+      "title_en": "Laravel Rust installation",
+      "title_bn": "Laravel Rust installation",
+      "description_en": "How to install the Laravel CLI and create a Rust app with laravel new.",
+      "description_bn": "Laravel CLI install করে laravel new দিয়ে Rust app বানানোর official ধাপ।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 3,
+      "source_url": "https://laravel.com/rust/docs/installation",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-rust-upgrading",
+      "category": "documentation",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://laravel.com/rust/docs/upgrading",
+      "title_en": "Upgrading Laravel Rust",
+      "title_bn": "Laravel Rust upgrade করা",
+      "description_en": "How upgrades work between minor versions while the framework is below 1.0.",
+      "description_bn": "1.0-এর আগে minor version থেকে পরের version-এ upgrade কীভাবে কাজ করে।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 4,
+      "source_url": "https://laravel.com/rust/docs/upgrading",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-go-home",
+      "category": "documentation",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://laravel.com/go",
+      "title_en": "Laravel Go home",
+      "title_bn": "Laravel Go-র হোমপেইজ",
+      "description_en": "The official landing page for Laravel Go on laravel.com.",
+      "description_bn": "laravel.com-এ Laravel Go-র official landing page।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 5,
+      "source_url": "https://laravel.com/go",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-go-docs",
+      "category": "documentation",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://laravel.com/go/docs",
+      "title_en": "Laravel Go documentation",
+      "title_bn": "Laravel Go documentation",
+      "description_en": "The official Laravel Go reference, written for developers who already know Laravel.",
+      "description_bn": "Laravel Go-র official reference, যারা Laravel আগে থেকেই জানে তাদের জন্য লেখা।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 6,
+      "source_url": "https://laravel.com/go/docs",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-go-installation",
+      "category": "documentation",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://laravel.com/go/docs/installation",
+      "title_en": "Laravel Go installation",
+      "title_bn": "Laravel Go installation",
+      "description_en": "How to install the Laravel CLI and create a Go app with laravel new.",
+      "description_bn": "Laravel CLI install করে laravel new দিয়ে Go app বানানোর official ধাপ।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 7,
+      "source_url": "https://laravel.com/go/docs/installation",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-go-upgrading",
+      "category": "documentation",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://laravel.com/go/docs/upgrading",
+      "title_en": "Upgrading Laravel Go",
+      "title_bn": "Laravel Go upgrade করা",
+      "description_en": "The official upgrade notes for moving a Laravel Go app to a newer minor version.",
+      "description_bn": "Laravel Go app নতুন minor version-এ নিতে official upgrade নোট।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 8,
+      "source_url": "https://laravel.com/go/docs/upgrading",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-php-docs",
+      "category": "documentation",
+      "tracks": [
+        "shared"
+      ],
+      "url": "https://laravel.com/docs",
+      "title_en": "Laravel PHP documentation",
+      "title_bn": "Laravel PHP documentation",
+      "description_en": "The original Laravel docs. Useful when you compare a PHP feature with its Rust or Go version.",
+      "description_bn": "মূল Laravel docs। PHP-র কোনো feature-এর সাথে Rust বা Go version মেলাতে কাজে লাগে।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 9,
+      "source_url": "https://laravel.com/docs",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "repo-rust-starter",
+      "category": "source-code",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://github.com/laravel/rust",
+      "title_en": "laravel/rust",
+      "title_bn": "laravel/rust",
+      "description_en": "The application starter that laravel new uses for a new Laravel Rust project.",
+      "description_bn": "নতুন Laravel Rust project বানাতে laravel new যে application starter ব্যবহার করে।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 10,
+      "source_url": "https://github.com/laravel/rust",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "repo-rust-framework",
+      "category": "source-code",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://github.com/laravel/rust-framework",
+      "title_en": "laravel/rust-framework",
+      "title_bn": "laravel/rust-framework",
+      "description_en": "Framework source code, MIT licensed. Read it when the docs do not explain a behavior.",
+      "description_bn": "framework-এর source code, MIT license। docs-এ কোনো behavior ব্যাখ্যা না থাকলে এখানে পড়ে দেখো।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 11,
+      "source_url": "https://github.com/laravel/rust-framework",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "repo-go-starter",
+      "category": "source-code",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://github.com/laravel/go",
+      "title_en": "laravel/go",
+      "title_bn": "laravel/go",
+      "description_en": "The application starter for new Laravel Go projects.",
+      "description_bn": "নতুন Laravel Go project-এর application starter।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 12,
+      "source_url": "https://github.com/laravel/go",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "repo-go-framework",
+      "category": "source-code",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://github.com/laravel/go-framework",
+      "title_en": "laravel/go-framework",
+      "title_bn": "laravel/go-framework",
+      "description_en": "Laravel Go framework source code, MIT licensed. The Go module path is go.laravel.com.",
+      "description_bn": "Laravel Go framework-এর source code, MIT license। Go module path হলো go.laravel.com।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 13,
+      "source_url": "https://github.com/laravel/go-framework",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "rust-changelog",
+      "category": "releases",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md",
+      "title_en": "Laravel Rust changelog",
+      "title_bn": "Laravel Rust changelog",
+      "description_en": "Release notes in the repository. Entries start at v0.4.0.",
+      "description_bn": "repository-র release notes। entry শুরু হয়েছে v0.4.0 থেকে।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 14,
+      "source_url": "https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "go-changelog",
+      "category": "releases",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md",
+      "title_en": "Laravel Go changelog",
+      "title_bn": "Laravel Go changelog",
+      "description_en": "Release notes in the repository. Entries start at v0.4.0.",
+      "description_bn": "repository-র release notes। entry শুরু হয়েছে v0.4.0 থেকে।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 15,
+      "source_url": "https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "rust-upgrade-guide",
+      "category": "releases",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://github.com/laravel/rust-framework/blob/0.x/docs/upgrade.md",
+      "title_en": "Laravel Rust upgrade guide (repository)",
+      "title_bn": "Laravel Rust upgrade guide (repository)",
+      "description_en": "Breaking changes for each minor version, with the code to change.",
+      "description_bn": "প্রতিটি minor version-এর breaking change, কোন code বদলাতে হবে তা সহ।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 16,
+      "source_url": "https://github.com/laravel/rust-framework/blob/0.x/docs/upgrade.md",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "go-upgrade-guide",
+      "category": "releases",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://github.com/laravel/go-framework/blob/0.x/docs/upgrade.md",
+      "title_en": "Laravel Go upgrade guide (repository)",
+      "title_bn": "Laravel Go upgrade guide (repository)",
+      "description_en": "Breaking changes for each minor version, with the code to change.",
+      "description_bn": "প্রতিটি minor version-এর breaking change, কোন code বদলাতে হবে তা সহ।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 17,
+      "source_url": "https://github.com/laravel/go-framework/blob/0.x/docs/upgrade.md",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "rust-tags",
+      "category": "releases",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://github.com/laravel/rust-framework/tags",
+      "title_en": "Laravel Rust tags",
+      "title_bn": "Laravel Rust tags",
+      "description_en": "Every version tag. The repository does not publish GitHub Releases, so tags are the version list.",
+      "description_bn": "প্রতিটি version tag। repository GitHub Releases প্রকাশ করে না, তাই tag-ই version-এর তালিকা।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 18,
+      "source_url": "https://github.com/laravel/rust-framework/tags",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "go-tags",
+      "category": "releases",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://github.com/laravel/go-framework/tags",
+      "title_en": "Laravel Go tags",
+      "title_bn": "Laravel Go tags",
+      "description_en": "Every version tag of the Go framework.",
+      "description_bn": "Go framework-এর প্রতিটি version tag।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 19,
+      "source_url": "https://github.com/laravel/go-framework/tags",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "rust-issues",
+      "category": "community",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://github.com/laravel/rust-framework/issues",
+      "title_en": "Laravel Rust issues",
+      "title_bn": "Laravel Rust issues",
+      "description_en": "Where bugs in the Rust framework are reported and discussed.",
+      "description_bn": "Rust framework-এর bug এখানে জানানো ও আলোচনা করা হয়।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 20,
+      "source_url": "https://github.com/laravel/rust-framework/issues",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "go-issues",
+      "category": "community",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://github.com/laravel/go-framework/issues",
+      "title_en": "Laravel Go issues",
+      "title_bn": "Laravel Go issues",
+      "description_en": "Where bugs in the Go framework are reported and discussed.",
+      "description_bn": "Go framework-এর bug এখানে জানানো ও আলোচনা করা হয়।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 21,
+      "source_url": "https://github.com/laravel/go-framework/issues",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "crate-laravel-rust",
+      "category": "packages",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://crates.io/crates/laravel-rust",
+      "title_en": "laravel-rust on crates.io",
+      "title_bn": "crates.io-তে laravel-rust",
+      "description_en": "The published crate with every version, publish date and download count.",
+      "description_bn": "প্রকাশিত crate, প্রতিটি version, প্রকাশের তারিখ আর download সংখ্যা সহ।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 22,
+      "source_url": "https://crates.io/crates/laravel-rust",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "docsrs-laravel-rust",
+      "category": "packages",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://docs.rs/laravel-rust",
+      "title_en": "laravel-rust API reference on docs.rs",
+      "title_bn": "docs.rs-এ laravel-rust API reference",
+      "description_en": "Generated API docs for the crate. The library is imported as laravel.",
+      "description_bn": "crate-এর generated API docs। library import হয় laravel নামে।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 23,
+      "source_url": "https://docs.rs/laravel-rust",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "pkg-go-laravel",
+      "category": "packages",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://pkg.go.dev/go.laravel.com",
+      "title_en": "go.laravel.com on pkg.go.dev",
+      "title_bn": "pkg.go.dev-এ go.laravel.com",
+      "description_en": "API reference for the Laravel Go module and its published versions.",
+      "description_bn": "Laravel Go module আর তার প্রকাশিত version-গুলোর API reference।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 24,
+      "source_url": "https://pkg.go.dev/go.laravel.com",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-benchmark-post",
+      "category": "benchmarks",
+      "tracks": [
+        "shared"
+      ],
+      "url": "https://laravel.com/blog/laravel-rust-benchmark",
+      "title_en": "Laravel's own benchmark post",
+      "title_bn": "Laravel-এর নিজস্ব benchmark post",
+      "description_en": "Sam Rose's benchmark of seven frameworks on Laravel Cloud, with method, latency and build times.",
+      "description_bn": "Laravel Cloud-এ সাতটি framework নিয়ে Sam Rose-এর benchmark, method, latency আর build time সহ।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 25,
+      "source_url": "https://laravel.com/blog/laravel-rust-benchmark",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-benchmark-repo",
+      "category": "benchmarks",
+      "tracks": [
+        "shared"
+      ],
+      "url": "https://github.com/laravel/laravel-framework-benchmarking-2026",
+      "title_en": "Laravel benchmark apps and k6 script",
+      "title_bn": "Laravel benchmark app আর k6 script",
+      "description_en": "The apps and load-test script behind Laravel's benchmark, useful if you want to repeat it.",
+      "description_bn": "Laravel-এর benchmark-এ ব্যবহৃত app আর load-test script, নিজে চালিয়ে দেখতে চাইলে কাজে লাগবে।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 26,
+      "source_url": "https://github.com/laravel/laravel-framework-benchmarking-2026",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "rust-book",
+      "category": "language",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://doc.rust-lang.org/book/",
+      "title_en": "The Rust Programming Language book",
+      "title_bn": "The Rust Programming Language বই",
+      "description_en": "The official Rust book, for ownership, borrowing and error handling before or alongside Laravel Rust.",
+      "description_bn": "official Rust বই, Laravel Rust-এর আগে বা পাশাপাশি ownership, borrowing আর error handling শিখতে।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 27,
+      "source_url": "https://doc.rust-lang.org/book/",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "cargo-book",
+      "category": "language",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://doc.rust-lang.org/cargo/",
+      "title_en": "The Cargo book",
+      "title_bn": "The Cargo book",
+      "description_en": "Official guide to Cargo, the Rust package manager and build tool.",
+      "description_bn": "Rust-এর package manager ও build tool Cargo-র official guide।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 28,
+      "source_url": "https://doc.rust-lang.org/cargo/",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "go-doc",
+      "category": "language",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://go.dev/doc/",
+      "title_en": "Go documentation",
+      "title_bn": "Go documentation",
+      "description_en": "Official Go documentation hub, including the Tour of Go and language guides.",
+      "description_bn": "official Go documentation hub, Tour of Go আর ভাষার guide সহ।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 29,
+      "source_url": "https://go.dev/doc/",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "go-modules",
+      "category": "language",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://go.dev/ref/mod",
+      "title_en": "Go modules reference",
+      "title_bn": "Go modules reference",
+      "description_en": "How Go modules and versions work, which explains how go.laravel.com versions are resolved.",
+      "description_bn": "Go module ও version কীভাবে কাজ করে, এতে বোঝা যায় go.laravel.com-এর version কীভাবে resolve হয়।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 30,
+      "source_url": "https://go.dev/ref/mod",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "blog-introducing-rust",
+      "category": "announcements",
+      "tracks": [
+        "laravel-rust"
+      ],
+      "url": "https://laravel.com/blog/introducing-laravel-for-rust",
+      "title_en": "Introducing Laravel Rust",
+      "title_bn": "Introducing Laravel Rust",
+      "description_en": "Taylor Otwell's launch post for the first beta, 1 Dec 2026.",
+      "description_bn": "প্রথম beta নিয়ে Taylor Otwell-এর launch post, 1 Dec 2026।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 31,
+      "source_url": "https://laravel.com/blog/introducing-laravel-for-rust",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "blog-introducing-go",
+      "category": "announcements",
+      "tracks": [
+        "laravel-go"
+      ],
+      "url": "https://laravel.com/blog/introducing-laravel-for-go",
+      "title_en": "Introducing Laravel Go",
+      "title_bn": "Introducing Laravel Go",
+      "description_en": "Taylor Otwell's launch post for the Laravel Go beta, 2 Dec 2026.",
+      "description_bn": "Laravel Go beta নিয়ে Taylor Otwell-এর launch post, 2 Dec 2026।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 32,
+      "source_url": "https://laravel.com/blog/introducing-laravel-for-go",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    },
+    {
+      "slug": "laravel-blog-feed",
+      "category": "announcements",
+      "tracks": [
+        "shared"
+      ],
+      "url": "https://laravel.com/feed",
+      "title_en": "Laravel blog RSS feed",
+      "title_bn": "Laravel blog RSS feed",
+      "description_en": "The official Laravel blog feed. DevPathshala reads it to find new official posts.",
+      "description_bn": "official Laravel blog feed। নতুন official post খুঁজে পেতে DevPathshala এটি পড়ে।",
+      "kind": "official",
+      "is_official": true,
+      "http_status": 200,
+      "sort_order": 33,
+      "source_url": "https://laravel.com/feed",
+      "fetched_at": "2026-12-29T18:50:52+06:00"
+    }
+  ]
+}

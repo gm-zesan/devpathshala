@@ -66,6 +66,13 @@ flowchart LR
 > [!TIP]
 > The `docs/` directory ships right alongside the `laravel/go-framework` repository. Always cross-check `docs/upgrade.md` when verifying `v0.7.0` method signatures.
 
+## Complete Laravel Go Guide Index (v0.7.0)
+
+- **Architecture & HTTP:** [Configuration, Lifecycle, Services and Context](/laravel-go/configuration-lifecycle-services-and-context-in-laravel-go), [Middleware, Requests, Responses and Rate Limiting](/laravel-go/middleware-requests-and-responses-in-laravel-go), [Sessions, Cookies, CSRF and Signed URLs](/laravel-go/sessions-cookies-csrf-and-urls-in-laravel-go)
+- **Database, Cache & Testing:** [Database, Query Builder, Pagination and Schema](/laravel-go/database-queries-pagination-and-schema-in-laravel-go), [Caching and Redis](/laravel-go/caching-and-redis-in-laravel-go), [Testing, Factories and Seeding](/laravel-go/testing-in-laravel-go)
+- **Security & Communication:** [Authorization and Policies](/laravel-go/authorization-and-policies-in-laravel-go), [Security Toolkit (Hashing, Encryption, 2FA, Social Login)](/laravel-go/security-hashing-encryption-2fa-and-social-login-in-laravel-go), [Sending Email](/laravel-go/sending-email-in-laravel-go), [Notifications, Slack and SMS](/laravel-go/notifications-slack-and-sms-in-laravel-go)
+- **Observability, Frontend & Advanced:** [Error Handling, Logging and Tracing](/laravel-go/error-handling-logging-and-tracing-in-laravel-go), [Inertia, Views, Templates and Vite](/laravel-go/inertia-views-templates-and-vite-in-laravel-go), [HTTP Client, Concurrency and Processes](/laravel-go/http-client-concurrency-and-processes-in-laravel-go), [Broadcasting and WebSockets](/laravel-go/broadcasting-and-websockets-in-laravel-go), [Durable Workflows](/laravel-go/durable-workflows-in-laravel-go), [AI SDK](/laravel-go/ai-sdk-in-laravel-go), [Search, Feature Flags and Localization](/laravel-go/search-feature-flags-and-localization-in-laravel-go), [Console and Packages](/laravel-go/console-commands-and-packages-in-laravel-go), [Date/Time, Strings and Lottery](/laravel-go/utilities-time-strings-and-lottery-in-laravel-go), [Upgrading Laravel Go v0.5 to v0.7](/laravel-go/upgrading-laravel-go-0-5-to-0-7)
+
 ## Next Steps
 
 - Read answers to the most common Go questions: [Laravel Go FAQ](/laravel-go/laravel-go-faq)

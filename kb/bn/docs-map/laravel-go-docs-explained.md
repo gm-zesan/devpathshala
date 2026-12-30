@@ -65,6 +65,13 @@ flowchart LR
 > [!TIP]
 > `go.laravel.com` মডিউলটির সাথেই `docs/` ফোল্ডার থাকে। তাই যেকোনো API-র সঠিক সিগনেচার (`v0.7.0`) নিয়ে সন্দেহ হলে সরাসরি `docs/upgrade.md` এবং সংশ্লিষ্ট ডক পেজ মিলিয়ে দেখো।
 
+## পূর্ণাঙ্গ Laravel Go গাইড সূচি (v0.7.0)
+
+- **আর্কিটেকচার ও HTTP:** [কনফিগারেশন, লাইফসাইকল, সার্ভিস ও কনটেক্সট](/laravel-go/configuration-lifecycle-services-and-context-in-laravel-go), [মিডলওয়্যার, রিকোয়েস্ট, রেসপন্স ও রেট লিমিটিং](/laravel-go/middleware-requests-and-responses-in-laravel-go), [সেশন, কুকি, CSRF ও Signed URLs](/laravel-go/sessions-cookies-csrf-and-urls-in-laravel-go)
+- **ডাটাবেস, ক্যাশ ও টেস্টিং:** [ডাটাবেস, কুয়েরি বিল্ডার, পেজিনেশন ও স্কিমা](/laravel-go/database-queries-pagination-and-schema-in-laravel-go), [ক্যাশিং ও Redis](/laravel-go/caching-and-redis-in-laravel-go), [টেস্টিং, ফ্যাক্টরি ও সিডিং](/laravel-go/testing-in-laravel-go)
+- **সিকিউরিটি ও কমিউনিকেশন:** [অথরাইজেশন ও পলিসি](/laravel-go/authorization-and-policies-in-laravel-go), [সিকিউরিটি টুলকিট (Hashing, Encryption, 2FA, Social Login)](/laravel-go/security-hashing-encryption-2fa-and-social-login-in-laravel-go), [ইমেইল পাঠানো](/laravel-go/sending-email-in-laravel-go), [নোটিফিকেশন, Slack ও SMS](/laravel-go/notifications-slack-and-sms-in-laravel-go)
+- **অবজার্ভেবিলিটি, ফ্রন্টএন্ড ও অ্যাডভান্সড:** [এরর হ্যান্ডলিং, লগিং ও ট্রেসিং](/laravel-go/error-handling-logging-and-tracing-in-laravel-go), [Inertia, Views, Templates ও Vite](/laravel-go/inertia-views-templates-and-vite-in-laravel-go), [HTTP Client, Concurrency ও Processes](/laravel-go/http-client-concurrency-and-processes-in-laravel-go), [Broadcasting ও WebSockets](/laravel-go/broadcasting-and-websockets-in-laravel-go), [Durable Workflows](/laravel-go/durable-workflows-in-laravel-go), [AI SDK](/laravel-go/ai-sdk-in-laravel-go), [Search, Feature Flags ও Localization](/laravel-go/search-feature-flags-and-localization-in-laravel-go), [Console ও Packages](/laravel-go/console-commands-and-packages-in-laravel-go), [Date/Time, Strings ও Lottery](/laravel-go/utilities-time-strings-and-lottery-in-laravel-go), [v0.5 থেকে v0.7 আপগ্রেড গাইড](/laravel-go/upgrading-laravel-go-0-5-to-0-7)
+
 ## পরবর্তী ধাপ
 
 - Laravel Go নিয়ে সবচেয়ে সাধারণ প্রশ্নোত্তর পড়ো: [Laravel Go FAQ](/laravel-go/laravel-go-faq)

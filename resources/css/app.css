@@ -821,3 +821,36 @@ mark {
         animation: none;
     }
 }
+
+.ck-mono-wrapper .ck.ck-editor__main > .ck-editor__editable {
+    min-height: 360px;
+    border-bottom-left-radius: 0.375rem;
+    border-bottom-right-radius: 0.375rem;
+}
+
+.ck-mono-wrapper .ck.ck-toolbar {
+    border-top-left-radius: 0.375rem;
+    border-top-right-radius: 0.375rem;
+    border-color: var(--border);
+    background: var(--surface);
+}
+
+.ck-mono-wrapper .ck.ck-editor__main > .ck-editor__editable:not(.ck-focused) {
+    border-color: var(--border);
+}
+
+.dark .ck-mono-wrapper {
+    --ck-color-base-background: #09090b;
+    --ck-color-base-border: #27272a;
+    --ck-color-toolbar-background: #18181b;
+    --ck-color-toolbar-border: #27272a;
+    --ck-color-text: #fafafa;
+    --ck-color-button-default-hover-background: #27272a;
+    --ck-color-button-on-background: #27272a;
+    --ck-color-button-on-color: #fafafa;
+    --ck-color-panel-background: #111113;
+    --ck-color-panel-border: #27272a;
+    --ck-color-input-background: #09090b;
+    --ck-color-input-border: #27272a;
+    --ck-color-input-text: #fafafa;
+}

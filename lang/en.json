@@ -189,5 +189,19 @@
     "auth.remember_me": "Remember me",
     "auth.login_submit": "Log in",
     "auth.no_account": "Don't have an account?",
-    "auth.signup": "Sign up"
+    "auth.signup": "Sign up",
+
+    "nav.ecosystem": "Ecosystem",
+    "nav.blog": "Blog",
+    "nav.benchmarks": "Benchmarks",
+    "nav.benchmarks_desc": "PHP vs Go vs Rust throughput & latency tests",
+    "nav.stats": "Stats",
+    "nav.stats_desc": "crates.io downloads, GitHub stars & importers",
+    "nav.releases": "Releases",
+    "nav.releases_desc": "Version timeline, highlights & breaking changes",
+    "nav.news": "News",
+    "nav.news_desc": "Official announcements & release updates",
+    "nav.resources": "Resources",
+    "nav.resources_desc": "Curated official docs, repos & packages",
+    "footer.ecosystem_col": "Ecosystem"
 }

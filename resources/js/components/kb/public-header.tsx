@@ -1,6 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Menu, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ChevronDown, Menu, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Container } from '@/components/kb/container';
 import { useAppearance } from '@/hooks/use-appearance';
@@ -12,6 +12,40 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
     const { resolvedAppearance, updateAppearance } = useAppearance();
     const { locale, t, localeUrl, switchLocaleUrl } = useLocale();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [ecosystemOpen, setEcosystemOpen] = useState(false);
+    const [mobileEcosystemOpen, setMobileEcosystemOpen] = useState(false);
+    const ecosystemRef = useRef<HTMLDivElement>(null);
+    const ecosystemTriggerRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        if (!ecosystemOpen) {
+            return;
+        }
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setEcosystemOpen(false);
+                ecosystemTriggerRef.current?.focus();
+            }
+        };
+
+        const onClickOutside = (event: MouseEvent) => {
+            if (
+                ecosystemRef.current &&
+                !ecosystemRef.current.contains(event.target as Node)
+            ) {
+                setEcosystemOpen(false);
+            }
+        };
+
+        window.addEventListener('keydown', onKeyDown);
+        document.addEventListener('mousedown', onClickOutside);
+
+        return () => {
+            window.removeEventListener('keydown', onKeyDown);
+            document.removeEventListener('mousedown', onClickOutside);
+        };
+    }, [ecosystemOpen]);
 
     useEffect(() => {
         if (!mobileMenuOpen) {
@@ -50,7 +84,39 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
     const goHref = localeUrl('/tracks/laravel-go');
     const sharedHref = localeUrl('/tracks/shared');
     const tipsHref = localeUrl('/tips');
+    const blogHref = localeUrl('/blog');
     const homeHref = localeUrl('/');
+
+    const ecosystemLinks = [
+        {
+            href: localeUrl('/benchmarks'),
+            path: '/benchmarks',
+            label: t('nav.benchmarks'),
+            desc: t('nav.benchmarks_desc'),
+        },
+        {
+            href: localeUrl('/stats'),
+            path: '/stats',
+            label: t('nav.stats'),
+            desc: t('nav.stats_desc'),
+        },
+        {
+            href: localeUrl('/releases'),
+            path: '/releases',
+            label: t('nav.releases'),
+            desc: t('nav.releases_desc'),
+        },
+        {
+            href: localeUrl('/resources'),
+            path: '/resources',
+            label: t('nav.resources'),
+            desc: t('nav.resources_desc'),
+        },
+    ];
+
+    const isEcosystemActive = ecosystemLinks.some((item) =>
+        cleanPathname.startsWith(item.path),
+    );
 
     const bnSwitchUrl = switchLocaleUrl(url, 'bn');
     const enSwitchUrl = switchLocaleUrl(url, 'en');
@@ -121,6 +187,85 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                         >
                             {t('nav.tips')}
                         </Link>
+
+                        <Link
+                            href={blogHref}
+                            className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
+                                cleanPathname.startsWith('/blog')
+                                    ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                                    : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
+                            }`}
+                        >
+                            {t('nav.blog')}
+                        </Link>
+
+                        <div
+                            ref={ecosystemRef}
+                            className="relative"
+                            onMouseEnter={() => setEcosystemOpen(true)}
+                            onMouseLeave={() => setEcosystemOpen(false)}
+                        >
+                            <button
+                                ref={ecosystemTriggerRef}
+                                type="button"
+                                aria-expanded={ecosystemOpen}
+                                aria-controls="ecosystem-dropdown-menu"
+                                onClick={() =>
+                                    setEcosystemOpen((prev) => !prev)
+                                }
+                                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
+                                    isEcosystemActive
+                                        ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                                        : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
+                                }`}
+                            >
+                                <span>{t('nav.ecosystem')}</span>
+                                <ChevronDown
+                                    className={`size-3.5 transition-transform duration-150 ${
+                                        ecosystemOpen ? 'rotate-180' : ''
+                                    }`}
+                                />
+                            </button>
+
+                            {ecosystemOpen && (
+                                <div
+                                    id="ecosystem-dropdown-menu"
+                                    role="menu"
+                                    className="absolute top-full left-0 z-50 pt-1.5"
+                                >
+                                    <div className="w-72 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
+                                        {ecosystemLinks.map((item) => {
+                                            const active =
+                                                cleanPathname.startsWith(
+                                                    item.path,
+                                                );
+                                            return (
+                                                <Link
+                                                    key={item.path}
+                                                    href={item.href}
+                                                    role="menuitem"
+                                                    onClick={() =>
+                                                        setEcosystemOpen(false)
+                                                    }
+                                                    className={`block rounded-lg px-3 py-2 transition-colors ${
+                                                        active
+                                                            ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-900 dark:text-white'
+                                                            : 'text-zinc-800 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-zinc-900/70'
+                                                    }`}
+                                                >
+                                                    <div className="text-sm font-medium">
+                                                        {item.label}
+                                                    </div>
+                                                    <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                                                        {item.desc}
+                                                    </div>
+                                                </Link>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     </nav>
                 </div>
 
@@ -248,6 +393,52 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                             >
                                 {t('nav.tips_hub')}
                             </Link>
+                            <Link
+                                href={blogHref}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="rounded-md px-3 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                            >
+                                {t('nav.blog')}
+                            </Link>
+                            <div className="border-t border-zinc-200/70 pt-1 dark:border-zinc-800/80">
+                                <button
+                                    type="button"
+                                    aria-expanded={mobileEcosystemOpen}
+                                    aria-controls="mobile-ecosystem-group"
+                                    onClick={() =>
+                                        setMobileEcosystemOpen((prev) => !prev)
+                                    }
+                                    className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                                >
+                                    <span>{t('nav.ecosystem')}</span>
+                                    <ChevronDown
+                                        className={`size-4 transition-transform ${
+                                            mobileEcosystemOpen
+                                                ? 'rotate-180'
+                                                : ''
+                                        }`}
+                                    />
+                                </button>
+                                {mobileEcosystemOpen && (
+                                    <div
+                                        id="mobile-ecosystem-group"
+                                        className="ml-3 flex flex-col gap-0.5 border-l border-zinc-200 pl-3 dark:border-zinc-800"
+                                    >
+                                        {ecosystemLinks.map((item) => (
+                                            <Link
+                                                key={item.path}
+                                                href={item.href}
+                                                onClick={() =>
+                                                    setMobileMenuOpen(false)
+                                                }
+                                                className="rounded-md px-2.5 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                                            >
+                                                {item.label}
+                                            </Link>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
                         </nav>
                     </Container>
                 </div>

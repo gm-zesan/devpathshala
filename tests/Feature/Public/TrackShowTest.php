@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Models\Article;
-use App\Models\Lesson;
 use App\Models\Track;
 use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia as Assert;

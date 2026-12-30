@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Article;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('serves bangla at root and english under /en with hreflang alternates without browser auto-redirect', function (): void {
@@ -58,7 +59,7 @@ it('serves translated english guide at /en and falls back gracefully to bangla f
         );
 
     // Remove English version of routing guide in test DB to verify Bangla-only fallback on /en
-    \App\Models\Article::query()
+    Article::query()
         ->where('slug', 'routing-for-laravel-developers')
         ->where('locale', 'en')
         ->delete();

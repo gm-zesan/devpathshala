@@ -5,7 +5,7 @@
     "content/quick-tip/*.md",
     "inventory/navigation-tree.json"
   ],
-  "verified_count": 39,
+  "verified_count": 50,
   "planned_count": 0,
   "groups": [
     {
@@ -17,12 +17,14 @@
       "tip_ids": [
         "tip-which-laravel",
         "tip-crate-is-app",
-        "tip-cargo-run-commands"
+        "tip-cargo-run-commands",
+        "tip-laravel-prelude"
       ],
       "verified_tip_ids": [
         "tip-which-laravel",
         "tip-crate-is-app",
-        "tip-cargo-run-commands"
+        "tip-cargo-run-commands",
+        "tip-laravel-prelude"
       ],
       "planned_tip_ids": []
     },
@@ -35,12 +37,14 @@
       "tip_ids": [
         "tip-sqlite-rwc",
         "tip-no-rollback",
-        "tip-flat-migrations"
+        "tip-flat-migrations",
+        "tip-cursor-vs-offset-pagination"
       ],
       "verified_tip_ids": [
         "tip-sqlite-rwc",
         "tip-no-rollback",
-        "tip-flat-migrations"
+        "tip-flat-migrations",
+        "tip-cursor-vs-offset-pagination"
       ],
       "planned_tip_ids": []
     },
@@ -55,14 +59,16 @@
         "tip-enum-params",
         "tip-route-list-filters",
         "tip-middleware-enum-params",
-        "tip-webhooks-skip-csrf"
+        "tip-webhooks-skip-csrf",
+        "tip-signed-urls-expiry"
       ],
       "verified_tip_ids": [
         "tip-type-is-constraint",
         "tip-enum-params",
         "tip-route-list-filters",
         "tip-middleware-enum-params",
-        "tip-webhooks-skip-csrf"
+        "tip-webhooks-skip-csrf",
+        "tip-signed-urls-expiry"
       ],
       "planned_tip_ids": []
     },
@@ -239,6 +245,34 @@
       "verified_tip_ids": [
         "tip-get-errors-on-old-shape",
         "tip-memory-cache-per-process"
+      ],
+      "planned_tip_ids": []
+    },
+    {
+      "order": 14,
+      "group_id": "tips-laravel-go",
+      "category": "laravel-go",
+      "title_en": "Laravel Go",
+      "title_bn": "Laravel Go টিপস",
+      "tip_ids": [
+        "tip-go-abort-vs-abortf",
+        "tip-go-slog-context-not-plain",
+        "tip-go-flexible-cache-use-ctx",
+        "tip-go-failover-locks-stay-primary",
+        "tip-go-check-has-session-in-middleware",
+        "tip-go-auth-before-throttle",
+        "tip-go-background-not-raw-goroutine",
+        "tip-go-app-previous-keys-rotation"
+      ],
+      "verified_tip_ids": [
+        "tip-go-abort-vs-abortf",
+        "tip-go-slog-context-not-plain",
+        "tip-go-flexible-cache-use-ctx",
+        "tip-go-failover-locks-stay-primary",
+        "tip-go-check-has-session-in-middleware",
+        "tip-go-auth-before-throttle",
+        "tip-go-background-not-raw-goroutine",
+        "tip-go-app-previous-keys-rotation"
       ],
       "planned_tip_ids": []
     }
@@ -1661,6 +1695,410 @@
       "content_path": "content/quick-tip/tip-memory-cache-per-process.md",
       "sha256": "60967d6d161b9226e520da9df701c2245b12eec2edf93873177d51e2564fdc8b",
       "order": 39
+    },
+    {
+      "id": "tip-laravel-prelude",
+      "slug": "tip-laravel-prelude",
+      "url": "/tips/tip-laravel-prelude",
+      "title_bn": "এক লাইনেই সব কমন হ্যান্ডলার টাইপ ইমপোর্ট করো use laravel::prelude::* দিয়ে",
+      "title_en": "Import common handler and route types in one line with laravel::prelude::*",
+      "summary_bn": "Request, Response, Redirect, Json, Query, Router, Params, Inject, Valid এবং Authenticated আলাদা আলাদা ইমপোর্ট না করে use laravel::prelude::* ব্যবহার করো।",
+      "track": "laravel-rust",
+      "category": "getting-started",
+      "group_id": "tips-cli",
+      "group_order": 1,
+      "order_in_group": 4,
+      "tags": [
+        "prelude",
+        "imports",
+        "handlers",
+        "quick-tip"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - The Prelude",
+          "url": "https://laravel.com/rust/docs/prelude",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-laravel-prelude.md",
+      "sha256": "a79494a52aa3ce2a7f882efa9a0442f1b983bdda929f4fc1825ebecdbe726f8d",
+      "order": 40
+    },
+    {
+      "id": "tip-signed-urls-expiry",
+      "slug": "tip-signed-urls-expiry",
+      "url": "/tips/tip-signed-urls-expiry",
+      "title_bn": "ইমেইল ট্র্যাকিং প্যারাম ও প্রক্সি TLS-এর কারণে সাইন্ড URL 403 আটকাও",
+      "title_en": "Prevent 403s on signed URLs from email UTM params and reverse-proxy TLS",
+      "summary_bn": "ইমেইল প্রোভাইডার utm_source যোগ করলে বা প্রক্সি ট্রাস্ট না করলে ValidateSignature 403 দেয়; ValidateSignature::ignore বা APP_SIGNED_URL_IGNORE ব্যবহার করো।",
+      "track": "laravel-rust",
+      "category": "routing",
+      "group_id": "tips-routing",
+      "group_order": 3,
+      "order_in_group": 6,
+      "tags": [
+        "urls",
+        "signed-urls",
+        "security",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - URL Generation",
+          "url": "https://laravel.com/rust/docs/urls",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-signed-urls-expiry.md",
+      "sha256": "e10b36487106d2677e606982c50037aca0b12d192b30633df242e8a1acde6208",
+      "order": 41
+    },
+    {
+      "id": "tip-cursor-vs-offset-pagination",
+      "slug": "tip-cursor-vs-offset-pagination",
+      "url": "/tips/tip-cursor-vs-offset-pagination",
+      "title_bn": "cursor_paginate()-এ সবসময় ইউনিক id টাই-ব্রেকার অর্ডারিংয়ে রাখো",
+      "title_en": "Always include a unique id tie-breaker when using cursor_paginate()",
+      "summary_bn": "শুধু created_at দিয়ে cursor_paginate() চালালে একই টাইমস্ট্যাম্পের পার্সেল ডুপ্লিকেট বা মিস হতে পারে; সবসময় দ্বিতীয় order_by(id.desc()) যোগ করো।",
+      "track": "laravel-rust",
+      "category": "database",
+      "group_id": "tips-database",
+      "group_order": 2,
+      "order_in_group": 4,
+      "tags": [
+        "pagination",
+        "cursor-pagination",
+        "database",
+        "quick-tip"
+      ],
+      "difficulty": "intermediate",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Rust Official Docs - Pagination",
+          "url": "https://laravel.com/rust/docs/pagination",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-cursor-vs-offset-pagination.md",
+      "sha256": "b1b9e877a6434c377adac047a3505bfef62b34669829fac4f5b2a71b3f2b1ca5",
+      "order": 42
+    },
+    {
+      "id": "tip-go-abort-vs-abortf",
+      "slug": "tip-go-abort-vs-abortf",
+      "url": "/tips/tip-go-abort-vs-abortf",
+      "title_bn": "কাস্টম মেসেজ দিতে web.Abort নয়, web.Abortf ব্যবহার করো",
+      "title_en": "Use web.Abortf instead of web.Abort when returning a custom error message",
+      "summary_bn": "Laravel Go-তে web.Abort শুধু স্ট্যাটাস কোড নেয়; কাস্টম মেসেজ পাঠাতে হ্যান্ডলারে web.Abortf এবং সার্ভিসে web.Errorf ব্যবহার করতে হয়।",
+      "track": "laravel-go",
+      "category": "errors-logging",
+      "group_id": "tips-laravel-go",
+      "group_order": 14,
+      "order_in_group": 1,
+      "tags": [
+        "errors",
+        "web",
+        "abort",
+        "quick-tip",
+        "laravel-go"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Go Official Docs - Error Handling",
+          "url": "https://laravel.com/go/docs/errors",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-go-abort-vs-abortf.md",
+      "sha256": "28206fb9ba1ee949b2e00c6dfe322a3a236c7b5993ed7321b4cb3e0e8895afd6",
+      "order": 43
+    },
+    {
+      "id": "tip-go-slog-context-not-plain",
+      "slug": "tip-go-slog-context-not-plain",
+      "url": "/tips/tip-go-slog-context-not-plain",
+      "title_bn": "slog.Info নয়, সবসময় slog.InfoContext(r, ...) ব্যবহার করো",
+      "title_en": "Always use slog.InfoContext(r, ...) instead of plain slog.Info",
+      "summary_bn": "Laravel Go-তে slog.InfoContext(r, ...) বা ctx পাস করলে প্রতিটি লগে অটোমেটিক request_id ও রিকোয়েস্ট কনটেক্সট যুক্ত হয়, যা সাধারণ slog.Info-তে হয় না।",
+      "track": "laravel-go",
+      "category": "errors-logging",
+      "group_id": "tips-laravel-go",
+      "group_order": 14,
+      "order_in_group": 2,
+      "tags": [
+        "logging",
+        "slog",
+        "context",
+        "quick-tip",
+        "laravel-go"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Go Official Docs - Logging",
+          "url": "https://laravel.com/go/docs/logging",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-go-slog-context-not-plain.md",
+      "sha256": "2401a44d1189f2ea24c806227dbb2f228386da0d0d84e58b1d599797c8e1b75e",
+      "order": 44
+    },
+    {
+      "id": "tip-go-flexible-cache-use-ctx",
+      "slug": "tip-go-flexible-cache-use-ctx",
+      "url": "/tips/tip-go-flexible-cache-use-ctx",
+      "title_bn": "cache.Flexible কলব্যাকের ভেতর r নয়, ctx ব্যবহার করো",
+      "title_en": "Inside a cache.Flexible callback, always use ctx instead of r",
+      "summary_bn": "cache.Flexible stale ডেটা সার্ভ করে ব্যাকগ্রাউন্ড goroutine-এ রিফ্রেশ চালায়। কলব্যাকে r ব্যবহার করলে রেসপন্স শেষে কনটেক্সট ক্যানসেল হয়ে কুয়েরি ফেইল হবে।",
+      "track": "laravel-go",
+      "category": "cache",
+      "group_id": "tips-laravel-go",
+      "group_order": 14,
+      "order_in_group": 3,
+      "tags": [
+        "cache",
+        "flexible",
+        "context",
+        "quick-tip",
+        "laravel-go"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Go Official Docs - Cache",
+          "url": "https://laravel.com/go/docs/cache",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-go-flexible-cache-use-ctx.md",
+      "sha256": "ea4d325f492bdb4469768ccc40eb1f381d66c522e9f222f1f453ddbb54c42b5f",
+      "order": 45
+    },
+    {
+      "id": "tip-go-failover-locks-stay-primary",
+      "slug": "tip-go-failover-locks-stay-primary",
+      "url": "/tips/tip-go-failover-locks-stay-primary",
+      "title_bn": "CACHE_STORE=failover-এ Atomic Lock কখনো ফেইলওভার হয় না",
+      "title_en": "Atomic locks never fail over when using CACHE_STORE=failover",
+      "summary_bn": "failover ক্যাশ স্টোরে সাধারণ Get/Put পরের স্টোরে চলে যায়, কিন্তু cache.Lock সবসময় লিস্টের প্রথম স্টোরই ব্যবহার করে যাতে স্প্লিট-ব্রেইন না ঘটে।",
+      "track": "laravel-go",
+      "category": "cache",
+      "group_id": "tips-laravel-go",
+      "group_order": 14,
+      "order_in_group": 4,
+      "tags": [
+        "cache",
+        "failover",
+        "atomic-locks",
+        "quick-tip",
+        "laravel-go"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Go Official Docs - Cache",
+          "url": "https://laravel.com/go/docs/cache",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-go-failover-locks-stay-primary.md",
+      "sha256": "bb84b6c2c9ecaa88a18d1f4da883f66e6a1bbe72ba97a8748572f681f944c8af",
+      "order": 46
+    },
+    {
+      "id": "tip-go-check-has-session-in-middleware",
+      "slug": "tip-go-check-has-session-in-middleware",
+      "url": "/tips/tip-go-check-has-session-in-middleware",
+      "title_bn": "শেয়ার্ড মিডলওয়্যারে r.Session() কল করার আগে r.HasSession() চেক করো",
+      "title_en": "Check r.HasSession() before calling r.Session() in shared middleware",
+      "summary_bn": "StartSession মিডলওয়্যার ছাড়া API রাউটে r.Session() কল করলে প্যানিক হয়। শেয়ার্ড মিডলওয়্যারে সবসময় r.HasSession() আগে যাচাই করো।",
+      "track": "laravel-go",
+      "category": "sessions",
+      "group_id": "tips-laravel-go",
+      "group_order": 14,
+      "order_in_group": 5,
+      "tags": [
+        "session",
+        "middleware",
+        "api",
+        "quick-tip",
+        "laravel-go"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Go Official Docs - Session",
+          "url": "https://laravel.com/go/docs/session",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-go-check-has-session-in-middleware.md",
+      "sha256": "9581c2445d282266358cc19b32a0688af4ca62b33593c7fe0df16436ed1f16d8",
+      "order": 47
+    },
+    {
+      "id": "tip-go-auth-before-throttle",
+      "slug": "tip-go-auth-before-throttle",
+      "url": "/tips/tip-go-auth-before-throttle",
+      "title_bn": "API-তে auth.Via-কে ThrottlePerMinute-এর আগে বসাও",
+      "title_en": "Place auth.Via before ThrottlePerMinute so logged-in users are limited by user ID",
+      "summary_bn": "Laravel Go-তে Throttle মিডলওয়্যার auth-এর পরে বসলে লগইন করা ইউজারকে user ID দিয়ে, আর আগে বসলে IP দিয়ে রেট লিমিট করে।",
+      "track": "laravel-go",
+      "category": "middleware",
+      "group_id": "tips-laravel-go",
+      "group_order": 14,
+      "order_in_group": 6,
+      "tags": [
+        "rate-limiting",
+        "middleware",
+        "auth",
+        "quick-tip",
+        "laravel-go"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Go Official Docs - Rate Limiting",
+          "url": "https://laravel.com/go/docs/rate-limiting",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-go-auth-before-throttle.md",
+      "sha256": "681b0d77e14d28ff5a2eee2baa62a6b456f52188985922a1632417360b4deae8",
+      "order": 48
+    },
+    {
+      "id": "tip-go-background-not-raw-goroutine",
+      "slug": "tip-go-background-not-raw-goroutine",
+      "url": "/tips/tip-go-background-not-raw-goroutine",
+      "title_bn": "হ্যান্ডলারে কাঁচা go func() নয়, r.Background ব্যবহার করো",
+      "title_en": "Use r.Background instead of a raw go func() inside HTTP handlers",
+      "summary_bn": "হ্যান্ডলারে কাঁচা go func() চালালে রেসপন্স শেষে r কনটেক্সট ক্যানসেল হয়ে DB ও cache কল ফেইল হয়; r.Background নিরাপদ অ্যাপ কনটেক্সট দেয়।",
+      "track": "laravel-go",
+      "category": "getting-started",
+      "group_id": "tips-laravel-go",
+      "group_order": 14,
+      "order_in_group": 7,
+      "tags": [
+        "context",
+        "concurrency",
+        "goroutines",
+        "quick-tip",
+        "laravel-go"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Go Official Docs - Cache & Context",
+          "url": "https://laravel.com/go/docs/context",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-go-background-not-raw-goroutine.md",
+      "sha256": "ce5f014f3443c344e27ba39a39aa2d0022988f88ab9f5c08dda5304bdf5cf1d2",
+      "order": 49
+    },
+    {
+      "id": "tip-go-app-previous-keys-rotation",
+      "slug": "tip-go-app-previous-keys-rotation",
+      "url": "/tips/tip-go-app-previous-keys-rotation",
+      "title_bn": "APP_KEY রোটেট করার সময় APP_PREVIOUS_KEYS দিতে ভুলো না",
+      "title_en": "Set APP_PREVIOUS_KEYS when rotating APP_KEY to avoid breaking encrypted data",
+      "summary_bn": "নতুন APP_KEY সেট করলে পুরনো কী APP_PREVIOUS_KEYS-এ কমা দিয়ে রাখলে পুরনো কুকি, Signed URL এবং crypt.Encrypted কলাম ডিক্রিপ্ট হতে থাকবে।",
+      "track": "laravel-go",
+      "category": "authentication",
+      "group_id": "tips-laravel-go",
+      "group_order": 14,
+      "order_in_group": 8,
+      "tags": [
+        "encryption",
+        "security",
+        "app-key",
+        "quick-tip",
+        "laravel-go"
+      ],
+      "difficulty": "beginner",
+      "framework_version": "0.7.0",
+      "verified_at": "2026-12-29",
+      "read_time_min": 2,
+      "status": "verified",
+      "related_guide": null,
+      "related_guide_status": null,
+      "sources": [
+        {
+          "label": "Laravel Go Official Docs - Encryption",
+          "url": "https://laravel.com/go/docs/encryption",
+          "kind": "official-docs"
+        }
+      ],
+      "content_path": "bn/quick-tip/tip-go-app-previous-keys-rotation.md",
+      "sha256": "5eb3ed8893647be9d8877b7eb5947e38b33aae7e3296a9fe0aad945e1585372e",
+      "order": 50
     }
   ]
 }

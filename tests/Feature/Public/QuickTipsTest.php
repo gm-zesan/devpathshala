@@ -8,9 +8,13 @@ use Inertia\Testing\AssertableInertia as Assert;
 it('renders quick tips hub with all 39 verified tips and filters', function (): void {
     $this->artisan('kb:sync')->assertSuccessful();
 
-    /** @var array{verified_count: int} $tipsJson */
+    /** @var array{verified_count: int, tips: list<array{category?: string, status?: string}>} $tipsJson */
     $tipsJson = json_decode(File::get(base_path('kb/data/quick-tips.json')), true, 512, JSON_THROW_ON_ERROR);
     $expectedTotal = (int) $tipsJson['verified_count'];
+    $expectedRoutingCount = collect($tipsJson['tips'])
+        ->where('category', 'routing')
+        ->whereIn('status', ['verified', 'published'])
+        ->count();
 
     $this->get(route('tips.index'))
         ->assertOk()
@@ -25,7 +29,7 @@ it('renders quick tips hub with all 39 verified tips and filters', function (): 
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('public/tips/index')
-            ->has('tips', 5)
+            ->has('tips', $expectedRoutingCount)
             ->where('filters.category', 'routing')
         );
 
