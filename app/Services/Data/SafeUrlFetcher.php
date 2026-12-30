@@ -39,12 +39,29 @@ class SafeUrlFetcher
             return;
         }
 
+        $resolvedIps = [];
         $ips = @gethostbynamel($host);
         if (is_array($ips)) {
-            foreach ($ips as $ip) {
-                if (! $this->isPublicIp($ip)) {
-                    throw new InvalidArgumentException('Host resolves to a private or reserved IP address.');
+            $resolvedIps = $ips;
+        }
+
+        if (function_exists('dns_get_record')) {
+            $records = @dns_get_record($host, DNS_A | DNS_AAAA);
+            if (is_array($records)) {
+                foreach ($records as $record) {
+                    if (isset($record['ip']) && is_string($record['ip'])) {
+                        $resolvedIps[] = $record['ip'];
+                    }
+                    if (isset($record['ipv6']) && is_string($record['ipv6'])) {
+                        $resolvedIps[] = $record['ipv6'];
+                    }
                 }
+            }
+        }
+
+        foreach (array_unique($resolvedIps) as $ip) {
+            if (! $this->isPublicIp($ip)) {
+                throw new InvalidArgumentException('Host resolves to a private or reserved IP address.');
             }
         }
     }
@@ -93,8 +110,20 @@ class SafeUrlFetcher
 
     private function isPublicIp(string $ip): bool
     {
+        $normalized = strtolower(trim($ip, '[]'));
+        if (str_starts_with($normalized, '::ffff:')) {
+            $mappedIpv4 = substr($normalized, 7);
+            if (filter_var($mappedIpv4, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
+                return filter_var(
+                    $mappedIpv4,
+                    FILTER_VALIDATE_IP,
+                    FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+                ) !== false;
+            }
+        }
+
         return filter_var(
-            $ip,
+            $normalized,
             FILTER_VALIDATE_IP,
             FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
         ) !== false;

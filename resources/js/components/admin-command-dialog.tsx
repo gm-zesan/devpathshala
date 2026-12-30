@@ -101,22 +101,6 @@ export function AdminCommandDialog({
                 kind: 'action',
             },
             {
-                id: 'nav-preview',
-                group: 'System & Actions',
-                title: 'Markdown Preview',
-                subtitle: 'Test live Markdown rendering',
-                href: '/admin/preview',
-                kind: 'action',
-            },
-            {
-                id: 'nav-search-health',
-                group: 'System & Actions',
-                title: 'Search Index Health (FTS5)',
-                subtitle: 'Inspect and rebuild search index',
-                href: '/admin/search-health',
-                kind: 'action',
-            },
-            {
                 id: 'nav-settings-profile',
                 group: 'System & Actions',
                 title: 'Profile Settings',

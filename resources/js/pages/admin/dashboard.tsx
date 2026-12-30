@@ -4,7 +4,6 @@ import {
     ArrowRight,
     BookText,
     Clock,
-    Eye,
     FolderTree,
     Languages,
     Lightbulb,
@@ -638,32 +637,12 @@ export default function AdminDashboard({
                                     <ArrowRight className="size-3.5 text-zinc-400" />
                                 </Link>
                                 <Link
-                                    href="/admin/preview"
-                                    className="flex items-center justify-between rounded-lg border border-zinc-200/80 px-3.5 py-2.5 text-xs font-medium text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800/50"
-                                >
-                                    <span className="flex items-center gap-2">
-                                        <Eye className="size-3.5 text-zinc-500" />
-                                        Test Markdown Preview
-                                    </span>
-                                    <ArrowRight className="size-3.5 text-zinc-400" />
-                                </Link>
-                                <Link
                                     href="/admin/tracks"
                                     className="flex items-center justify-between rounded-lg border border-zinc-200/80 px-3.5 py-2.5 text-xs font-medium text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800/50"
                                 >
                                     <span className="flex items-center gap-2">
                                         <FolderTree className="size-3.5 text-zinc-500" />
                                         Order Track Modules
-                                    </span>
-                                    <ArrowRight className="size-3.5 text-zinc-400" />
-                                </Link>
-                                <Link
-                                    href="/admin/search-health"
-                                    className="flex items-center justify-between rounded-lg border border-zinc-200/80 px-3.5 py-2.5 text-xs font-medium text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800/50"
-                                >
-                                    <span className="flex items-center gap-2">
-                                        <Activity className="size-3.5 text-zinc-500" />
-                                        Search Index Health
                                     </span>
                                     <ArrowRight className="size-3.5 text-zinc-400" />
                                 </Link>
