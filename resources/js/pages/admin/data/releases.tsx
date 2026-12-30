@@ -1,6 +1,13 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import { Lock, Pencil } from 'lucide-react';
 import { useState } from 'react';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 
 interface AdminReleaseRow {
     id: number;
@@ -14,6 +21,7 @@ interface AdminReleaseRow {
     breaking_changes_en: string[];
     summary_locked: boolean;
     needs_summary: boolean;
+    is_published: boolean;
 }
 
 export default function AdminReleasesPage({
@@ -67,104 +75,118 @@ export default function AdminReleasesPage({
                     </p>
                 </header>
 
-                {editing && (
-                    <form
-                        onSubmit={submit}
-                        className="space-y-4 rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950"
-                    >
-                        <div className="font-mono text-sm font-semibold">
-                            Editing {editing.framework} v{editing.version}
-                        </div>
+                <Dialog
+                    open={editing !== null}
+                    onOpenChange={(open) => {
+                        if (!open) setEditing(null);
+                    }}
+                >
+                    <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+                        <DialogHeader>
+                            <DialogTitle className="font-mono">
+                                Edit {editing?.framework} v{editing?.version}
+                            </DialogTitle>
+                            <DialogDescription>
+                                Saving locks the summary so automated refreshes
+                                will not overwrite your notes.
+                            </DialogDescription>
+                        </DialogHeader>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <label className="block space-y-1 text-xs">
-                                <span className="font-mono text-zinc-500">
-                                    Highlights EN (one per line)
-                                </span>
-                                <textarea
-                                    rows={4}
-                                    value={form.data.highlights_en.join('\n')}
-                                    onChange={(e) =>
-                                        form.setData(
-                                            'highlights_en',
-                                            e.target.value.split('\n'),
-                                        )
-                                    }
-                                    className="w-full rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
-                                />
-                            </label>
-                            <label className="block space-y-1 text-xs">
-                                <span className="font-mono text-zinc-500">
-                                    Highlights BN (one per line)
-                                </span>
-                                <textarea
-                                    rows={4}
-                                    value={form.data.highlights_bn.join('\n')}
-                                    onChange={(e) =>
-                                        form.setData(
-                                            'highlights_bn',
-                                            e.target.value.split('\n'),
-                                        )
-                                    }
-                                    className="w-full rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
-                                />
-                            </label>
-                            <label className="block space-y-1 text-xs">
-                                <span className="font-mono text-zinc-500">
-                                    Breaking Changes EN (one per line)
-                                </span>
-                                <textarea
-                                    rows={3}
-                                    value={form.data.breaking_changes_en.join(
-                                        '\n',
-                                    )}
-                                    onChange={(e) =>
-                                        form.setData(
-                                            'breaking_changes_en',
-                                            e.target.value.split('\n'),
-                                        )
-                                    }
-                                    className="w-full rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
-                                />
-                            </label>
-                            <label className="block space-y-1 text-xs">
-                                <span className="font-mono text-zinc-500">
-                                    Breaking Changes BN (one per line)
-                                </span>
-                                <textarea
-                                    rows={3}
-                                    value={form.data.breaking_changes_bn.join(
-                                        '\n',
-                                    )}
-                                    onChange={(e) =>
-                                        form.setData(
-                                            'breaking_changes_bn',
-                                            e.target.value.split('\n'),
-                                        )
-                                    }
-                                    className="w-full rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
-                                />
-                            </label>
-                        </div>
+                        <form onSubmit={submit} className="space-y-4">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                <label className="block space-y-1 text-xs">
+                                    <span className="font-mono text-zinc-500">
+                                        Highlights EN (one per line)
+                                    </span>
+                                    <textarea
+                                        rows={4}
+                                        value={form.data.highlights_en.join(
+                                            '\n',
+                                        )}
+                                        onChange={(e) =>
+                                            form.setData(
+                                                'highlights_en',
+                                                e.target.value.split('\n'),
+                                            )
+                                        }
+                                        className="w-full rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
+                                    />
+                                </label>
+                                <label className="block space-y-1 text-xs">
+                                    <span className="font-mono text-zinc-500">
+                                        Highlights BN (one per line)
+                                    </span>
+                                    <textarea
+                                        rows={4}
+                                        value={form.data.highlights_bn.join(
+                                            '\n',
+                                        )}
+                                        onChange={(e) =>
+                                            form.setData(
+                                                'highlights_bn',
+                                                e.target.value.split('\n'),
+                                            )
+                                        }
+                                        className="w-full rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
+                                    />
+                                </label>
+                                <label className="block space-y-1 text-xs">
+                                    <span className="font-mono text-zinc-500">
+                                        Breaking Changes EN (one per line)
+                                    </span>
+                                    <textarea
+                                        rows={3}
+                                        value={form.data.breaking_changes_en.join(
+                                            '\n',
+                                        )}
+                                        onChange={(e) =>
+                                            form.setData(
+                                                'breaking_changes_en',
+                                                e.target.value.split('\n'),
+                                            )
+                                        }
+                                        className="w-full rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
+                                    />
+                                </label>
+                                <label className="block space-y-1 text-xs">
+                                    <span className="font-mono text-zinc-500">
+                                        Breaking Changes BN (one per line)
+                                    </span>
+                                    <textarea
+                                        rows={3}
+                                        value={form.data.breaking_changes_bn.join(
+                                            '\n',
+                                        )}
+                                        onChange={(e) =>
+                                            form.setData(
+                                                'breaking_changes_bn',
+                                                e.target.value.split('\n'),
+                                            )
+                                        }
+                                        className="w-full rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
+                                    />
+                                </label>
+                            </div>
 
-                        <div className="flex gap-2">
-                            <button
-                                type="submit"
-                                disabled={form.processing}
-                                className="rounded-md bg-zinc-950 px-4 py-1.5 text-xs font-medium text-white dark:bg-white dark:text-zinc-950"
-                            >
-                                Save & Lock
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setEditing(null)}
-                                className="rounded-md border border-zinc-200 px-4 py-1.5 text-xs dark:border-zinc-800"
-                            >
-                                Cancel
-                            </button>
-                        </div>
-                    </form>
-                )}
+                            <div className="flex justify-end gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setEditing(null)}
+                                    className="rounded-md border border-zinc-200 px-4 py-1.5 text-xs dark:border-zinc-800"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    disabled={form.processing}
+                                    className="rounded-md bg-zinc-950 px-4 py-1.5 text-xs font-medium text-white dark:bg-white dark:text-zinc-950"
+                                >
+                                    Save & Lock
+                                </button>
+                            </div>
+                        </form>
+                    </DialogContent>
+                </Dialog>
 
                 <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
                     <table className="w-full border-collapse text-left text-sm">
@@ -174,6 +196,7 @@ export default function AdminReleasesPage({
                                 <th className="p-3">Version</th>
                                 <th className="p-3">Released</th>
                                 <th className="p-3">Summary</th>
+                                <th className="p-3">Status</th>
                                 <th className="p-3 text-right">Edit</th>
                             </tr>
                         </thead>
@@ -196,6 +219,23 @@ export default function AdminReleasesPage({
                                                 ? 'needs summary'
                                                 : `${rel.highlights_en.length} highlights`}
                                         </span>
+                                    </td>
+                                    <td className="p-3">
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                router.patch(
+                                                    `/admin/releases/${rel.id}/publish`,
+                                                    {},
+                                                    { preserveScroll: true },
+                                                )
+                                            }
+                                            className="rounded border border-zinc-300 px-2 py-0.5 dark:border-zinc-700"
+                                        >
+                                            {rel.is_published
+                                                ? 'published'
+                                                : 'draft'}
+                                        </button>
                                     </td>
                                     <td className="p-3 text-right">
                                         <button

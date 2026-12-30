@@ -1,17 +1,12 @@
 import { Link } from '@inertiajs/react';
 import { useLocale } from '@/hooks/use-locale';
 
-type DataTabKey = 'benchmarks' | 'stats' | 'releases' | 'resources';
+type DataTabKey = 'stats' | 'releases' | 'resources';
 
 export function DataTabs({ active }: { active: DataTabKey }) {
     const { t, localeUrl } = useLocale();
 
     const tabs: { key: DataTabKey; href: string; label: string }[] = [
-        {
-            key: 'benchmarks',
-            href: localeUrl('/benchmarks'),
-            label: t('nav.benchmarks'),
-        },
         { key: 'stats', href: localeUrl('/stats'), label: t('nav.stats') },
         {
             key: 'releases',

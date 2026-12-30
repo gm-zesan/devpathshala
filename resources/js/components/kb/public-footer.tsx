@@ -174,14 +174,6 @@ export function PublicFooter() {
                             <ul className="mt-4 space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400">
                                 <li>
                                     <Link
-                                        href={localeUrl('/benchmarks')}
-                                        className="transition-colors hover:text-zinc-950 dark:hover:text-white"
-                                    >
-                                        {t('nav.benchmarks')}
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
                                         href={localeUrl('/stats')}
                                         className="transition-colors hover:text-zinc-950 dark:hover:text-white"
                                     >

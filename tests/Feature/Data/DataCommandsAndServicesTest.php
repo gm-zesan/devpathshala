@@ -173,7 +173,14 @@ it('refreshes releases from annotated and lightweight git tags without overwriti
 
     $newRel = Release::query()->where('framework', 'laravel-rust')->where('version', '0.8.0')->first();
     expect($newRel?->needs_summary)->toBeTrue()
+        ->and($newRel?->is_published)->toBeFalse()
         ->and($newRel?->git_tag_kind)->toBe('lightweight');
+
+    $this->get('/en/releases?framework=laravel-rust')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('releases', fn ($rows) => collect($rows)->pluck('version')->doesntContain('0.8.0'))
+        );
 });
 
 it('creates draft news items without duplicating by source_url and records 429 as unknown in link checker', function (): void {

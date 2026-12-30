@@ -21,7 +21,6 @@ it('blocks guests from admin data pages and refresh endpoints', function (): voi
     $this->post('/admin/data/refresh/stats')->assertRedirect();
     $this->get('/admin/blog')->assertRedirect();
     $this->get('/admin/resources')->assertRedirect();
-    $this->get('/admin/benchmarks')->assertRedirect();
     $this->get('/admin/releases')->assertRedirect();
 });
 

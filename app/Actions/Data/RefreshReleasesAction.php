@@ -330,6 +330,7 @@ class RefreshReleasesAction
                 'changes_verified' => $changesVerified,
                 'summary_locked' => false,
                 'needs_summary' => true,
+                'is_published' => false,
                 'fetched_at' => CarbonImmutable::now('UTC'),
             ]);
             $created++;

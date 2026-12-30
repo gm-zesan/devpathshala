@@ -355,18 +355,14 @@ export default function AdminBlogFormPage({
                                                 article
                                             </option>
                                             <option value="video">video</option>
-                                            <option value="announcement">
-                                                announcement
-                                            </option>
-                                            <option value="release">
-                                                release
-                                            </option>
-                                            <option value="benchmark">
-                                                benchmark
-                                            </option>
-                                            <option value="package">
-                                                package
-                                            </option>
+                                            {form.data.kind !== 'article' &&
+                                                form.data.kind !== 'video' && (
+                                                    <option
+                                                        value={form.data.kind}
+                                                    >
+                                                        {form.data.kind}
+                                                    </option>
+                                                )}
                                         </select>
                                     </label>
                                 </div>

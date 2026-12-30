@@ -40,7 +40,6 @@ class SitemapController extends Controller
             ];
 
             $dataPages = [
-                ['path' => '/benchmarks', 'priority' => '0.85'],
                 ['path' => '/stats', 'priority' => '0.85'],
                 ['path' => '/releases', 'priority' => '0.85'],
                 ['path' => '/blog', 'priority' => '0.85'],

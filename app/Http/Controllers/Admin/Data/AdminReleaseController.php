@@ -31,6 +31,7 @@ class AdminReleaseController extends Controller
                 'breaking_changes_en' => $r->breaking_changes_en ?? [],
                 'summary_locked' => $r->summary_locked,
                 'needs_summary' => $r->needs_summary,
+                'is_published' => $r->is_published,
             ])->all();
 
         return Inertia::render('admin/data/releases', [
@@ -52,5 +53,12 @@ class AdminReleaseController extends Controller
         ]);
 
         return back()->with('success', 'Release summary updated and locked.');
+    }
+
+    public function togglePublish(Release $release): RedirectResponse
+    {
+        $release->update(['is_published' => ! $release->is_published]);
+
+        return back()->with('success', 'Release visibility updated.');
     }
 }

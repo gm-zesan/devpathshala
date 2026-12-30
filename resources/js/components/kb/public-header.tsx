@@ -89,12 +89,6 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
 
     const ecosystemLinks = [
         {
-            href: localeUrl('/benchmarks'),
-            path: '/benchmarks',
-            label: t('nav.benchmarks'),
-            desc: t('nav.benchmarks_desc'),
-        },
-        {
             href: localeUrl('/stats'),
             path: '/stats',
             label: t('nav.stats'),

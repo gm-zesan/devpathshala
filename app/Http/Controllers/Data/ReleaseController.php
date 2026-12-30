@@ -27,6 +27,7 @@ class ReleaseController extends Controller
             : 'all';
 
         $allReleases = Release::query()
+            ->published()
             ->orderByDesc('released_at')
             ->orderByDesc('id')
             ->get();

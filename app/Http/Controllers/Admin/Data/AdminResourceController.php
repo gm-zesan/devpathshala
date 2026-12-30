@@ -48,7 +48,11 @@ class AdminResourceController extends Controller
 
         return Inertia::render('admin/data/resources', [
             'categoryFilter' => $categoryFilter,
-            'categories' => array_map(fn (ResourceCategory $c) => $c->value, ResourceCategory::cases()),
+            'categories' => [
+                ResourceCategory::Documentation->value,
+                ResourceCategory::Packages->value,
+                ResourceCategory::Video->value,
+            ],
             'resources' => $resources,
         ]);
     }

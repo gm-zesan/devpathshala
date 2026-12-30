@@ -224,6 +224,13 @@ export default function AdminResourcesPage({
                                             {c}
                                         </option>
                                     ))}
+                                    {!categories.includes(
+                                        form.data.category,
+                                    ) && (
+                                        <option value={form.data.category}>
+                                            {form.data.category}
+                                        </option>
+                                    )}
                                 </select>
                                 <textarea
                                     rows={2}

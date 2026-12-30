@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\Data\AdminBenchmarkController;
 use App\Http\Controllers\Admin\Data\AdminBlogController;
 use App\Http\Controllers\Admin\Data\AdminReleaseController;
 use App\Http\Controllers\Admin\Data\AdminResourceController;
@@ -16,7 +15,6 @@ use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController
 use App\Http\Controllers\Admin\SyncController as AdminSyncController;
 use App\Http\Controllers\Admin\TrackController as AdminTrackController;
 use App\Http\Controllers\ArticleController;
-use App\Http\Controllers\Data\BenchmarkController;
 use App\Http\Controllers\Data\BlogController;
 use App\Http\Controllers\Data\ReleaseController;
 use App\Http\Controllers\Data\ResourceController;
@@ -57,9 +55,6 @@ Route::get('/tracks/{track}', TrackController::class)
     ->name('tracks.show');
 Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
 Route::get('/tips/{article}', [QuickTipController::class, 'show'])->name('tips.show');
-Route::get('/benchmarks', [BenchmarkController::class, 'index'])->name('benchmarks.index');
-Route::get('/benchmarks/export.csv', [BenchmarkController::class, 'exportCsv'])->name('benchmarks.export.csv');
-Route::get('/benchmarks/export.json', [BenchmarkController::class, 'exportJson'])->name('benchmarks.export.json');
 Route::get('/stats', StatsController::class)->name('stats.index');
 Route::get('/releases', ReleaseController::class)->name('releases.index');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
@@ -96,9 +91,6 @@ Route::prefix('en')->name('en.')->group(function (): void {
         ->name('tracks.show');
     Route::get('/tips', [QuickTipController::class, 'index'])->name('tips.index');
     Route::get('/tips/{article}', [QuickTipController::class, 'show'])->name('tips.show');
-    Route::get('/benchmarks', [BenchmarkController::class, 'index'])->name('benchmarks.index');
-    Route::get('/benchmarks/export.csv', [BenchmarkController::class, 'exportCsv'])->name('benchmarks.export.csv');
-    Route::get('/benchmarks/export.json', [BenchmarkController::class, 'exportJson'])->name('benchmarks.export.json');
     Route::get('/stats', StatsController::class)->name('stats.index');
     Route::get('/releases', ReleaseController::class)->name('releases.index');
     Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
@@ -197,12 +189,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('/resources/{resource}/publish', [AdminResourceController::class, 'togglePublish'])->name('data.resources.publish');
     Route::delete('/resources/{resource}', [AdminResourceController::class, 'destroy'])->name('data.resources.destroy');
 
-    Route::get('/benchmarks', [AdminBenchmarkController::class, 'index'])->name('data.benchmarks.index');
-    Route::patch('/benchmarks/datasets/{dataset}/toggle', [AdminBenchmarkController::class, 'toggleDataset'])->name('data.benchmarks.datasets.toggle');
-    Route::patch('/benchmarks/tests/{test}/toggle', [AdminBenchmarkController::class, 'toggleTest'])->name('data.benchmarks.tests.toggle');
-
     Route::get('/releases', [AdminReleaseController::class, 'index'])->name('data.releases.index');
     Route::put('/releases/{release}', [AdminReleaseController::class, 'update'])->name('data.releases.update');
+    Route::patch('/releases/{release}/publish', [AdminReleaseController::class, 'togglePublish'])->name('data.releases.publish');
 });
 
 Route::middleware(['auth', 'verified'])->group(function (): void {

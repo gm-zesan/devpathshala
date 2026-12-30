@@ -181,16 +181,21 @@ class GithubClient
 
         $markdown = $response->body();
         $sections = [];
-        $parts = preg_split('/^##\s+\[?v?([0-9]+\.[0-9]+\.[0-9]+[^\s\]]*)\]?(?:\s*[-–—]\s*([0-9]{4}-[0-9]{2}-[0-9]{2}))?.*$/m', $markdown, -1, PREG_SPLIT_DELIM_CAPTURE);
 
-        if (! is_array($parts)) {
+        if (preg_match_all('/^##\s+\[?v?([0-9]+\.[0-9]+\.[0-9]+[^\s\]]*)\]?(?:\s*[-–—]\s*([0-9]{4}-[0-9]{2}-[0-9]{2}))?.*$/m', $markdown, $matches, PREG_OFFSET_CAPTURE) === false) {
             return [];
         }
 
-        for ($i = 1; $i + 2 < count($parts); $i += 3) {
-            $version = trim($parts[$i]);
-            $date = trim($parts[$i + 1]) !== '' ? trim($parts[$i + 1]) : null;
-            $body = trim($parts[$i + 2]);
+        $count = count($matches[0]);
+        for ($i = 0; $i < $count; $i++) {
+            $version = trim($matches[1][$i][0]);
+            $rawDate = isset($matches[2][$i]) ? trim((string) $matches[2][$i][0]) : '';
+            $date = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawDate) === 1 ? $rawDate : null;
+
+            $startPos = $matches[0][$i][1] + strlen($matches[0][$i][0]);
+            $endPos = ($i + 1 < $count) ? $matches[0][$i + 1][1] : strlen($markdown);
+            $body = trim(substr($markdown, $startPos, $endPos - $startPos));
+
             $sections[$version] = [
                 'date' => $date,
                 'body' => $body,

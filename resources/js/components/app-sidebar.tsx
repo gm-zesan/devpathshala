@@ -100,11 +100,6 @@ const adminDataItems: SidebarNavItem[] = [
         icon: Link2,
     },
     {
-        title: 'Benchmarks',
-        href: '/admin/benchmarks',
-        icon: BarChart3,
-    },
-    {
         title: 'Releases',
         href: '/admin/releases',
         icon: GitBranch,

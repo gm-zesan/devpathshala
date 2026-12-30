@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\Data\Framework;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Release extends Model
@@ -33,6 +34,7 @@ class Release extends Model
         'changes_verified',
         'summary_locked',
         'needs_summary',
+        'is_published',
         'fetched_at',
     ];
 
@@ -53,7 +55,17 @@ class Release extends Model
             'changes_verified' => 'boolean',
             'summary_locked' => 'boolean',
             'needs_summary' => 'boolean',
+            'is_published' => 'boolean',
             'fetched_at' => 'datetime',
         ];
+    }
+
+    /**
+     * @param  Builder<Release>  $query
+     * @return Builder<Release>
+     */
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('is_published', true);
     }
 }
