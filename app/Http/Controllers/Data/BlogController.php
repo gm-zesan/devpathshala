@@ -247,14 +247,21 @@ class BlogController extends Controller
             ? 'Articles, cross-posts and official Laravel Rust & Laravel Go news.'
             : 'Laravel Rust ও Laravel Go নিবন্ধ, লেখা এবং অফিশিয়াল খবর।';
 
+        $iconUrl = url('/apple-touch-icon.png');
         $lines = [
             '<?xml version="1.0" encoding="UTF-8"?>',
+            '<?xml-stylesheet type="text/xsl" href="/rss.xsl"?>',
             '<rss version="2.0">',
             '  <channel>',
             '    <title>'.htmlspecialchars($channelTitle, ENT_XML1 | ENT_COMPAT, 'UTF-8').'</title>',
             '    <link>'.htmlspecialchars($channelLink, ENT_XML1 | ENT_COMPAT, 'UTF-8').'</link>',
             '    <description>'.htmlspecialchars($channelDesc, ENT_XML1 | ENT_COMPAT, 'UTF-8').'</description>',
             "    <language>{$locale}</language>",
+            '    <image>',
+            '      <url>'.htmlspecialchars($iconUrl, ENT_XML1 | ENT_COMPAT, 'UTF-8').'</url>',
+            '      <title>'.htmlspecialchars($channelTitle, ENT_XML1 | ENT_COMPAT, 'UTF-8').'</title>',
+            '      <link>'.htmlspecialchars($channelLink, ENT_XML1 | ENT_COMPAT, 'UTF-8').'</link>',
+            '    </image>',
         ];
 
         foreach ($items as $item) {
