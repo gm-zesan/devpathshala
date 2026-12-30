@@ -1,4 +1,10 @@
 import { AlertTriangle, Clock } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+    DURATION,
+    EASE_ENTER,
+    useSafeReducedMotion,
+} from '@/components/motion';
 import type { LastUpdated, Locale } from '@/types/data';
 
 export function formatDhakaDateTime(
@@ -43,16 +49,40 @@ export function LastUpdatedBadge({
     lastUpdated: LastUpdated;
     locale: Locale;
 }) {
-    const label =
-        locale === 'en' ? 'Last updated:' : 'সর্বশেষ হালনাগাদ:';
+    const reducedMotion = useSafeReducedMotion();
+    const label = locale === 'en' ? 'Last updated:' : 'সর্বশেষ হালনাগাদ:';
 
     return (
         <div className="space-y-3">
             <div className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
                 <Clock className="size-3.5 shrink-0 text-zinc-500" />
-                <span>
-                    {label} {formatDhakaDateTime(lastUpdated.at, locale)}
-                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                        key={lastUpdated.at ?? 'none'}
+                        initial={
+                            reducedMotion ? { opacity: 1 } : { opacity: 0 }
+                        }
+                        animate={{
+                            opacity: 1,
+                            transition: reducedMotion
+                                ? { duration: 0 }
+                                : {
+                                      duration: DURATION.color,
+                                      ease: EASE_ENTER,
+                                  },
+                        }}
+                        exit={
+                            reducedMotion
+                                ? { opacity: 0, transition: { duration: 0 } }
+                                : {
+                                      opacity: 0,
+                                      transition: { duration: 0.1 },
+                                  }
+                        }
+                    >
+                        {label} {formatDhakaDateTime(lastUpdated.at, locale)}
+                    </motion.span>
+                </AnimatePresence>
             </div>
 
             {lastUpdated.lastRunFailed && (

@@ -11,6 +11,15 @@ import {
     Mail,
     RefreshCw,
 } from 'lucide-react';
+import { motion } from 'motion/react';
+import {
+    AnimatedNumber,
+    DURATION,
+    EASE_PREMIUM_ENTER,
+    StaggerGroup,
+    StaggerItem,
+    useSafeReducedMotion,
+} from '@/components/motion';
 import type { TrackSummary } from '@/types/kb';
 
 type RecentArticleRow = {
@@ -87,6 +96,8 @@ export default function AdminDashboard({
         finished_at_dhaka: string | null;
     } | null;
 }) {
+    const reducedMotion = useSafeReducedMotion();
+    const plainInt = (n: number) => String(Math.round(n));
     const totalCurriculumLessons = trackProgress.reduce(
         (acc, t) => acc + t.total_count,
         0,
@@ -143,8 +154,15 @@ export default function AdminDashboard({
                 </header>
 
                 {/* 4-column KPI strip */}
-                <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                <StaggerGroup
+                    as="section"
+                    className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+                >
+                    <StaggerItem
+                        key="kpi-articles"
+                        index={0}
+                        className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+                    >
                         <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                                 Guides & Articles
@@ -152,7 +170,10 @@ export default function AdminDashboard({
                             <BookText className="size-4 text-zinc-400 dark:text-zinc-500" />
                         </div>
                         <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
-                            {stats.articlesCount}
+                            <AnimatedNumber
+                                value={stats.articlesCount}
+                                format={plainInt}
+                            />
                         </p>
                         <div className="mt-3 space-y-1.5">
                             <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
@@ -162,15 +183,37 @@ export default function AdminDashboard({
                                 published
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                                <div
+                                <motion.div
+                                    initial={
+                                        reducedMotion
+                                            ? { scaleX: 1 }
+                                            : { scaleX: 0 }
+                                    }
+                                    animate={{ scaleX: 1 }}
+                                    transition={
+                                        reducedMotion
+                                            ? { duration: 0 }
+                                            : {
+                                                  duration: DURATION.bar,
+                                                  delay: 0,
+                                                  ease: EASE_PREMIUM_ENTER,
+                                              }
+                                    }
                                     className="h-full rounded-full bg-zinc-950 dark:bg-white"
-                                    style={{ width: `${articlesPercent}%` }}
+                                    style={{
+                                        width: `${articlesPercent}%`,
+                                        transformOrigin: 'left center',
+                                    }}
                                 />
                             </div>
                         </div>
-                    </div>
+                    </StaggerItem>
 
-                    <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                    <StaggerItem
+                        key="kpi-tips"
+                        index={1}
+                        className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+                    >
                         <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                                 Quick Tips
@@ -178,19 +221,44 @@ export default function AdminDashboard({
                             <Lightbulb className="size-4 text-zinc-400 dark:text-zinc-500" />
                         </div>
                         <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
-                            {stats.quickTipsCount}
+                            <AnimatedNumber
+                                value={stats.quickTipsCount}
+                                format={plainInt}
+                            />
                         </p>
                         <div className="mt-3 space-y-1.5">
                             <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
                                 All categorized and active
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                                <div className="h-full w-full rounded-full bg-zinc-950 dark:bg-white" />
+                                <motion.div
+                                    initial={
+                                        reducedMotion
+                                            ? { scaleX: 1 }
+                                            : { scaleX: 0 }
+                                    }
+                                    animate={{ scaleX: 1 }}
+                                    transition={
+                                        reducedMotion
+                                            ? { duration: 0 }
+                                            : {
+                                                  duration: DURATION.bar,
+                                                  delay: 0.04,
+                                                  ease: EASE_PREMIUM_ENTER,
+                                              }
+                                    }
+                                    style={{ transformOrigin: 'left center' }}
+                                    className="h-full w-full rounded-full bg-zinc-950 dark:bg-white"
+                                />
                             </div>
                         </div>
-                    </div>
+                    </StaggerItem>
 
-                    <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                    <StaggerItem
+                        key="kpi-curriculum"
+                        index={2}
+                        className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+                    >
                         <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                                 Curriculum Progress
@@ -198,22 +266,48 @@ export default function AdminDashboard({
                             <Clock className="size-4 text-zinc-400 dark:text-zinc-500" />
                         </div>
                         <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
-                            {curriculumPercent}%
+                            <AnimatedNumber
+                                value={curriculumPercent}
+                                format={plainInt}
+                                suffix="%"
+                            />
                         </p>
                         <div className="mt-3 space-y-1.5">
                             <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
                                 {stats.plannedLessonsCount} planned lessons
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                                <div
+                                <motion.div
+                                    initial={
+                                        reducedMotion
+                                            ? { scaleX: 1 }
+                                            : { scaleX: 0 }
+                                    }
+                                    animate={{ scaleX: 1 }}
+                                    transition={
+                                        reducedMotion
+                                            ? { duration: 0 }
+                                            : {
+                                                  duration: DURATION.bar,
+                                                  delay: 0.08,
+                                                  ease: EASE_PREMIUM_ENTER,
+                                              }
+                                    }
                                     className="h-full rounded-full bg-zinc-950 dark:bg-white"
-                                    style={{ width: `${curriculumPercent}%` }}
+                                    style={{
+                                        width: `${curriculumPercent}%`,
+                                        transformOrigin: 'left center',
+                                    }}
                                 />
                             </div>
                         </div>
-                    </div>
+                    </StaggerItem>
 
-                    <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                    <StaggerItem
+                        key="kpi-fts"
+                        index={3}
+                        className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+                    >
                         <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                                 Search Index (FTS5)
@@ -221,7 +315,15 @@ export default function AdminDashboard({
                             <Activity className="size-4 text-zinc-400 dark:text-zinc-500" />
                         </div>
                         <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-white">
-                            {stats.ftsCount} / {stats.publicListedCount}
+                            <AnimatedNumber
+                                value={stats.ftsCount}
+                                format={plainInt}
+                            />{' '}
+                            /{' '}
+                            <AnimatedNumber
+                                value={stats.publicListedCount}
+                                format={plainInt}
+                            />
                         </p>
                         <div className="mt-3 space-y-1.5">
                             <p className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
@@ -239,19 +341,40 @@ export default function AdminDashboard({
                                 </span>
                             </p>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                                <div
+                                <motion.div
+                                    initial={
+                                        reducedMotion
+                                            ? { scaleX: 1 }
+                                            : { scaleX: 0 }
+                                    }
+                                    animate={{ scaleX: 1 }}
+                                    transition={
+                                        reducedMotion
+                                            ? { duration: 0 }
+                                            : {
+                                                  duration: DURATION.bar,
+                                                  delay: 0.12,
+                                                  ease: EASE_PREMIUM_ENTER,
+                                              }
+                                    }
                                     className="h-full rounded-full bg-zinc-950 dark:bg-white"
-                                    style={{ width: `${ftsPercent}%` }}
+                                    style={{
+                                        width: `${ftsPercent}%`,
+                                        transformOrigin: 'left center',
+                                    }}
                                 />
                             </div>
                         </div>
-                    </div>
-                </section>
+                    </StaggerItem>
+                </StaggerGroup>
 
                 {/* Balanced 2-column grid */}
-                <section className="grid gap-6 xl:grid-cols-12">
+                <StaggerGroup
+                    as="section"
+                    className="grid gap-6 xl:grid-cols-12"
+                >
                     {/* Left 8 cols: Recent Guides activity table */}
-                    <div className="xl:col-span-8">
+                    <StaggerItem index={0} className="xl:col-span-8">
                         <div className="overflow-hidden rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900/40">
                             <div className="flex items-center justify-between border-b border-zinc-200/80 px-5 py-4 dark:border-zinc-800">
                                 <div>
@@ -294,7 +417,7 @@ export default function AdminDashboard({
                                         {recentArticles.map((article) => (
                                             <tr
                                                 key={article.id}
-                                                className="group transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40"
+                                                className="group transition-colors duration-150 focus-within:bg-zinc-50/80 hover:bg-zinc-50/80 dark:focus-within:bg-zinc-800/40 dark:hover:bg-zinc-800/40"
                                             >
                                                 <td className="min-w-[180px] px-4 py-3.5">
                                                     <div className="flex items-center gap-2">
@@ -347,7 +470,7 @@ export default function AdminDashboard({
                                                 <td className="px-4 py-3.5 text-right whitespace-nowrap">
                                                     <Link
                                                         href={`/admin/articles/${article.id}/edit`}
-                                                        className="text-xs font-medium text-zinc-500 opacity-70 transition-opacity group-hover:opacity-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                                                        className="text-xs font-medium text-zinc-500 opacity-70 transition-opacity duration-150 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-zinc-950 focus-visible:opacity-100 dark:text-zinc-400 dark:hover:text-white"
                                                     >
                                                         Edit
                                                     </Link>
@@ -358,11 +481,14 @@ export default function AdminDashboard({
                                 </table>
                             </div>
                         </div>
-                    </div>
+                    </StaggerItem>
 
                     {/* Right 4 cols: Track Completion Progress + Quick Actions + Last Sync */}
                     <div className="space-y-6 xl:col-span-4">
-                        <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                        <StaggerItem
+                            index={1}
+                            className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+                        >
                             <div className="flex items-center justify-between">
                                 <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
                                     Bilingual & Subscribers
@@ -397,18 +523,24 @@ export default function AdminDashboard({
                                         <span>Newsletter Subscribers</span>
                                     </Link>
                                     <span className="font-mono font-semibold text-zinc-950 tabular-nums dark:text-white">
-                                        {stats.subscribersCount ?? 0}
+                                        <AnimatedNumber
+                                            value={stats.subscribersCount ?? 0}
+                                            format={plainInt}
+                                        />
                                     </span>
                                 </div>
                             </div>
-                        </div>
+                        </StaggerItem>
 
-                        <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                        <StaggerItem
+                            index={2}
+                            className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+                        >
                             <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
                                 Track Completion
                             </h2>
                             <div className="mt-4 space-y-4">
-                                {trackProgress.map((track) => {
+                                {trackProgress.map((track, idx) => {
                                     const pct =
                                         track.total_count > 0
                                             ? Math.round(
@@ -417,6 +549,7 @@ export default function AdminDashboard({
                                                       100,
                                               )
                                             : 0;
+                                    const barDelay = Math.min(idx * 0.04, 0.16);
 
                                     return (
                                         <div key={track.slug}>
@@ -430,18 +563,47 @@ export default function AdminDashboard({
                                                 </span>
                                             </div>
                                             <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                                                <div
+                                                <motion.div
+                                                    initial={
+                                                        reducedMotion
+                                                            ? { scaleX: 1 }
+                                                            : { scaleX: 0 }
+                                                    }
+                                                    whileInView={{
+                                                        scaleX: 1,
+                                                    }}
+                                                    viewport={{
+                                                        once: true,
+                                                        amount: 0.2,
+                                                    }}
+                                                    transition={
+                                                        reducedMotion
+                                                            ? { duration: 0 }
+                                                            : {
+                                                                  duration:
+                                                                      DURATION.bar,
+                                                                  delay: barDelay,
+                                                                  ease: EASE_PREMIUM_ENTER,
+                                                              }
+                                                    }
                                                     className="h-full rounded-full bg-zinc-950 dark:bg-white"
-                                                    style={{ width: `${pct}%` }}
+                                                    style={{
+                                                        width: `${pct}%`,
+                                                        transformOrigin:
+                                                            'left center',
+                                                    }}
                                                 />
                                             </div>
                                         </div>
                                     );
                                 })}
                             </div>
-                        </div>
+                        </StaggerItem>
 
-                        <div className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                        <StaggerItem
+                            index={3}
+                            className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+                        >
                             <div className="flex items-center justify-between">
                                 <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
                                     Quick Actions & Last Sync
@@ -506,9 +668,9 @@ export default function AdminDashboard({
                                     <ArrowRight className="size-3.5 text-zinc-400" />
                                 </Link>
                             </div>
-                        </div>
+                        </StaggerItem>
                     </div>
-                </section>
+                </StaggerGroup>
             </div>
         </>
     );

@@ -319,6 +319,40 @@ html.theme-transitioning * {
         color 220ms ease-out !important;
 }
 
+@keyframes dp-enter {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .dp-stagger-item {
+        animation: dp-enter 480ms cubic-bezier(0.16, 1, 0.3, 1)
+            var(--dp-delay, 0ms) backwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dp-stagger-item {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+@media print {
+    .dp-stagger-item {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
 /* Minimal docs sidebar & TOC scrollbar */
 .docs-scrollbar {
     scrollbar-width: thin;

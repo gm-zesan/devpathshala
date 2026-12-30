@@ -2,6 +2,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft, ImagePlus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { CKEditorField } from '@/components/admin/CKEditorField';
+import { SlidingIndicator } from '@/components/motion';
 
 interface BlogFormItem {
     id: number;
@@ -190,13 +191,16 @@ export default function AdminBlogFormPage({
                                         );
                                     }
                                 }}
-                                className={`rounded-md border px-3 py-1.5 font-mono text-xs ${
+                                className={`relative isolate rounded-md px-3 py-1.5 font-mono text-xs transition-colors duration-150 ${
                                     form.data.entry_type === t
-                                        ? 'border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950'
-                                        : 'border-zinc-200 dark:border-zinc-800'
+                                        ? 'text-white dark:text-zinc-950'
+                                        : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                 }`}
                             >
-                                {t}
+                                {form.data.entry_type === t && (
+                                    <SlidingIndicator layoutId="admin-blog-form-type" />
+                                )}
+                                <span className="relative z-10">{t}</span>
                             </button>
                         ))}
                     </div>
@@ -421,31 +425,43 @@ export default function AdminBlogFormPage({
                     {form.data.entry_type === 'post' && (
                         <div className="space-y-4">
                             <div className="flex items-center justify-between border-b border-zinc-200 pb-2 dark:border-zinc-800">
-                                <span className="font-mono text-xs font-semibold uppercase text-zinc-500">
+                                <span className="font-mono text-xs font-semibold text-zinc-500 uppercase">
                                     Article Body (CKEditor 5)
                                 </span>
                                 <div className="inline-flex rounded-md border border-zinc-200 p-0.5 dark:border-zinc-800">
                                     <button
                                         type="button"
+                                        aria-pressed={activeLangTab === 'en'}
                                         onClick={() => setActiveLangTab('en')}
-                                        className={`rounded px-3 py-1 font-mono text-xs ${
+                                        className={`relative isolate rounded px-3 py-1 font-mono text-xs transition-colors duration-150 ${
                                             activeLangTab === 'en'
-                                                ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-                                                : 'text-zinc-500'
+                                                ? 'text-white dark:text-zinc-950'
+                                                : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
                                         }`}
                                     >
-                                        English
+                                        {activeLangTab === 'en' && (
+                                            <SlidingIndicator layoutId="admin-blog-form-lang" />
+                                        )}
+                                        <span className="relative z-10">
+                                            English
+                                        </span>
                                     </button>
                                     <button
                                         type="button"
+                                        aria-pressed={activeLangTab === 'bn'}
                                         onClick={() => setActiveLangTab('bn')}
-                                        className={`rounded px-3 py-1 font-mono text-xs ${
+                                        className={`relative isolate rounded px-3 py-1 font-mono text-xs transition-colors duration-150 ${
                                             activeLangTab === 'bn'
-                                                ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-                                                : 'text-zinc-500'
+                                                ? 'text-white dark:text-zinc-950'
+                                                : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
                                         }`}
                                     >
-                                        বাংলা
+                                        {activeLangTab === 'bn' && (
+                                            <SlidingIndicator layoutId="admin-blog-form-lang" />
+                                        )}
+                                        <span className="relative z-10">
+                                            বাংলা
+                                        </span>
                                     </button>
                                 </div>
                             </div>

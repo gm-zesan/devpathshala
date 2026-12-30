@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { Download, Globe, Mail, Search, Trash2, Users } from 'lucide-react';
 import { useState } from 'react';
+import { SlidingIndicator } from '@/components/motion';
 import {
     AdminPagination,
     type PaginationLink,
@@ -200,13 +201,21 @@ export default function AdminSubscribersIndex({
                                         onClick={() =>
                                             applyFilter({ locale: tab.value })
                                         }
-                                        className={`rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150 ${
+                                        className={`relative isolate rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                                             active
-                                                ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                                ? 'text-zinc-950 dark:text-white'
                                                 : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                         }`}
                                     >
-                                        {tab.label}
+                                        {active && (
+                                            <SlidingIndicator
+                                                layoutId="admin-subscribers-locale"
+                                                variant="surface"
+                                            />
+                                        )}
+                                        <span className="relative z-10">
+                                            {tab.label}
+                                        </span>
                                     </button>
                                 );
                             })}
@@ -230,13 +239,21 @@ export default function AdminSubscribersIndex({
                                         onClick={() =>
                                             applyFilter({ status: tab.value })
                                         }
-                                        className={`rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150 ${
+                                        className={`relative isolate rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                                             active
-                                                ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                                ? 'text-zinc-950 dark:text-white'
                                                 : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                         }`}
                                     >
-                                        {tab.label}
+                                        {active && (
+                                            <SlidingIndicator
+                                                layoutId="admin-subscribers-status"
+                                                variant="surface"
+                                            />
+                                        )}
+                                        <span className="relative z-10">
+                                            {tab.label}
+                                        </span>
                                     </button>
                                 );
                             })}

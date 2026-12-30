@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Clock, ExternalLink } from 'lucide-react';
 import { formatDhakaDateTime } from '@/components/data/LastUpdatedBadge';
 import { Container } from '@/components/kb/container';
 import { SeoHead } from '@/components/kb/seo-head';
+import { StaggerGroup, StaggerItem } from '@/components/motion';
 import { useLocale } from '@/hooks/use-locale';
 import type { BlogPostPageProps } from '@/types/data';
 
@@ -25,12 +26,10 @@ export default function BlogPostPage({
                 <div className="mb-6">
                     <Link
                         href={localeUrl('/blog')}
-                        className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 hover:text-zinc-950 dark:hover:text-white"
+                        className="group inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 transition-colors duration-150 hover:text-zinc-950 focus-visible:text-zinc-950 dark:hover:text-white dark:focus-visible:text-white"
                     >
-                        <ArrowLeft className="size-3.5" />
-                        <span>
-                            {isEn ? 'Back to blog' : 'ব্লগে ফিরে যাও'}
-                        </span>
+                        <ArrowLeft className="size-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 group-focus-visible:-translate-x-0.5" />
+                        <span>{isEn ? 'Back to blog' : 'ব্লগে ফিরে যাও'}</span>
                     </Link>
                 </div>
 
@@ -114,7 +113,7 @@ export default function BlogPostPage({
                                     <Link
                                         key={tag}
                                         href={`${localeUrl('/blog')}?tag=${encodeURIComponent(tag)}`}
-                                        className="rounded border border-zinc-200 px-2.5 py-1 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-900"
+                                        className="rounded border border-zinc-200 px-2.5 py-1 transition-colors duration-150 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-900"
                                     >
                                         #{tag}
                                     </Link>
@@ -123,53 +122,60 @@ export default function BlogPostPage({
                         )}
 
                         {(prevPost || nextPost) && (
-                            <nav
+                            <StaggerGroup
+                                as="nav"
                                 aria-label="Post navigation"
                                 className="mt-8 grid grid-cols-1 gap-4 border-t border-zinc-200 pt-6 sm:grid-cols-2 dark:border-zinc-800"
                             >
                                 {prevPost ? (
-                                    <Link
-                                        href={prevPost.url}
-                                        className="rounded-xl border border-zinc-200 p-4 hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
-                                    >
-                                        <div className="flex items-center gap-1 font-mono text-xs text-zinc-500">
-                                            <ArrowLeft className="size-3" />
-                                            <span>
-                                                {isEn ? 'Previous' : 'পূর্ববর্তী'}
-                                            </span>
-                                        </div>
-                                        <div className="mt-1 font-medium text-zinc-950 dark:text-white">
-                                            {prevPost.title}
-                                        </div>
-                                    </Link>
+                                    <StaggerItem as="div" index={0}>
+                                        <Link
+                                            href={prevPost.url}
+                                            className="block rounded-xl border border-zinc-200 p-4 transition-colors duration-150 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:border-zinc-600 dark:hover:bg-zinc-900"
+                                        >
+                                            <div className="flex items-center gap-1 font-mono text-xs text-zinc-500">
+                                                <ArrowLeft className="size-3" />
+                                                <span>
+                                                    {isEn
+                                                        ? 'Previous'
+                                                        : 'পূর্ববর্তী'}
+                                                </span>
+                                            </div>
+                                            <div className="mt-1 font-medium text-zinc-950 dark:text-white">
+                                                {prevPost.title}
+                                            </div>
+                                        </Link>
+                                    </StaggerItem>
                                 ) : (
                                     <div />
                                 )}
 
                                 {nextPost && (
-                                    <Link
-                                        href={nextPost.url}
-                                        className="rounded-xl border border-zinc-200 p-4 text-right hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
-                                    >
-                                        <div className="flex items-center justify-end gap-1 font-mono text-xs text-zinc-500">
-                                            <span>
-                                                {isEn ? 'Next' : 'পরবর্তী'}
-                                            </span>
-                                            <ArrowRight className="size-3" />
-                                        </div>
-                                        <div className="mt-1 font-medium text-zinc-950 dark:text-white">
-                                            {nextPost.title}
-                                        </div>
-                                    </Link>
+                                    <StaggerItem as="div" index={1}>
+                                        <Link
+                                            href={nextPost.url}
+                                            className="block rounded-xl border border-zinc-200 p-4 text-right transition-colors duration-150 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:border-zinc-600 dark:hover:bg-zinc-900"
+                                        >
+                                            <div className="flex items-center justify-end gap-1 font-mono text-xs text-zinc-500">
+                                                <span>
+                                                    {isEn ? 'Next' : 'পরবর্তী'}
+                                                </span>
+                                                <ArrowRight className="size-3" />
+                                            </div>
+                                            <div className="mt-1 font-medium text-zinc-950 dark:text-white">
+                                                {nextPost.title}
+                                            </div>
+                                        </Link>
+                                    </StaggerItem>
                                 )}
-                            </nav>
+                            </StaggerGroup>
                         )}
                     </article>
 
                     <aside className="space-y-6 lg:col-span-4">
                         {post.toc.length > 0 && (
                             <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
-                                <h2 className="font-mono text-xs font-semibold uppercase text-zinc-500">
+                                <h2 className="font-mono text-xs font-semibold text-zinc-500 uppercase">
                                     {isEn ? 'On this page' : 'এই পাতায়'}
                                 </h2>
                                 <ul className="mt-3 space-y-1.5 text-sm">
@@ -188,25 +194,26 @@ export default function BlogPostPage({
                         )}
 
                         {relatedArticles.length > 0 && (
-                            <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
-                                <h2 className="font-mono text-xs font-semibold uppercase text-zinc-500">
-                                    {isEn
-                                        ? 'Related KB guides'
-                                        : 'সম্পর্কিত গাইড'}
+                            <StaggerItem
+                                index={0}
+                                className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800"
+                            >
+                                <h2 className="font-mono text-xs font-semibold text-zinc-500 uppercase">
+                                    {isEn ? 'Related KB guides' : 'সম্পর্কিত গাইড'}
                                 </h2>
                                 <ul className="mt-3 space-y-2 text-sm">
                                     {relatedArticles.map((art) => (
                                         <li key={art.url}>
                                             <Link
                                                 href={art.url}
-                                                className="font-medium underline hover:text-zinc-950 dark:hover:text-white"
+                                                className="font-medium underline transition-colors duration-150 hover:text-zinc-950 dark:hover:text-white"
                                             >
                                                 {art.title}
                                             </Link>
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
+                            </StaggerItem>
                         )}
                     </aside>
                 </div>

@@ -1,6 +1,7 @@
 import { Head, router, useForm } from '@inertiajs/react';
 import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { SlidingIndicator } from '@/components/motion';
 import {
     Dialog,
     DialogContent,
@@ -143,27 +144,36 @@ export default function AdminResourcesPage({
                     </div>
                 </header>
 
-                <div className="flex flex-wrap gap-1.5">
-                    {['', ...categories].map((cat) => (
-                        <button
-                            key={cat || 'all'}
-                            type="button"
-                            onClick={() =>
-                                router.get(
-                                    '/admin/resources',
-                                    cat ? { category: cat } : {},
-                                    { preserveState: true },
-                                )
-                            }
-                            className={`rounded-md border px-2.5 py-1 font-mono text-xs ${
-                                (categoryFilter ?? '') === cat
-                                    ? 'border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950'
-                                    : 'border-zinc-200 dark:border-zinc-800'
-                            }`}
-                        >
-                            {cat || 'all'}
-                        </button>
-                    ))}
+                <div className="inline-flex flex-wrap gap-1 rounded-lg border border-zinc-200 p-0.5 dark:border-zinc-800">
+                    {['', ...categories].map((cat) => {
+                        const isActive = (categoryFilter ?? '') === cat;
+                        return (
+                            <button
+                                key={cat || 'all'}
+                                type="button"
+                                aria-pressed={isActive}
+                                onClick={() =>
+                                    router.get(
+                                        '/admin/resources',
+                                        cat ? { category: cat } : {},
+                                        { preserveState: true },
+                                    )
+                                }
+                                className={`relative isolate rounded-md px-2.5 py-1 font-mono text-xs transition-colors duration-150 ${
+                                    isActive
+                                        ? 'text-white dark:text-zinc-950'
+                                        : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                                }`}
+                            >
+                                {isActive && (
+                                    <SlidingIndicator layoutId="admin-resources-category" />
+                                )}
+                                <span className="relative z-10">
+                                    {cat || 'all'}
+                                </span>
+                            </button>
+                        );
+                    })}
                 </div>
 
                 <Dialog open={openModal} onOpenChange={setOpenModal}>

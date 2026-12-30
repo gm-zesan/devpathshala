@@ -1,5 +1,6 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { ArrowLeft, Mail, Pencil, Send, Trash2 } from 'lucide-react';
+import { SlidingIndicator } from '@/components/motion';
 
 type CampaignDetail = {
     id: number;
@@ -204,23 +205,37 @@ export default function AdminNewslettersShow({
                         <div className="inline-flex items-center rounded-lg bg-zinc-200/70 p-0.5 text-xs dark:bg-zinc-800">
                             <Link
                                 href={`/admin/newsletters/${campaign.id}?preview_locale=bn`}
-                                className={`rounded-md px-2.5 py-1 font-medium ${
+                                className={`relative isolate rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${
                                     campaign.preview_locale === 'bn'
-                                        ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-900 dark:text-white'
-                                        : 'text-zinc-500 dark:text-zinc-400'
+                                        ? 'text-zinc-950 dark:text-white'
+                                        : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                 }`}
                             >
-                                Bangla
+                                {campaign.preview_locale === 'bn' && (
+                                    <SlidingIndicator
+                                        layoutId="admin-newsletter-preview-locale"
+                                        variant="surface"
+                                        className="dark:bg-zinc-900"
+                                    />
+                                )}
+                                <span className="relative z-10">Bangla</span>
                             </Link>
                             <Link
                                 href={`/admin/newsletters/${campaign.id}?preview_locale=en`}
-                                className={`rounded-md px-2.5 py-1 font-medium ${
+                                className={`relative isolate rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${
                                     campaign.preview_locale === 'en'
-                                        ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-900 dark:text-white'
-                                        : 'text-zinc-500 dark:text-zinc-400'
+                                        ? 'text-zinc-950 dark:text-white'
+                                        : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                 }`}
                             >
-                                English
+                                {campaign.preview_locale === 'en' && (
+                                    <SlidingIndicator
+                                        layoutId="admin-newsletter-preview-locale"
+                                        variant="surface"
+                                        className="dark:bg-zinc-900"
+                                    />
+                                )}
+                                <span className="relative z-10">English</span>
                             </Link>
                         </div>
                     </div>

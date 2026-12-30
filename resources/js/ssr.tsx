@@ -1,5 +1,6 @@
 import { createInertiaApp } from '@inertiajs/react';
 import createServer from '@inertiajs/react/server';
+import { MotionConfig } from 'motion/react';
 import ReactDOMServer from 'react-dom/server';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -29,10 +30,12 @@ createServer((page) =>
         },
         setup({ App, props }) {
             return (
-                <TooltipProvider delayDuration={0}>
-                    <App {...props} />
-                    <Toaster />
-                </TooltipProvider>
+                <MotionConfig reducedMotion="user">
+                    <TooltipProvider delayDuration={0}>
+                        <App {...props} />
+                        <Toaster />
+                    </TooltipProvider>
+                </MotionConfig>
             );
         },
         layout: (name) => {

@@ -1,5 +1,11 @@
 import { ChevronDown, List } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
+import { useEffect, useId, useState } from 'react';
+import {
+    SPRING_TAB,
+    SmoothCollapse,
+    useSafeReducedMotion,
+} from '@/components/motion';
 import { useLocale } from '@/hooks/use-locale';
 import type { TocItem } from '@/types/kb';
 
@@ -11,6 +17,9 @@ export function TableOfContents({
     variant?: 'mobile' | 'desktop';
 }) {
     const { t } = useLocale();
+    const reducedMotion = useSafeReducedMotion();
+    const mobileListId = useId();
+    const tocLayoutId = `docs-toc-active-${variant}`;
     const [activeId, setActiveId] = useState<string>('');
     const [mobileExpanded, setMobileExpanded] = useState(false);
 
@@ -88,8 +97,14 @@ export function TableOfContents({
                             }`}
                         >
                             {isActive && (
-                                <span
+                                <motion.span
                                     aria-hidden="true"
+                                    layoutId={tocLayoutId}
+                                    transition={
+                                        reducedMotion
+                                            ? { duration: 0 }
+                                            : SPRING_TAB
+                                    }
                                     className="pointer-events-none absolute top-0.5 bottom-0.5 left-0 w-[2px] rounded-full bg-zinc-950 dark:bg-white"
                                 />
                             )}
@@ -112,8 +127,16 @@ export function TableOfContents({
                                                 }`}
                                             >
                                                 {childActive && (
-                                                    <span
+                                                    <motion.span
                                                         aria-hidden="true"
+                                                        layoutId={tocLayoutId}
+                                                        transition={
+                                                            reducedMotion
+                                                                ? {
+                                                                      duration: 0,
+                                                                  }
+                                                                : SPRING_TAB
+                                                        }
                                                         className="pointer-events-none absolute top-0.5 bottom-0.5 left-0 w-[2px] rounded-full bg-zinc-950 dark:bg-white"
                                                     />
                                                 )}
@@ -137,6 +160,7 @@ export function TableOfContents({
                     type="button"
                     onClick={() => setMobileExpanded((prev) => !prev)}
                     aria-expanded={mobileExpanded}
+                    aria-controls={mobileListId}
                     className="flex min-h-[44px] w-full items-center justify-between px-4 py-2.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100"
                 >
                     <span className="flex items-center gap-2">
@@ -144,16 +168,16 @@ export function TableOfContents({
                         <span>{t('toc.heading')}</span>
                     </span>
                     <ChevronDown
-                        className={`size-4 text-zinc-400 transition-transform ${
+                        className={`size-4 text-zinc-400 transition-transform duration-200 ${
                             mobileExpanded ? 'rotate-180' : ''
                         }`}
                     />
                 </button>
-                {mobileExpanded && (
+                <SmoothCollapse open={mobileExpanded} id={mobileListId}>
                     <div className="border-t border-zinc-200 px-4 py-3 dark:border-zinc-800">
                         {renderList(() => setMobileExpanded(false))}
                     </div>
-                )}
+                </SmoothCollapse>
             </div>
         );
     }

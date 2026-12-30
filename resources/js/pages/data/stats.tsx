@@ -1,10 +1,19 @@
 import { router } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
-import { DataTabs } from '@/components/data/DataTabs';
+import { motion } from 'motion/react';
 import { LastUpdatedBadge } from '@/components/data/LastUpdatedBadge';
 import { MonoDailyLineChart } from '@/components/data/PureMonoCharts';
 import { Container } from '@/components/kb/container';
 import { SeoHead } from '@/components/kb/seo-head';
+import {
+    AnimatedNumber,
+    DURATION,
+    EASE_PREMIUM_ENTER,
+    SlidingIndicator,
+    StaggerGroup,
+    StaggerItem,
+    useSafeReducedMotion,
+} from '@/components/motion';
 import { useLocale } from '@/hooks/use-locale';
 import type { StatsPageProps } from '@/types/data';
 
@@ -25,13 +34,13 @@ export default function StatsPage({
 }: StatsPageProps) {
     const isEn = locale === 'en';
     const { localeUrl } = useLocale();
+    const reducedMotion = useSafeReducedMotion();
 
     const setFramework = (fw: StatsPageProps['framework']) => {
-        router.get(
-            localeUrl('/stats'),
-            fw === 'all' ? {} : { framework: fw },
-            { preserveScroll: true, preserveState: true },
-        );
+        router.get(localeUrl('/stats'), fw === 'all' ? {} : { framework: fw }, {
+            preserveScroll: true,
+            preserveState: true,
+        });
     };
 
     const totalStars = repos.reduce((sum, r) => sum + r.stars, 0);
@@ -41,8 +50,6 @@ export default function StatsPage({
         <>
             <SeoHead seo={seo} />
             <Container className="py-10 sm:py-12">
-                <DataTabs active="stats" />
-
                 <header className="mb-8 space-y-4">
                     <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
                         {isEn
@@ -54,7 +61,10 @@ export default function StatsPage({
                             ? "Official numbers on how much Laravel Rust and Laravel Go are used. The numbers come straight from crates.io, GitHub and Go's official sources."
                             : 'Laravel Rust আর Laravel Go কতটা ব্যবহৃত হচ্ছে, তার সরকারি হিসাব এখানে। সংখ্যাগুলো সরাসরি crates.io, GitHub আর Go-র official উৎস থেকে আসে।'}
                     </p>
-                    <LastUpdatedBadge lastUpdated={lastUpdated} locale={locale} />
+                    <LastUpdatedBadge
+                        lastUpdated={lastUpdated}
+                        locale={locale}
+                    />
                 </header>
 
                 {!hasData ? (
@@ -73,56 +83,90 @@ export default function StatsPage({
                                     ['laravel-rust', 'Laravel Rust'],
                                     ['laravel-go', 'Laravel Go'],
                                 ] as const
-                            ).map(([key, label]) => (
-                                <button
-                                    key={key}
-                                    type="button"
-                                    onClick={() => setFramework(key)}
-                                    className={`rounded-md px-3 py-1.5 text-sm font-medium ${
-                                        framework === key
-                                            ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-                                            : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
-                                    }`}
-                                >
-                                    {label}
-                                </button>
-                            ))}
+                            ).map(([key, label]) => {
+                                const isActive = framework === key;
+                                return (
+                                    <button
+                                        key={key}
+                                        type="button"
+                                        aria-pressed={isActive}
+                                        onClick={() => setFramework(key)}
+                                        className={`relative isolate rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                                            isActive
+                                                ? 'text-white dark:text-zinc-950'
+                                                : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                                        }`}
+                                    >
+                                        {isActive && (
+                                            <SlidingIndicator layoutId="stats-framework" />
+                                        )}
+                                        <span className="relative z-10">
+                                            {label}
+                                        </span>
+                                    </button>
+                                );
+                            })}
                         </div>
 
                         {/* KPI cards */}
-                        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        <StaggerGroup
+                            as="section"
+                            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+                        >
                             {crate && framework !== 'laravel-go' && (
-                                <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
+                                <StaggerItem
+                                    key="crate-downloads"
+                                    index={0}
+                                    className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800"
+                                >
                                     <div className="font-mono text-xs text-zinc-500">
                                         crates.io (laravel-rust)
                                     </div>
                                     <div className="mt-1 font-mono text-2xl font-bold text-zinc-950 tabular-nums dark:text-white">
-                                        {fmt(crate.totalDownloads)}
+                                        <AnimatedNumber
+                                            value={crate.totalDownloads}
+                                            format={fmt}
+                                            locale={locale}
+                                        />
                                     </div>
                                     {crate.lastFullDay && (
                                         <div className="mt-1 font-mono text-xs text-zinc-500 tabular-nums">
-                                            {isEn ? 'Last full day:' : 'শেষ পূর্ণ দিন:'}{' '}
+                                            {isEn
+                                                ? 'Last full day:'
+                                                : 'শেষ পূর্ণ দিন:'}{' '}
                                             {fmt(crate.lastFullDay.downloads)}
                                         </div>
                                     )}
-                                </div>
+                                </StaggerItem>
                             )}
 
-                            <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
+                            <StaggerItem
+                                key="github-stars"
+                                index={1}
+                                className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800"
+                            >
                                 <div className="font-mono text-xs text-zinc-500">
                                     {isEn ? 'GitHub Stars' : 'GitHub স্টার'}
                                 </div>
                                 <div className="mt-1 font-mono text-2xl font-bold text-zinc-950 tabular-nums dark:text-white">
-                                    {fmt(totalStars)}
+                                    <AnimatedNumber
+                                        value={totalStars}
+                                        format={fmt}
+                                        locale={locale}
+                                    />
                                 </div>
                                 <div className="mt-1 font-mono text-xs text-zinc-500">
                                     {repos.length}{' '}
                                     {isEn ? 'repositories' : 'টি রিপো'}
                                 </div>
-                            </div>
+                            </StaggerItem>
 
                             {framework !== 'laravel-go' && (
-                                <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
+                                <StaggerItem
+                                    key="rust-version"
+                                    index={2}
+                                    className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800"
+                                >
                                     <div className="font-mono text-xs text-zinc-500">
                                         Laravel Rust
                                     </div>
@@ -135,11 +179,15 @@ export default function StatsPage({
                                         {releaseCounts['laravel-rust'] ?? 0}{' '}
                                         {isEn ? 'releases' : 'টি রিলিজ'}
                                     </div>
-                                </div>
+                                </StaggerItem>
                             )}
 
                             {framework !== 'laravel-rust' && (
-                                <div className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
+                                <StaggerItem
+                                    key="go-version"
+                                    index={3}
+                                    className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800"
+                                >
                                     <div className="font-mono text-xs text-zinc-500">
                                         Laravel Go (go.laravel.com)
                                     </div>
@@ -150,9 +198,9 @@ export default function StatsPage({
                                         {releaseCounts['laravel-go'] ?? 0}{' '}
                                         {isEn ? 'releases' : 'টি রিলিজ'}
                                     </div>
-                                </div>
+                                </StaggerItem>
                             )}
-                        </section>
+                        </StaggerGroup>
 
                         {/* Daily downloads chart */}
                         {crate &&
@@ -202,12 +250,17 @@ export default function StatsPage({
                                             <th className="p-3">Forks</th>
                                             <th className="p-3">Open Issues</th>
                                             <th className="p-3">Open PRs</th>
-                                            <th className="p-3">Contributors</th>
+                                            <th className="p-3">
+                                                Contributors
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-zinc-100 font-mono text-xs tabular-nums dark:divide-zinc-900">
                                         {repos.map((r) => (
-                                            <tr key={r.fullName}>
+                                            <tr
+                                                key={r.fullName}
+                                                className="transition-colors duration-150 focus-within:bg-zinc-50 hover:bg-zinc-50 dark:focus-within:bg-zinc-900/60 dark:hover:bg-zinc-900/60"
+                                            >
                                                 <td className="p-3 font-medium text-zinc-950 dark:text-white">
                                                     <a
                                                         href={r.url}
@@ -215,7 +268,9 @@ export default function StatsPage({
                                                         rel="noopener noreferrer"
                                                         className="inline-flex items-center gap-1 underline"
                                                     >
-                                                        <span>{r.fullName}</span>
+                                                        <span>
+                                                            {r.fullName}
+                                                        </span>
                                                         <ExternalLink className="size-3" />
                                                     </a>
                                                 </td>
@@ -278,10 +333,15 @@ export default function StatsPage({
                                                 Imported by (best effort)
                                             </dt>
                                             <dd className="mt-1 text-base font-bold text-zinc-950 tabular-nums dark:text-white">
-                                                {goModule.importedByModules !==
-                                                null
-                                                    ? `${fmt(goModule.importedByModules)} modules`
-                                                    : '-'}
+                                                <AnimatedNumber
+                                                    value={
+                                                        goModule.importedByModules
+                                                    }
+                                                    format={fmt}
+                                                    suffix=" modules"
+                                                    fallback="-"
+                                                    locale={locale}
+                                                />
                                             </dd>
                                         </div>
                                     </dl>
@@ -311,7 +371,7 @@ export default function StatsPage({
                                                     {repos.map((r) => (
                                                         <th
                                                             key={r.fullName}
-                                                            className="py-1.5 px-2"
+                                                            className="px-2 py-1.5"
                                                         >
                                                             {r.fullName}
                                                         </th>
@@ -320,14 +380,17 @@ export default function StatsPage({
                                             </thead>
                                             <tbody className="divide-y divide-zinc-100 dark:divide-zinc-900">
                                                 {starHistory.map((row) => (
-                                                    <tr key={row.date}>
+                                                    <tr
+                                                        key={row.date}
+                                                        className="transition-colors duration-150 focus-within:bg-zinc-50 hover:bg-zinc-50 dark:focus-within:bg-zinc-900/60 dark:hover:bg-zinc-900/60"
+                                                    >
                                                         <td className="py-1.5 pr-3">
                                                             {row.date}
                                                         </td>
                                                         {repos.map((r) => (
                                                             <td
                                                                 key={r.fullName}
-                                                                className="py-1.5 px-2"
+                                                                className="px-2 py-1.5"
                                                             >
                                                                 {row.values[
                                                                     r.fullName
@@ -380,25 +443,114 @@ export default function StatsPage({
                                                 </tr>
                                             </thead>
                                             <tbody className="divide-y divide-zinc-100 font-mono text-xs tabular-nums dark:divide-zinc-900">
-                                                {crate.versions.map((v) => (
-                                                    <tr key={v.version}>
-                                                        <td className="p-3 font-medium text-zinc-950 dark:text-white">
-                                                            v{v.version}
-                                                        </td>
-                                                        <td className="p-3 text-zinc-500">
-                                                            {v.publishedAt.slice(
-                                                                0,
-                                                                10,
-                                                            )}
-                                                        </td>
-                                                        <td className="p-3">
-                                                            {fmt(v.downloads)}
-                                                        </td>
-                                                        <td className="p-3">
-                                                            {v.share}%
-                                                        </td>
-                                                    </tr>
-                                                ))}
+                                                {(() => {
+                                                    const maxShare = Math.max(
+                                                        0.01,
+                                                        ...crate.versions.map(
+                                                            (ver) => ver.share,
+                                                        ),
+                                                    );
+                                                    return crate.versions.map(
+                                                        (v, idx) => {
+                                                            const widthPct =
+                                                                v.downloads >
+                                                                    0 &&
+                                                                v.share > 0
+                                                                    ? Math.max(
+                                                                          3,
+                                                                          (v.share /
+                                                                              maxShare) *
+                                                                              100,
+                                                                      )
+                                                                    : 0;
+                                                            const barDelay =
+                                                                Math.min(
+                                                                    idx * 0.03,
+                                                                    0.16,
+                                                                );
+                                                            return (
+                                                                <tr
+                                                                    key={
+                                                                        v.version
+                                                                    }
+                                                                    className="group transition-colors duration-150 focus-within:bg-zinc-50 hover:bg-zinc-50 dark:focus-within:bg-zinc-900/60 dark:hover:bg-zinc-900/60"
+                                                                >
+                                                                    <td className="p-3 font-medium text-zinc-950 dark:text-white">
+                                                                        v
+                                                                        {
+                                                                            v.version
+                                                                        }
+                                                                    </td>
+                                                                    <td className="p-3 text-zinc-500">
+                                                                        {v.publishedAt.slice(
+                                                                            0,
+                                                                            10,
+                                                                        )}
+                                                                    </td>
+                                                                    <td className="p-3">
+                                                                        {fmt(
+                                                                            v.downloads,
+                                                                        )}
+                                                                    </td>
+                                                                    <td className="p-3">
+                                                                        <div className="flex items-center gap-2.5">
+                                                                            <span className="w-12 shrink-0">
+                                                                                {
+                                                                                    v.share
+                                                                                }
+                                                                                %
+                                                                            </span>
+                                                                            <div
+                                                                                aria-hidden="true"
+                                                                                className="h-1.5 w-24 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
+                                                                            >
+                                                                                {widthPct >
+                                                                                    0 && (
+                                                                                    <motion.div
+                                                                                        initial={
+                                                                                            reducedMotion
+                                                                                                ? {
+                                                                                                      scaleX: 1,
+                                                                                                  }
+                                                                                                : {
+                                                                                                      scaleX: 0,
+                                                                                                  }
+                                                                                        }
+                                                                                        whileInView={{
+                                                                                            scaleX: 1,
+                                                                                        }}
+                                                                                        viewport={{
+                                                                                            once: true,
+                                                                                            amount: 0.2,
+                                                                                        }}
+                                                                                        transition={
+                                                                                            reducedMotion
+                                                                                                ? {
+                                                                                                      duration: 0,
+                                                                                                  }
+                                                                                                : {
+                                                                                                      duration:
+                                                                                                          DURATION.bar,
+                                                                                                      delay: barDelay,
+                                                                                                      ease: EASE_PREMIUM_ENTER,
+                                                                                                  }
+                                                                                        }
+                                                                                        style={{
+                                                                                            width: `${widthPct}%`,
+                                                                                            transformOrigin:
+                                                                                                'left center',
+                                                                                        }}
+                                                                                        className="h-full rounded-full bg-zinc-400 transition-colors duration-150 group-focus-within:bg-zinc-950 group-hover:bg-zinc-950 dark:bg-zinc-600 dark:group-focus-within:bg-white dark:group-hover:bg-white"
+                                                                                    />
+                                                                                )}
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            );
+                                                        },
+                                                    );
+                                                })()}
                                             </tbody>
                                         </table>
                                     </div>

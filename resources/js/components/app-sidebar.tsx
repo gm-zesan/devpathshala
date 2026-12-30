@@ -1,11 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
-    Activity,
     ArrowUpRight,
-    BarChart3,
     BookText,
-    Database,
-    Eye,
     FolderTree,
     GitBranch,
     LayoutDashboard,
@@ -18,7 +14,9 @@ import {
     Send,
     Settings,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { SPRING_TAB, useSafeReducedMotion } from '@/components/motion';
 import { NavUser } from '@/components/nav-user';
 import {
     Sidebar,
@@ -124,6 +122,7 @@ const userNavItems: SidebarNavItem[] = [
 export function AppSidebar() {
     const { props } = usePage<SharedKbProps>();
     const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
+    const reducedMotion = useSafeReducedMotion();
     const isAdmin = Boolean(props.auth?.user?.is_admin);
     const homeHref = isAdmin ? '/admin' : dashboard();
 
@@ -153,10 +152,26 @@ export function AppSidebar() {
                                 asChild
                                 isActive={active}
                                 tooltip={{ children: item.title }}
+                                className="relative isolate overflow-visible data-[active=true]:bg-transparent data-[active=true]:shadow-none data-[active=true]:ring-0 dark:data-[active=true]:bg-transparent dark:data-[active=true]:ring-0"
                             >
                                 <Link href={item.href} prefetch>
-                                    {item.icon && <item.icon />}
-                                    <span className="group-data-[collapsible=icon]:hidden">
+                                    {active && (
+                                        <motion.span
+                                            aria-hidden="true"
+                                            layoutId="admin-sidebar-active-pill"
+                                            transition={
+                                                reducedMotion
+                                                    ? { duration: 0 }
+                                                    : SPRING_TAB
+                                            }
+                                            style={{ borderRadius: 8 }}
+                                            className="pointer-events-none absolute inset-0 -z-10 bg-white shadow-xs ring-1 ring-zinc-300/80 dark:bg-zinc-800 dark:ring-zinc-700"
+                                        />
+                                    )}
+                                    {item.icon && (
+                                        <item.icon className="relative z-10" />
+                                    )}
+                                    <span className="relative z-10 truncate group-data-[collapsible=icon]:hidden">
                                         {item.title}
                                     </span>
                                 </Link>

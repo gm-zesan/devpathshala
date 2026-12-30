@@ -1,8 +1,24 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ChevronDown, Menu, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import {
+    ChevronDown,
+    Menu,
+    Moon,
+    Search,
+    ShieldCheck,
+    Sun,
+    X,
+} from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useId, useRef, useState } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Container } from '@/components/kb/container';
+import {
+    EASE_ENTER,
+    EASE_EXIT,
+    SPRING_TAB,
+    SmoothCollapse,
+    useSafeReducedMotion,
+} from '@/components/motion';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useLocale } from '@/hooks/use-locale';
 import type { SharedKbProps } from '@/types/kb';
@@ -16,6 +32,8 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
     const [mobileEcosystemOpen, setMobileEcosystemOpen] = useState(false);
     const ecosystemRef = useRef<HTMLDivElement>(null);
     const ecosystemTriggerRef = useRef<HTMLButtonElement>(null);
+    const mobileMenuId = useId();
+    const reducedMotion = useSafeReducedMotion();
 
     useEffect(() => {
         if (!ecosystemOpen) {
@@ -108,6 +126,14 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
         },
     ];
 
+    const isRustActive =
+        cleanPathname.startsWith('/tracks/laravel-rust') ||
+        cleanPathname.startsWith('/laravel-rust');
+    const isGoActive =
+        cleanPathname.startsWith('/tracks/laravel-go') ||
+        cleanPathname.startsWith('/laravel-go');
+    const isTipsActive = cleanPathname.startsWith('/tips');
+    const isBlogActive = cleanPathname.startsWith('/blog');
     const isEcosystemActive = ecosystemLinks.some((item) =>
         cleanPathname.startsWith(item.path),
     );
@@ -145,52 +171,107 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                         {showRust && (
                             <Link
                                 href={rustHref}
-                                className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
-                                    cleanPathname.startsWith(
-                                        '/tracks/laravel-rust',
-                                    ) ||
-                                    cleanPathname.startsWith('/laravel-rust')
-                                        ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                                className={`relative isolate rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                                    isRustActive
+                                        ? 'text-zinc-950 dark:text-white'
                                         : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
                                 }`}
                             >
-                                {t('nav.rust')}
+                                {isRustActive && (
+                                    <motion.span
+                                        aria-hidden="true"
+                                        layoutId="public-header-active-pill"
+                                        transition={
+                                            reducedMotion
+                                                ? { duration: 0 }
+                                                : SPRING_TAB
+                                        }
+                                        style={{ borderRadius: 6 }}
+                                        className="pointer-events-none absolute inset-0 -z-10 bg-zinc-100 dark:bg-zinc-800"
+                                    />
+                                )}
+                                <span className="relative z-10">
+                                    {t('nav.rust')}
+                                </span>
                             </Link>
                         )}
                         {showGo && (
                             <Link
                                 href={goHref}
-                                className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
-                                    cleanPathname.startsWith(
-                                        '/tracks/laravel-go',
-                                    ) || cleanPathname.startsWith('/laravel-go')
-                                        ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                                className={`relative isolate rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                                    isGoActive
+                                        ? 'text-zinc-950 dark:text-white'
                                         : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
                                 }`}
                             >
-                                {t('nav.go')}
+                                {isGoActive && (
+                                    <motion.span
+                                        aria-hidden="true"
+                                        layoutId="public-header-active-pill"
+                                        transition={
+                                            reducedMotion
+                                                ? { duration: 0 }
+                                                : SPRING_TAB
+                                        }
+                                        style={{ borderRadius: 6 }}
+                                        className="pointer-events-none absolute inset-0 -z-10 bg-zinc-100 dark:bg-zinc-800"
+                                    />
+                                )}
+                                <span className="relative z-10">
+                                    {t('nav.go')}
+                                </span>
                             </Link>
                         )}
                         <Link
                             href={tipsHref}
-                            className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
-                                cleanPathname.startsWith('/tips')
-                                    ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                            className={`relative isolate rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                                isTipsActive
+                                    ? 'text-zinc-950 dark:text-white'
                                     : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
                             }`}
                         >
-                            {t('nav.tips')}
+                            {isTipsActive && (
+                                <motion.span
+                                    aria-hidden="true"
+                                    layoutId="public-header-active-pill"
+                                    transition={
+                                        reducedMotion
+                                            ? { duration: 0 }
+                                            : SPRING_TAB
+                                    }
+                                    style={{ borderRadius: 6 }}
+                                    className="pointer-events-none absolute inset-0 -z-10 bg-zinc-100 dark:bg-zinc-800"
+                                />
+                            )}
+                            <span className="relative z-10">
+                                {t('nav.tips')}
+                            </span>
                         </Link>
 
                         <Link
                             href={blogHref}
-                            className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
-                                cleanPathname.startsWith('/blog')
-                                    ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                            className={`relative isolate rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                                isBlogActive
+                                    ? 'text-zinc-950 dark:text-white'
                                     : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
                             }`}
                         >
-                            {t('nav.blog')}
+                            {isBlogActive && (
+                                <motion.span
+                                    aria-hidden="true"
+                                    layoutId="public-header-active-pill"
+                                    transition={
+                                        reducedMotion
+                                            ? { duration: 0 }
+                                            : SPRING_TAB
+                                    }
+                                    style={{ borderRadius: 6 }}
+                                    className="pointer-events-none absolute inset-0 -z-10 bg-zinc-100 dark:bg-zinc-800"
+                                />
+                            )}
+                            <span className="relative z-10">
+                                {t('nav.blog')}
+                            </span>
                         </Link>
 
                         <div
@@ -207,58 +288,109 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                                 onClick={() =>
                                     setEcosystemOpen((prev) => !prev)
                                 }
-                                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
+                                className={`relative isolate inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
                                     isEcosystemActive
-                                        ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                                        ? 'text-zinc-950 dark:text-white'
                                         : 'text-muted-foreground hover:text-zinc-950 dark:hover:text-white'
                                 }`}
                             >
-                                <span>{t('nav.ecosystem')}</span>
+                                {isEcosystemActive && (
+                                    <motion.span
+                                        aria-hidden="true"
+                                        layoutId="public-header-active-pill"
+                                        transition={
+                                            reducedMotion
+                                                ? { duration: 0 }
+                                                : SPRING_TAB
+                                        }
+                                        style={{ borderRadius: 6 }}
+                                        className="pointer-events-none absolute inset-0 -z-10 bg-zinc-100 dark:bg-zinc-800"
+                                    />
+                                )}
+                                <span className="relative z-10">
+                                    {t('nav.ecosystem')}
+                                </span>
                                 <ChevronDown
-                                    className={`size-3.5 transition-transform duration-150 ${
+                                    className={`relative z-10 size-3.5 transition-transform duration-150 ${
                                         ecosystemOpen ? 'rotate-180' : ''
                                     }`}
                                 />
                             </button>
 
-                            {ecosystemOpen && (
-                                <div
-                                    id="ecosystem-dropdown-menu"
-                                    role="menu"
-                                    className="absolute top-full left-0 z-50 pt-1.5"
-                                >
-                                    <div className="w-72 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
-                                        {ecosystemLinks.map((item) => {
-                                            const active =
-                                                cleanPathname.startsWith(
-                                                    item.path,
+                            <AnimatePresence>
+                                {ecosystemOpen && (
+                                    <motion.div
+                                        id="ecosystem-dropdown-menu"
+                                        role="menu"
+                                        initial={
+                                            reducedMotion
+                                                ? { opacity: 1, y: 0 }
+                                                : { opacity: 0, y: -4 }
+                                        }
+                                        animate={{
+                                            opacity: 1,
+                                            y: 0,
+                                            transition: reducedMotion
+                                                ? { duration: 0 }
+                                                : {
+                                                      duration: 0.15,
+                                                      ease: EASE_ENTER,
+                                                  },
+                                        }}
+                                        exit={
+                                            reducedMotion
+                                                ? {
+                                                      opacity: 0,
+                                                      transition: {
+                                                          duration: 0,
+                                                      },
+                                                  }
+                                                : {
+                                                      opacity: 0,
+                                                      y: -4,
+                                                      transition: {
+                                                          duration: 0.1,
+                                                          ease: EASE_EXIT,
+                                                      },
+                                                  }
+                                        }
+                                        className="absolute top-full left-0 z-50 pt-1.5"
+                                    >
+                                        <div className="w-72 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
+                                            {ecosystemLinks.map((item) => {
+                                                const active =
+                                                    cleanPathname.startsWith(
+                                                        item.path,
+                                                    );
+                                                return (
+                                                    <Link
+                                                        key={item.path}
+                                                        href={item.href}
+                                                        role="menuitem"
+                                                        onClick={() =>
+                                                            setEcosystemOpen(
+                                                                false,
+                                                            )
+                                                        }
+                                                        className={`block rounded-lg px-3 py-2 transition-colors ${
+                                                            active
+                                                                ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-900 dark:text-white'
+                                                                : 'text-zinc-800 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-zinc-900/70'
+                                                        }`}
+                                                    >
+                                                        <div className="text-sm font-medium">
+                                                            {item.label}
+                                                        </div>
+                                                        <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                                                            {item.desc}
+                                                        </div>
+                                                    </Link>
                                                 );
-                                            return (
-                                                <Link
-                                                    key={item.path}
-                                                    href={item.href}
-                                                    role="menuitem"
-                                                    onClick={() =>
-                                                        setEcosystemOpen(false)
-                                                    }
-                                                    className={`block rounded-lg px-3 py-2 transition-colors ${
-                                                        active
-                                                            ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-900 dark:text-white'
-                                                            : 'text-zinc-800 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-zinc-900/70'
-                                                    }`}
-                                                >
-                                                    <div className="text-sm font-medium">
-                                                        {item.label}
-                                                    </div>
-                                                    <div className="text-xs text-zinc-500 dark:text-zinc-400">
-                                                        {item.desc}
-                                                    </div>
-                                                </Link>
-                                            );
-                                        })}
-                                    </div>
-                                </div>
-                            )}
+                                            })}
+                                        </div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
                         </div>
                     </nav>
                 </div>
@@ -338,6 +470,7 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                         onClick={() => setMobileMenuOpen((prev) => !prev)}
                         aria-label={t('nav.mobile_menu')}
                         aria-expanded={mobileMenuOpen}
+                        aria-controls={mobileMenuId}
                         className="inline-flex size-9 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 md:hidden dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                     >
                         {mobileMenuOpen ? (
@@ -349,8 +482,12 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                 </div>
             </Container>
 
-            {mobileMenuOpen && (
-                <div className="border-t border-zinc-200/80 bg-white md:hidden dark:border-zinc-800 dark:bg-zinc-950">
+            <SmoothCollapse
+                open={mobileMenuOpen}
+                id={mobileMenuId}
+                className="md:hidden"
+            >
+                <div className="border-t border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-950">
                     <Container className="py-3">
                         <nav className="flex flex-col gap-1">
                             {showRust && (
@@ -406,18 +543,18 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                                 >
                                     <span>{t('nav.ecosystem')}</span>
                                     <ChevronDown
-                                        className={`size-4 transition-transform ${
+                                        className={`size-4 transition-transform duration-200 ${
                                             mobileEcosystemOpen
                                                 ? 'rotate-180'
                                                 : ''
                                         }`}
                                     />
                                 </button>
-                                {mobileEcosystemOpen && (
-                                    <div
-                                        id="mobile-ecosystem-group"
-                                        className="ml-3 flex flex-col gap-0.5 border-l border-zinc-200 pl-3 dark:border-zinc-800"
-                                    >
+                                <SmoothCollapse
+                                    open={mobileEcosystemOpen}
+                                    id="mobile-ecosystem-group"
+                                >
+                                    <div className="ml-3 flex flex-col gap-0.5 border-l border-zinc-200 pl-3 dark:border-zinc-800">
                                         {ecosystemLinks.map((item) => (
                                             <Link
                                                 key={item.path}
@@ -431,12 +568,12 @@ export function PublicHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
                                             </Link>
                                         ))}
                                     </div>
-                                )}
+                                </SmoothCollapse>
                             </div>
                         </nav>
                     </Container>
                 </div>
-            )}
+            </SmoothCollapse>
         </header>
     );
 }

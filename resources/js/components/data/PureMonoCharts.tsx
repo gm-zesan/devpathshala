@@ -1,5 +1,12 @@
 import { Table as TableIcon, BarChart3 } from 'lucide-react';
-import { useEffect, useId, useState } from 'react';
+import { motion } from 'motion/react';
+import { useEffect, useId, useRef, useState } from 'react';
+import {
+    DURATION,
+    EASE_ENTER,
+    EASE_PREMIUM_ENTER,
+    useSafeReducedMotion,
+} from '@/components/motion';
 import type { Locale, Stack } from '@/types/data';
 
 export interface GroupedBarItem {
@@ -15,7 +22,7 @@ export interface GroupedBarItem {
     }[];
 }
 
-export function stackLegend(locale: Locale) {
+export function stackLegend(_locale: Locale) {
     return [
         {
             stack: 'laravel-rust' as const,
@@ -268,9 +275,7 @@ export function MonoGroupedBarChart({
             {/* Always server-rendered when !mounted or when showTable is toggled */}
             <div
                 className={
-                    !mounted || showTable
-                        ? 'overflow-x-auto'
-                        : 'sr-only'
+                    !mounted || showTable ? 'overflow-x-auto' : 'sr-only'
                 }
                 role="region"
                 aria-label={ariaLabel}
@@ -281,8 +286,8 @@ export function MonoGroupedBarChart({
                             <th className="py-2 pr-4">
                                 {locale === 'en' ? 'Test' : 'টেস্ট'}
                             </th>
-                            <th className="py-2 px-3">Laravel Rust</th>
-                            <th className="py-2 px-3">Laravel Go</th>
+                            <th className="px-3 py-2">Laravel Rust</th>
+                            <th className="px-3 py-2">Laravel Go</th>
                             <th className="py-2 pl-3">Laravel PHP</th>
                         </tr>
                     </thead>
@@ -302,10 +307,10 @@ export function MonoGroupedBarChart({
                                     <td className="py-2 pr-4 font-medium text-zinc-950 dark:text-white">
                                         {item.label}
                                     </td>
-                                    <td className="py-2 px-3 font-mono tabular-nums">
+                                    <td className="px-3 py-2 font-mono tabular-nums">
                                         {rust?.displayValue ?? '-'}
                                     </td>
-                                    <td className="py-2 px-3 font-mono tabular-nums">
+                                    <td className="px-3 py-2 font-mono tabular-nums">
                                         {go?.displayValue ?? '-'}
                                     </td>
                                     <td className="py-2 pl-3 font-mono tabular-nums">
@@ -337,13 +342,53 @@ export function MonoDailyLineChart({
     }[];
     locale: Locale;
 }) {
+    const reducedMotion = useSafeReducedMotion();
     const [mounted, setMounted] = useState(false);
     const [showTable, setShowTable] = useState(false);
     const [activeIdx, setActiveIdx] = useState<number | null>(null);
+    const [focusedIdx, setFocusedIdx] = useState<number | null>(null);
+    const [inView, setInView] = useState(false);
+    const [lineDrawn, setLineDrawn] = useState(false);
+    const chartContainerRef = useRef<HTMLDivElement | null>(null);
+    const svgRef = useRef<SVGSVGElement | null>(null);
 
     useEffect(() => {
         setMounted(true);
     }, []);
+
+    useEffect(() => {
+        if (!mounted || showTable) {
+            return;
+        }
+        if (reducedMotion) {
+            setInView(true);
+            setLineDrawn(true);
+            return;
+        }
+        if (lineDrawn) {
+            setInView(true);
+            return;
+        }
+
+        const el = chartContainerRef.current;
+        if (!el || typeof IntersectionObserver === 'undefined') {
+            setInView(true);
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0]?.isIntersecting) {
+                    setInView(true);
+                    observer.disconnect();
+                }
+            },
+            { threshold: 0.2 },
+        );
+        observer.observe(el);
+
+        return () => observer.disconnect();
+    }, [mounted, showTable, reducedMotion, lineDrawn]);
 
     const maxVal = Math.max(1, ...points.map((p) => p.downloads));
     const width = 760;
@@ -363,8 +408,41 @@ export function MonoDailyLineChart({
     });
 
     const linePath = coords
-        .map((c, idx) => `${idx === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
+        .map(
+            (c, idx) =>
+                `${idx === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`,
+        )
         .join(' ');
+
+    const selectNearestFromPointer = (clientX: number, clientY: number) => {
+        const svg = svgRef.current;
+        if (!svg || coords.length === 0) {
+            return;
+        }
+
+        const ctm = svg.getScreenCTM();
+        if (!ctm) {
+            return;
+        }
+
+        const pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const svgPoint = pt.matrixTransform(ctm.inverse());
+
+        let nearestIdx = 0;
+        let minDist = Infinity;
+        for (let i = 0; i < coords.length; i += 1) {
+            const d = Math.abs(coords[i].x - svgPoint.x);
+            if (d < minDist) {
+                minDist = d;
+                nearestIdx = i;
+            }
+        }
+        setActiveIdx(nearestIdx);
+    };
+
+    const shouldAnimateLine = inView && !lineDrawn && !reducedMotion;
 
     return (
         <figure
@@ -379,15 +457,13 @@ export function MonoDailyLineChart({
                 <button
                     type="button"
                     onClick={() => setShowTable((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 py-1 font-mono text-xs text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 py-1 font-mono text-xs text-zinc-700 transition-colors duration-150 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
                 >
                     {showTable ? (
                         <>
                             <BarChart3 className="size-3.5" />
                             <span>
-                                {locale === 'en'
-                                    ? 'View as chart'
-                                    : 'চার্ট দেখো'}
+                                {locale === 'en' ? 'View as chart' : 'চার্ট দেখো'}
                             </span>
                         </>
                     ) : (
@@ -404,10 +480,33 @@ export function MonoDailyLineChart({
             </div>
 
             {mounted && !showTable && points.length > 0 && (
-                <div className="relative overflow-x-auto">
+                <motion.div
+                    ref={chartContainerRef}
+                    key="chart-view"
+                    initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                    animate={{
+                        opacity: 1,
+                        transition: reducedMotion
+                            ? { duration: 0 }
+                            : { duration: DURATION.color, ease: EASE_ENTER },
+                    }}
+                    className="relative overflow-x-auto"
+                >
                     <svg
+                        ref={svgRef}
                         viewBox={`0 0 ${width} ${height}`}
-                        className="h-56 w-full min-w-[540px] text-zinc-950 dark:text-white"
+                        onPointerDown={(e) =>
+                            selectNearestFromPointer(e.clientX, e.clientY)
+                        }
+                        onPointerMove={(e) =>
+                            selectNearestFromPointer(e.clientX, e.clientY)
+                        }
+                        onPointerLeave={() => {
+                            if (focusedIdx === null) {
+                                setActiveIdx(null);
+                            }
+                        }}
+                        className="h-56 w-full min-w-[540px] touch-pan-y text-zinc-950 dark:text-white"
                     >
                         <line
                             x1={padX}
@@ -417,77 +516,160 @@ export function MonoDailyLineChart({
                             stroke="currentColor"
                             strokeOpacity={0.15}
                         />
-                        {linePath && (
-                            <path
-                                d={linePath}
-                                fill="none"
+                        {activeIdx !== null && coords[activeIdx] && (
+                            <line
+                                x1={coords[activeIdx].x}
+                                y1={padY}
+                                x2={coords[activeIdx].x}
+                                y2={padY + plotH}
                                 stroke="currentColor"
-                                strokeWidth="2"
+                                strokeWidth="1"
+                                strokeOpacity={0.25}
+                                pointerEvents="none"
                             />
                         )}
-                        {coords.map((c, idx) => (
-                            <g key={c.date}>
-                                {c.releases.length > 0 && (
-                                    <line
-                                        x1={c.x}
-                                        y1={padY}
-                                        x2={c.x}
-                                        y2={padY + plotH}
-                                        stroke="currentColor"
-                                        strokeDasharray="3 3"
-                                        strokeOpacity={0.35}
-                                    />
-                                )}
-                                <circle
-                                    cx={c.x}
-                                    cy={c.y}
-                                    r={c.releases.length > 0 ? 4.5 : 3}
-                                    tabIndex={0}
-                                    role="img"
-                                    aria-label={`${c.date}: ${c.downloads.toLocaleString('en-US')}${c.partialDay ? (locale === 'en' ? ' (today is still counting)' : ' (আজকের দিন এখনো চলছে)') : ''}`}
-                                    onFocus={() => setActiveIdx(idx)}
-                                    onMouseEnter={() => setActiveIdx(idx)}
-                                    onBlur={() => setActiveIdx(null)}
-                                    onMouseLeave={() => setActiveIdx(null)}
-                                    className={`cursor-pointer focus:outline-none ${
-                                        c.partialDay
-                                            ? 'fill-white stroke-zinc-950 stroke-2 dark:fill-zinc-950 dark:stroke-white'
-                                            : 'fill-current'
-                                    }`}
+                        {linePath &&
+                            (shouldAnimateLine ? (
+                                <motion.path
+                                    d={linePath}
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    initial={{ pathLength: 0 }}
+                                    animate={{ pathLength: 1 }}
+                                    transition={{
+                                        duration: 1.0,
+                                        ease: EASE_PREMIUM_ENTER,
+                                    }}
+                                    onAnimationComplete={() =>
+                                        setLineDrawn(true)
+                                    }
                                 />
-                            </g>
-                        ))}
+                            ) : (
+                                <path
+                                    d={linePath}
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    opacity={inView || reducedMotion ? 1 : 0}
+                                />
+                            ))}
+                        <motion.g
+                            initial={
+                                lineDrawn || reducedMotion
+                                    ? { opacity: 1 }
+                                    : { opacity: 0 }
+                            }
+                            animate={{
+                                opacity: inView || reducedMotion ? 1 : 0,
+                            }}
+                            transition={
+                                lineDrawn || reducedMotion
+                                    ? { duration: 0 }
+                                    : {
+                                          duration: 0.25,
+                                          delay: 0.7,
+                                          ease: EASE_ENTER,
+                                      }
+                            }
+                        >
+                            {coords.map((c, idx) => (
+                                <g key={c.date}>
+                                    {c.releases.length > 0 && (
+                                        <line
+                                            x1={c.x}
+                                            y1={padY}
+                                            x2={c.x}
+                                            y2={padY + plotH}
+                                            stroke="currentColor"
+                                            strokeDasharray="3 3"
+                                            strokeOpacity={0.35}
+                                        />
+                                    )}
+                                    {focusedIdx === idx && (
+                                        <circle
+                                            cx={c.x}
+                                            cy={c.y}
+                                            r={c.releases.length > 0 ? 7.5 : 6}
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.5"
+                                            pointerEvents="none"
+                                        />
+                                    )}
+                                    <circle
+                                        cx={c.x}
+                                        cy={c.y}
+                                        r={c.releases.length > 0 ? 4.5 : 3}
+                                        tabIndex={0}
+                                        role="img"
+                                        aria-label={`${c.date}: ${c.downloads.toLocaleString('en-US')}${c.partialDay ? (locale === 'en' ? ' (today is still counting)' : ' (আজকের দিন এখনো চলছে)') : ''}`}
+                                        onFocus={() => {
+                                            setFocusedIdx(idx);
+                                            setActiveIdx(idx);
+                                        }}
+                                        onBlur={() => {
+                                            setFocusedIdx(null);
+                                            setActiveIdx(null);
+                                        }}
+                                        className={`cursor-pointer focus:outline-none ${
+                                            c.partialDay
+                                                ? 'fill-white stroke-zinc-950 stroke-2 dark:fill-zinc-950 dark:stroke-white'
+                                                : 'fill-current'
+                                        }`}
+                                    />
+                                </g>
+                            ))}
+                        </motion.g>
                     </svg>
 
-                    {activeIdx !== null && coords[activeIdx] && (
-                        <div className="mt-2 inline-flex flex-wrap items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-xs text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
-                            <span>{coords[activeIdx].date}</span>
-                            <span>
-                                {coords[activeIdx].downloads.toLocaleString(
-                                    'en-US',
-                                )}
-                            </span>
-                            {coords[activeIdx].partialDay && (
-                                <span className="text-zinc-500">
-                                    {locale === 'en'
-                                        ? '(today is still counting)'
-                                        : '(আজকের দিন এখনো চলছে)'}
-                                </span>
-                            )}
-                            {coords[activeIdx].releases.length > 0 && (
-                                <span className="rounded bg-zinc-950 px-1.5 py-0.5 text-[10px] text-white dark:bg-white dark:text-zinc-950">
-                                    v{coords[activeIdx].releases.join(', v')}
-                                </span>
+                    <div className="mt-2 min-h-[34px]">
+                        <div
+                            className={`inline-flex flex-wrap items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-xs text-zinc-900 transition-opacity duration-[120ms] ease-[cubic-bezier(0,0,0.2,1)] motion-reduce:transition-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 ${
+                                activeIdx !== null && coords[activeIdx]
+                                    ? 'opacity-100'
+                                    : 'pointer-events-none opacity-0'
+                            }`}
+                            aria-hidden={
+                                activeIdx === null || !coords[activeIdx]
+                            }
+                        >
+                            {activeIdx !== null && coords[activeIdx] ? (
+                                <>
+                                    <span>{coords[activeIdx].date}</span>
+                                    <span>
+                                        {coords[
+                                            activeIdx
+                                        ].downloads.toLocaleString('en-US')}
+                                    </span>
+                                    {coords[activeIdx].partialDay && (
+                                        <span className="text-zinc-500">
+                                            {locale === 'en'
+                                                ? '(today is still counting)'
+                                                : '(আজকের দিন এখনো চলছে)'}
+                                        </span>
+                                    )}
+                                    {coords[activeIdx].releases.length > 0 && (
+                                        <span className="rounded bg-zinc-950 px-1.5 py-0.5 text-[10px] text-white dark:bg-white dark:text-zinc-950">
+                                            v
+                                            {coords[activeIdx].releases.join(
+                                                ', v',
+                                            )}
+                                        </span>
+                                    )}
+                                </>
+                            ) : (
+                                <span>&nbsp;</span>
                             )}
                         </div>
-                    )}
-                </div>
+                    </div>
+                </motion.div>
             )}
 
             <div
                 className={
                     !mounted || showTable
-                        ? 'max-h-72 overflow-auto'
+                        ? 'max-h-72 overflow-auto transition-opacity duration-150'
                         : 'sr-only'
                 }
                 role="region"
@@ -497,7 +679,7 @@ export function MonoDailyLineChart({
                     <thead>
                         <tr className="border-b border-zinc-200 font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
                             <th className="py-2 pr-4">Date (UTC)</th>
-                            <th className="py-2 px-3">Downloads</th>
+                            <th className="px-3 py-2">Downloads</th>
                             <th className="py-2 pl-3">Releases</th>
                         </tr>
                     </thead>
@@ -512,12 +694,14 @@ export function MonoDailyLineChart({
                                             : ' (চলমান)'
                                         : ''}
                                 </td>
-                                <td className="py-1.5 px-3 font-mono tabular-nums">
+                                <td className="px-3 py-1.5 font-mono tabular-nums">
                                     {p.downloads.toLocaleString('en-US')}
                                 </td>
                                 <td className="py-1.5 pl-3 font-mono text-xs text-zinc-500">
                                     {p.releases.length > 0
-                                        ? p.releases.map((r) => `v${r}`).join(', ')
+                                        ? p.releases
+                                              .map((r) => `v${r}`)
+                                              .join(', ')
                                         : '-'}
                                 </td>
                             </tr>

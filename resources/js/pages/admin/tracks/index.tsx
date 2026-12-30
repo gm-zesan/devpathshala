@@ -10,6 +10,7 @@ import {
     Search,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { SlidingIndicator } from '@/components/motion';
 
 type AdminLesson = {
     id: number;
@@ -153,14 +154,22 @@ export default function AdminTracksIndex({
                                     role="tab"
                                     aria-selected={active}
                                     onClick={() => selectTrackTab(tab.slug)}
-                                    className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium transition-all duration-150 ${
+                                    className={`relative isolate inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                                         active
-                                            ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                            ? 'text-zinc-950 dark:text-white'
                                             : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                     }`}
                                 >
-                                    <span>{tab.title_en || tab.title_bn}</span>
-                                    <span className="font-mono text-[11px] text-zinc-400 tabular-nums dark:text-zinc-500">
+                                    {active && (
+                                        <SlidingIndicator
+                                            layoutId="admin-tracks-tab"
+                                            variant="surface"
+                                        />
+                                    )}
+                                    <span className="relative z-10">
+                                        {tab.title_en || tab.title_bn}
+                                    </span>
+                                    <span className="relative z-10 font-mono text-[11px] text-zinc-400 tabular-nums dark:text-zinc-500">
                                         {tab.modules_count}
                                     </span>
                                 </button>

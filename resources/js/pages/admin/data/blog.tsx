@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { SlidingIndicator } from '@/components/motion';
 
 interface AdminBlogRow {
     id: number;
@@ -78,27 +79,36 @@ export default function AdminBlogPage({
                 </header>
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                        {['', 'post', 'news'].map((t) => (
-                            <button
-                                key={t || 'all'}
-                                type="button"
-                                onClick={() =>
-                                    router.get(
-                                        '/admin/blog',
-                                        t ? { type: t } : {},
-                                        { preserveState: true },
-                                    )
-                                }
-                                className={`rounded-md border px-2.5 py-1 font-mono text-xs ${
-                                    (filters.type ?? '') === t
-                                        ? 'border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950'
-                                        : 'border-zinc-200 dark:border-zinc-800'
-                                }`}
-                            >
-                                {t || 'all'}
-                            </button>
-                        ))}
+                    <div className="inline-flex flex-wrap gap-1 rounded-lg border border-zinc-200 p-0.5 dark:border-zinc-800">
+                        {['', 'post', 'news'].map((t) => {
+                            const isActive = (filters.type ?? '') === t;
+                            return (
+                                <button
+                                    key={t || 'all'}
+                                    type="button"
+                                    aria-pressed={isActive}
+                                    onClick={() =>
+                                        router.get(
+                                            '/admin/blog',
+                                            t ? { type: t } : {},
+                                            { preserveState: true },
+                                        )
+                                    }
+                                    className={`relative isolate rounded-md px-2.5 py-1 font-mono text-xs transition-colors duration-150 ${
+                                        isActive
+                                            ? 'text-white dark:text-zinc-950'
+                                            : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                                    }`}
+                                >
+                                    {isActive && (
+                                        <SlidingIndicator layoutId="admin-blog-type" />
+                                    )}
+                                    <span className="relative z-10">
+                                        {t || 'all'}
+                                    </span>
+                                </button>
+                            );
+                        })}
                     </div>
 
                     {selectedIds.length > 0 && (

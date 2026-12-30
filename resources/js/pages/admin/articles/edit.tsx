@@ -10,6 +10,7 @@ import {
     Save,
 } from 'lucide-react';
 import { useState } from 'react';
+import { SlidingIndicator } from '@/components/motion';
 import { ArticleContent } from '@/components/kb/article-content';
 import {
     Select,
@@ -159,55 +160,87 @@ export default function AdminArticleEdit({
                                     role="tab"
                                     aria-selected={activeTab === 'write'}
                                     onClick={() => setActiveTab('write')}
-                                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
+                                    className={`relative isolate inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                                         activeTab === 'write'
-                                            ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                            ? 'text-zinc-950 dark:text-white'
                                             : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                     }`}
                                 >
-                                    <FileCode2 className="size-3.5" />
-                                    <span>Markdown Source</span>
+                                    {activeTab === 'write' && (
+                                        <SlidingIndicator
+                                            layoutId="admin-article-edit-tab"
+                                            variant="surface"
+                                        />
+                                    )}
+                                    <FileCode2 className="relative z-10 size-3.5" />
+                                    <span className="relative z-10">
+                                        Markdown Source
+                                    </span>
                                 </button>
                                 <button
                                     type="button"
                                     role="tab"
                                     aria-selected={activeTab === 'split'}
                                     onClick={() => setActiveTab('split')}
-                                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
+                                    className={`relative isolate inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                                         activeTab === 'split'
-                                            ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                            ? 'text-zinc-950 dark:text-white'
                                             : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                     }`}
                                 >
-                                    <Columns2 className="size-3.5" />
-                                    <span>Split View</span>
+                                    {activeTab === 'split' && (
+                                        <SlidingIndicator
+                                            layoutId="admin-article-edit-tab"
+                                            variant="surface"
+                                        />
+                                    )}
+                                    <Columns2 className="relative z-10 size-3.5" />
+                                    <span className="relative z-10">
+                                        Split View
+                                    </span>
                                 </button>
                                 <button
                                     type="button"
                                     role="tab"
                                     aria-selected={activeTab === 'preview'}
                                     onClick={() => setActiveTab('preview')}
-                                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
+                                    className={`relative isolate inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                                         activeTab === 'preview'
-                                            ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                            ? 'text-zinc-950 dark:text-white'
                                             : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                     }`}
                                 >
-                                    <Eye className="size-3.5" />
-                                    <span>Rendered Preview</span>
+                                    {activeTab === 'preview' && (
+                                        <SlidingIndicator
+                                            layoutId="admin-article-edit-tab"
+                                            variant="surface"
+                                        />
+                                    )}
+                                    <Eye className="relative z-10 size-3.5" />
+                                    <span className="relative z-10">
+                                        Rendered Preview
+                                    </span>
                                 </button>
                                 <button
                                     type="button"
                                     role="tab"
                                     aria-selected={activeTab === 'seo'}
                                     onClick={() => setActiveTab('seo')}
-                                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
+                                    className={`relative isolate rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                                         activeTab === 'seo'
-                                            ? 'bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white'
+                                            ? 'text-zinc-950 dark:text-white'
                                             : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                                     }`}
                                 >
-                                    <span>SEO Overrides</span>
+                                    {activeTab === 'seo' && (
+                                        <SlidingIndicator
+                                            layoutId="admin-article-edit-tab"
+                                            variant="surface"
+                                        />
+                                    )}
+                                    <span className="relative z-10">
+                                        SEO Overrides
+                                    </span>
                                 </button>
                             </div>
 
